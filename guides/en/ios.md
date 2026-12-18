@@ -17,6 +17,8 @@ Use Simulator for login, channel state, rich text, replies and logout. Bluetooth
 
 ## Check audio on a device
 
+Open the [local sound check](doc:connect) before signing in. During capture and playback, try stopping, dismissing the sheet, backgrounding, unplugging a headset and taking a call. Confirm that the check stays stopped on return. Denying microphone permission should still allow the network check. Verify live audio with a second member on a separate device.
+
 The preferred I/O rate and period are 48 kHz and 5 ms. Each route negotiates its actual values. Test first syllables, double talk, unplugging, background use and call interruptions on the earpiece, speaker, wired headset and Bluetooth. Verify device reopening on route or rate changes and check microphone safety after unplugging. Follow the [latency guide](doc:latency) for each route separately.
 
 ## Distribute test builds

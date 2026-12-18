@@ -2,6 +2,17 @@
 
 Identify the first failing step. Record the time, versions, platform and anonymous error code. Restarting may interrupt live calls and remove evidence.
 
+## Read the connection check
+
+| Check | Meaning |
+|---|---|
+| 账号服务 | Total time for DNS, HTTPS connection and readiness response. Check the address, certificate and identity service on failure |
+| 语音握手 | Time to establish trusted TLS and receive a compatible version frame. The client sends no account credentials |
+| UDP 往返 | One status echo to the verified voice peer. If unanswered, compare Wi-Fi and cellular service. Voice can still use the TLS tunnel |
+| 已跳过 | Voice verification failed, so the UDP probe was skipped |
+
+These timings cannot establish acoustic latency. In a channel, use live diagnostics for encrypted media transport, loss and driver timing.
+
 ## Sign-in failures
 
 | Symptom | Next check |
