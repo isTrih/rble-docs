@@ -2,6 +2,8 @@
 
 Voice prefers `64738/UDP`. The [TLS control stream](doc:control) negotiates keys and counters for both directions. The relay uses channel membership, targets and ACLs. Media packets stay off the identity service and UI thread.
 
+Where supported, the Linux relay and native clients request DSCP EF for voice UDP sockets (46 with both ECN bits clear). Linux, macOS and iOS request it on IPv4 and IPv6. Windows currently requests it on IPv4 only. This socket hint is optional. The OS can decline it and routers can ignore it. Actual priority depends on the network. Account and chat traffic retain their ordinary class.
+
 ## Read a packet
 
 Use the 1.5 encrypted envelope. Verify the peer, integrity and replay window before parsing. The first plaintext byte is 0 for `Audio` or 1 for `Ping`. See `src/MumbleUDP.proto` for fields. The sender sets a target. Receivers distinguish talkers by the server-provided `sender_session`. Use the stable member ID for persistent preferences.
@@ -21,3 +23,5 @@ Allow for relay header charges and headroom. Prefer 64 kbps Opus LowDelay where 
 ## Recover connectivity
 
 Only matching probe replies establish two-way UDP connectivity. A late reply or brief reordering should not cause route flapping. Use the type 1 TLS tunnel during sustained UDP loss and keep probing. Verify the return path for listen-only members after recovery. Discard outbound speech older than 50 ms. The receiver shares a single 50 ms deadline across its transport and mixer queues, starting when the transport receives a packet. Every confirmed move invalidates both capture and playout from the preceding visit, including a quick return to the same room. Check transitions and dropouts with the [test procedure](doc:latency).
+
+Capture and playback keep separate clocks. If either stops advancing for more than 50 ms during a call, discard that side’s buffered audio before resuming. Capture drops incomplete packets across the gap. Playout drops even the remainder of a partly decoded packet. These checks require no idle polling.
