@@ -21,6 +21,15 @@ Open the [local sound check](doc:connect) before signing in. During capture and 
 
 The preferred I/O rate and period are 48 kHz and 5 ms. Each route negotiates its actual values. Test first syllables, double talk, unplugging, background use and call interruptions on the earpiece, speaker, wired headset and Bluetooth. Verify device reopening on route or rate changes and check microphone safety after unplugging. Follow the [latency guide](doc:latency) for each route separately.
 
+Use two distinct test accounts in a quiet, private space. Ask the other listener to confirm that speech stops during an interruption. Repeat each check both on a steady connection and during a reconnect between Wi-Fi and cellular.
+
+| Action | Expected result |
+| --- | --- |
+| Unplug a wired headset or disconnect a Bluetooth headset | Input and playback stop. Rble does not start using the phone speaker or built-in microphone. Enable each control manually after reconnecting |
+| Answer and end a phone call | The microphone stays muted. Only previously active playback may restart if iOS allows it |
+| Disconnect the headset during a call, then end the call | A delayed resume notification leaves both directions silent |
+| Receive no end notification from iOS | Tap the speaker to try listening again. If audio is still in use, retry after the system call ends |
+
 ## Distribute test builds
 
 Check the Apple team’s app record, identifier, signing capabilities and build number. Release builds require cargo-about and the locked dependencies. Archive in Xcode, verify privacy declarations and third-party notices, then upload to App Store Connect. Testers can install through TestFlight after processing and assignment to a test group.

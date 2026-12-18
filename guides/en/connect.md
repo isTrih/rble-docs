@@ -21,6 +21,8 @@ Connect to join the default room. Select another available channel to move. Sect
 
 A cold start mutes the microphone. Enable it and grant system access when prompted, or configure [push to talk](doc:shortcut). Turning off speakers affects local playback only. Both settings survive a move. Select a member to adjust their volume. A value of zero silences them locally.
 
+On iPhone, disconnecting a wired or Bluetooth headset silences both the microphone and playback. After reconnecting the headset, tap the speaker to listen, then enable the microphone when ready. After a phone call, iOS may allow previously active playback to resume. The microphone stays muted. See the [iOS audio checks](doc:ios).
+
 ## Read the room
 
 In the main and mixed channels, use [channel messages](doc:messages) for replies, cards and shared pins. Voice-only rooms have no message input. Check your microphone before stepping away. Desktop voice may stay connected with the main window closed. Revoke a lost device in [account sessions](doc:identity).
