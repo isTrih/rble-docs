@@ -29,7 +29,7 @@ Run `bun run browser` after a build. It starts its own loopback server. Set `CHR
 
 ## 发布 · Publishing
 
-[GitHub Actions](.github/workflows/pages.yml) checks feature branches and pull requests. Successful pushes to `main` publish only `dist/` through the protected `github-pages` environment. Manual runs default to checks only. Publishing requires permission for the selected branch. Neither the core checkout nor test outputs are included in the site artifact.
+[GitHub Actions](.github/workflows/pages.yml) checks feature branches and pull requests. Successful pushes to `main` publish only `dist/` through the protected `github-pages` environment. Manual runs default to checks only. Select `main` and enable `publish` to redeploy. Keep `main` in the deployment branch policy of `github-pages`. The historical `master` branch stays unchanged. Neither the core checkout nor test outputs are included in the site artifact.
 
 ## 来源与许可 · Sources and licenses
 

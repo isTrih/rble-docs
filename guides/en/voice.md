@@ -20,4 +20,4 @@ Allow for relay header charges and headroom. Prefer 64 kbps Opus LowDelay where 
 
 ## Recover connectivity
 
-Only matching probe replies establish two-way UDP connectivity. A late reply or brief reordering should not cause route flapping. Use the type 1 TLS tunnel during sustained UDP loss and keep probing. Verify the return path for listen-only members after recovery. Discard queued speech older than 50 ms or from a previous capture generation. Check transitions and dropouts with the [test procedure](doc:latency).
+Only matching probe replies establish two-way UDP connectivity. A late reply or brief reordering should not cause route flapping. Use the type 1 TLS tunnel during sustained UDP loss and keep probing. Verify the return path for listen-only members after recovery. Discard outbound speech older than 50 ms. The receiver shares a single 50 ms deadline across its transport and mixer queues, starting when the transport receives a packet. Every confirmed move invalidates both capture and playout from the preceding visit, including a quick return to the same room. Check transitions and dropouts with the [test procedure](doc:latency).

@@ -17,17 +17,28 @@ The 36-second suite crosses nine pairs of device periods with three clock rates.
 
 Check original frame retention, algorithmic signal shift and near-end levels during double talk. The counter combines PLC and FEC. Count original frames separately. Synthetic correlation detects regressions. Use a fixed, blinded listening set to judge perceptual quality. Compare mixes with identical speaker counts and build settings.
 
+The short-call test sends twenty 320 ms turns with consecutive sequence numbers from one speaker. Check the first frame, duplicate decodes and the difference between early and late turns. Reduce startup time only after a second of consecutive spare frames. A different sender, channel, device or sequence discontinuity resets this estimate.
+
+A digitally silent render reference lets the processor bypass AEC3. When remote sound starts, keep the first near-end frame and crossfade into cancellation over the next tick. Bypass resumes only after one second of silent output and a quiet frame on both capture paths. Measure one-way speech and double talk separately.
+
 ## Interpret the numbers
 
 | Metric | Scope |
 |---|---|
 | UDP RTT | A probe round trip, including both network legs |
+| Local queue drops | Send and receive queues at capacity or past their deadline. Excludes deliberate mutes and room changes |
 | DSP + encode + relay + decode | Processing input through remote decoder output |
 | Signal shift | Codec lookahead and waveform displacement after processing |
 | Simulated duplex | First sample of a tick to the simulated output callback, including period and clock skew effects |
 | Acoustic end to end | Physical source to the remote sound output across the entire path |
 
-Running `paced_opus_relay` on a dedicated loopback instance requires a private test CA, a test invitation and `RBLE_TEST_ROOT`. It creates temporary members. Verify [UDP](doc:voice) at both ends. The loopback test requires P99 under 30 ms and at least 99% delivery. Those bounds apply only to local forwarding. Do not add percentiles from different stages.
+Running `paced_opus_relay` on a dedicated loopback instance requires a private test CA, a test invitation and `RBLE_TEST_ROOT`. It creates two temporary members. Verify [UDP](doc:voice) at both ends. Run three eight-second passes on the same connections for raw speech, noise suppression with a silent far end and simultaneous speech. In the last pass the receiver decodes the reverse UDP stream for the render reference, simulating 20 ms of playout buffering and a 60 ms acoustic echo. The measured waveform shift must stay at or below 10 ms with a silent far end and below 20 ms during double talk.
+
+Each direction requires P99 under 30 ms, at least 99% delivery and zero local queue drops. Those bounds apply only to local forwarding. Do not add percentiles from different stages.
+
+```sh
+cargo test --locked --release -p rble-core --test latency paced_opus_relay -- --ignored --nocapture --test-threads=1
+```
 
 The same private fixture supports a scheduling test on a default 48 kHz output device. Leave system volume, device and nominal sample rate unchanged.
 
