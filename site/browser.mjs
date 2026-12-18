@@ -42,6 +42,19 @@ try {
     }
   }
   const set=width=>page.setViewportSize({width,height:width>760?920:820})
+  // Both platform labels must work on every runner. Keep the main page
+  // unmodified for the rest of the keyboard and responsive tests.
+  for(const [platform,hint] of [['Win32','Ctrl K'],['MacIntel','⌘ K']]) {
+    const sample=await context.newPage()
+    await sample.addInitScript(value=>Object.defineProperty(navigator,'platform',{value}),platform)
+    await sample.goto(origin+url('en',''))
+    const expected='Search docs '+hint
+    assert.equal((await sample.locator('.find').textContent()).trim(),expected)
+    assert.equal(await sample.getByRole('button',{name:expected,exact:true}).count(),1)
+    const result=await new AxeBuilder({page:sample}).withRules(['label-content-name-mismatch']).analyze()
+    assert.equal(result.violations.length,0,platform)
+    await sample.close()
+  }
   for(const lang of languages) {
     const cn=lang==='zh'
     await page.emulateMedia({colorScheme:cn?'light':'dark'})

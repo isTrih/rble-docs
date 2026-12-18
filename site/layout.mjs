@@ -32,7 +32,7 @@ export function layout(lang,book) {
         ${article('managed',t('部署','Deploy'))}
         ${article('developer',t('开发','Develop'))}
       </nav>
-      <button class="find" aria-labelledby="find-label find-shortcut" aria-haspopup="dialog">${icon('search')}<span id="find-label">${search}</span><kbd id="find-shortcut">⌘ K</kbd></button>
+      <button class="find" aria-labelledby="find-label find-shortcut" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">${icon('search')}<span id="find-label">${search}</span> <kbd id="find-shortcut">⌘ K</kbd></button>
       <a class="language" href="${url(other,id)}" hreflang="${attrs[other]}" lang="${attrs[other]}">${icon('languages')}${t('English','简体中文')}</a>
       <a class="git" href="${repo}">GitHub ${icon('arrow-up-right')}</a>
     </div></header>`
