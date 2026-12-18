@@ -1,4 +1,9 @@
-# Generated site
+# Rble build output
+/node_modules/
+/dist/
+/.test/
+/.taste-skill/
+# Upstream Hugo project
 /public/
 /mumble-www.7z
 /hugo/resources/_gen/
