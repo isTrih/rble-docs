@@ -14,6 +14,8 @@ Omitting a cursor starts at the latest position. Wait for `ready`, load initial 
 
 Clients receive personal notifications, `directory.changed` and authorized events for the current mixed channel. On `message.sent`, `message.edited` or `message.withdrawn`, refresh using the [channel revision](doc:messages). Load a new snapshot on each move.
 
+The active voice session can receive `appearance.changed` in mixed and voice-only channels. The event uses the member ID as `aggregate_id` and their profile revision as `aggregate_revision`, with an empty `payload` object. Coalesce bursts and refresh up to 100 cards per `POST /api/v1/members/cards` request. Refresh cards after moving or reconnecting. Voice-only channels never receive text events. Replay checks current membership and permissions too.
+
 ## Transaction boundary
 
 A write transaction records both audit and outbox entries. An event carries `schema_version`, `type`, `occurred_at`, `aggregate_type`, `aggregate_id`, `aggregate_revision` and a minimal `payload`. Internal audit context stays private. Future [WASM](doc:wasm) and [Bot](doc:bots) consumers need independent grants and offsets.

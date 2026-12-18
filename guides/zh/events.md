@@ -14,6 +14,8 @@
 
 接收本人定向通知、`directory.changed` 和当前有权限的混合频道事件。收到 `message.sent`、`message.edited` 或 `message.withdrawn` 时按[频道修订号](doc:messages)拉取。换频道必须重建快照。
 
+当前语音会话可在混合或纯语音频道接收 `appearance.changed`。通知中 `aggregate_id` 为成员 ID，`aggregate_revision` 为资料版本，`payload` 为空对象。客户端合并短时间内的通知，通过 `POST /api/v1/members/cards` 分批刷新，每批最多 100 人。切换频道或恢复连接时重新获取当前成员卡。纯语音频道不接收文字事件。断线回放也按当前会话和权限过滤。
+
 ## 事务边界
 
 写事务同时记录审计和 outbox。事件包括 `schema_version`、`type`、`occurred_at`、`aggregate_type`、`aggregate_id`、`aggregate_revision` 和最小化的 `payload`。内部审计上下文不直接发给成员。后续 [WASM](doc:wasm) 和 [Bot](doc:bots) 各自需要授权和消费位置。

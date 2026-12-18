@@ -8,12 +8,14 @@ Run release tests from the root of `rble` on an idle host. The first command pro
 
 ```sh
 cargo test --locked --release -p rble-core --test quality -- --ignored --nocapture --test-threads=1
-cargo test --locked --release -p rble-core --test latency different_devices -- --ignored --nocapture --test-threads=1
+cargo test --locked --release -p rble-core --test latency duplex:: -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency mixing_budget -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 ```
 
-Check original frame retention, algorithmic signal shift and near-end levels during double talk. Count PLC and FEC reconstructions separately. Synthetic correlation detects regressions. Use a fixed, blinded listening set to judge perceptual quality. Compare mixes with identical speaker counts and build settings.
+The 36-second suite crosses nine pairs of device periods with three clock rates. The 81 three-minute cases cover ±200 ppm skew, two simultaneous speakers drifting in opposite directions, 0 / 5 / 9 ms fixed path offsets and reordered pairs. Every original must decode exactly once. Each long case allows at most eight concealed ticks. The P99 limit after subtracting the fixed offset is 70 ms, or 85 ms for cases with a 960-sample callback. The short suite uses tighter limits.
+
+Check original frame retention, algorithmic signal shift and near-end levels during double talk. The counter combines PLC and FEC. Count original frames separately. Synthetic correlation detects regressions. Use a fixed, blinded listening set to judge perceptual quality. Compare mixes with identical speaker counts and build settings.
 
 ## Interpret the numbers
 
@@ -26,6 +28,14 @@ Check original frame retention, algorithmic signal shift and near-end levels dur
 | Acoustic end to end | Physical source to the remote sound output across the entire path |
 
 Running `paced_opus_relay` on a dedicated loopback instance requires a private test CA, a test invitation and `RBLE_TEST_ROOT`. It creates temporary members. Verify [UDP](doc:voice) at both ends. The loopback test requires P99 under 30 ms and at least 99% delivery. Those bounds apply only to local forwarding. Do not add percentiles from different stages.
+
+The same private fixture supports a scheduling test on a default 48 kHz output device. Leave system volume, device and nominal sample rate unchanged.
+
+```sh
+cargo test --locked --release -p rble-core --lib driver_clocked_relay -- --ignored --nocapture --test-threads=1
+```
+
+A silent output clock paces synthetic speech through DSP, Opus, encrypted UDP and mixing. Only digital silence reaches the device. The microphone stays closed. Timing spans DSP input to observation of the callback consuming the corresponding sample, including worker wake-up. Measure waveform shift, frame assembly and physical output latency separately. Only samples that pass the age and channel checks count. A discarded sample fails the test. Compare percentiles, concealment, software queue shortfalls and driver-reported xruns across runs.
 
 ## Qualify physical devices
 

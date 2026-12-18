@@ -6,7 +6,9 @@ The main channel carries voice too. The current login session must be in the req
 
 `GET /api/v1/channels/{channel}` returns the channel instance, profile, permissions, revision, up to 32 messages and up to 12 public pins. Use `before` for older messages or `since` for changes. Never combine them. Merge an incremental result only when `delta=true`. If changes exceed one page, replace the current view with the latest snapshot. Keep recent messages and pins when paging backward.
 
-Subscribe to [events](doc:events) and update by channel instance and message ID. Authors include a nickname and current cosmetic references. On `voice_required` or `channel_changed`, wait for voice confirmation. Never automatically resend an old draft to another channel.
+Subscribe to [events](doc:events) and update by channel instance and message ID. Authors include a nickname, current [equipment](doc:cosmetics) and `profile_revision`. Treat a missing profile revision as zero. Apply a newer card to matching authors in both history and pins. Recheck after merging an older page. Preserve the channel revision and scroll position.
+
+On `voice_required` or `channel_changed`, wait for voice confirmation. Never automatically resend an old draft to another channel.
 
 ## Send and reply
 

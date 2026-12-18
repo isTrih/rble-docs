@@ -8,12 +8,14 @@
 
 ```sh
 cargo test --locked --release -p rble-core --test quality -- --ignored --nocapture --test-threads=1
-cargo test --locked --release -p rble-core --test latency different_devices -- --ignored --nocapture --test-threads=1
+cargo test --locked --release -p rble-core --test latency duplex:: -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency mixing_budget -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 ```
 
-观察原始帧保留率、算法信号偏移和双讲近端电平。PLC 和 FEC 修复帧单独计数。合成信号相关度只能帮助识别回归，听感还要用固定语料盲听。多人混音用相同人数和编译配置对比。
+模拟先用 9 组采播周期、3 种相对时钟速率检查每组 36 秒的连续语音，再用每组 3 分钟验证 81 组长通话。长测覆盖两端相差 ±200 ppm、两人反向漂移、固定路径偏移 0 / 5 / 9 ms 和成对乱序。任一原始帧漏解、重复解码、单组超过 8 格补偿都会失败。扣除固定路径偏移后的 P99 上限为 70 ms，含 960 点长回调时为 85 ms。短测的上限更严格。
+
+观察原始帧保留率、算法信号偏移和双讲近端电平。PLC 和 FEC 补偿合计，原始帧另计。合成信号相关度只能帮助识别回归，听感还要用固定语料盲听。多人混音用相同人数和编译配置对比。
 
 ## 读懂数据
 
@@ -26,6 +28,14 @@ cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 | 声学端到端 | 实际声源到对端声输出，包含全链路 |
 
 在专用回环实例运行 `paced_opus_relay` 需要私有测试 CA、测试邀请和 `RBLE_TEST_ROOT`，会创建临时成员。先确认两端都走 [UDP](doc:voice)。循环转发的 P99 测试门槛为 30 ms，收包率至少 99%。该门槛只适用于本机转发。各段分位数不能直接相加。
+
+使用同一套隔离配置时，可用 48 kHz 默认输出设备测实际调度。不要为了测试强制修改系统设备、音量或采样率。
+
+```sh
+cargo test --locked --release -p rble-core --lib driver_clocked_relay -- --ignored --nocapture --test-threads=1
+```
+
+该用例用静音输出的采样时钟驱动合成语音，经 DSP、Opus、加密 UDP 和混音器。发送给真实设备的只有静音，麦克风始终关闭。记录从 DSP 输入到观察到输出回调取走对应样本的耗时，含工作线程唤醒。波形算法偏移、输入成帧和最终扬声器延迟需要另测。回调仅统计通过时效与频道检查的样本。测试发现丢弃的样本会失败。比较多轮分位数、补帧次数、软件队列缺样数和驱动报告的异常次数。
 
 ## 真实设备验收
 

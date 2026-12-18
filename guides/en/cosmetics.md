@@ -20,4 +20,6 @@ A manual grant records the operator and `admin` source. Use a future Unix timest
 
 ## Order equipment
 
-Submit the whole ordered list of the member's `grant_id` values. Equip up to 16 badges and one item of every other kind. The same catalog item cannot appear twice. Public member cards expose active references while omitting grant IDs and deadlines. This build validates metadata and equipment. Animation playback depends on the client version.
+Submit the whole ordered list of the member's `grant_id` values. Equip up to 16 badges and one item of every other kind. The same catalog item cannot appear twice. Public member cards and [channel messages](doc:messages) group `equipment` by type in the wearer's chosen order. Each reference exposes only `id`, `asset_id`, `revision` and an optional `label`. Grant IDs, sources and expiration details stay private.
+
+Desktop and iOS show plain text for titles and badges. The title uses `style.text` and a badge uses its name. Hide missing labels when reading older data. This build supports both static and animated asset descriptors. Full animation playback is pending.
