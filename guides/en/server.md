@@ -1,26 +1,24 @@
 # Choose a deployment
 
-One Rble process handles authentication, channels, permissions and voice routing. The standard configuration persists state in SQLite. Control and media use the same port number over TCP and UDP respectively.
+Use managed mode for native clients, invites, roles or channel chat. For 1.5 voice protocol checks, the voice server can run independently.
 
-## Two installation paths
+## Three installation paths
 
-| | Docker Compose | systemd |
+| Path | Services | Persistent state |
 |---|---|---|
-| Best fit | Container hosts and offline installs | Direct process and file management |
-| Identity | UID 10001 | Dedicated `rble` system account |
-| Settings | `/data/rble.ini` | `/etc/rble/rble.ini` |
-| Database | `/data/rble.sqlite` | `/var/lib/rble/rble.sqlite` |
-| Logs | `docker compose logs server` | `journalctl -u rble` |
+| [Managed Compose](doc:managed) | Rust accounts and voice | Identity and voice databases, two TLS file sets, optional IP database |
+| [Standalone Compose](doc:docker) | Voice | INI and voice database in the `state` volume |
+| [Ubuntu and systemd](doc:linux) | Voice | `/etc/rble` and `/var/lib/rble` |
 
-Both examples publish only on the host loopback address by default. Pick one. Multiple instances on a host need separate state directories and distinct TCP/UDP port pairs.
+In managed mode the voice process handles channels, native ACLs and audio routing. Rust handles identity and messages. A restricted local socket connects them. When accounts become unavailable, new logins fail and existing sessions have only a short lease.
 
-## Bring the server online
+## Before going live
 
-1. Pick [Compose](doc:docker) or [systemd](doc:linux) and check port availability.
-2. Test TLS, UDP and account policy. Use a regular account for the first login.
-3. Set [external access rules](doc:network), then retest from another machine.
-4. Keep a [recoverable backup](doc:backup) before adding channels and groups.
+1. Prepare certificates and an isolated instance in an empty directory. The examples publish only on host loopback.
+2. [Verify locally](doc:verify), including TCP, UDP and denied logins.
+3. Set up [network access and TLS](doc:network) and test from a separate device.
+4. Check that a [backup](doc:backup) restores in isolation before inviting members.
 
-## Restricted networks
+## Existing deployments
 
-If access to GitHub or a base image registry is unreliable, build an image archive on a connected machine, verify it and import it offline. See [offline installs and mirrors](doc:offline).
+Use separate Compose projects and data directories for each mode. If ports conflict, use another host. Compare registered IDs and channel ACLs in a migration rehearsal. On constrained networks, prepare [offline images](doc:offline) elsewhere.

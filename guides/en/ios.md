@@ -1,0 +1,24 @@
+# iOS 26 client
+
+SwiftUI and AVAudioSession use a C ABI to reach the [shared core](doc:native). The app identifier is `com.chaozj.rble`. The iOS target is independent of the retained macOS reference project.
+
+## Build for Simulator
+
+Install Xcode 26, CMake, Bun and stable Rust on an Apple Silicon Mac. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.
+
+```sh
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
+xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
+  -configuration Debug -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
+
+Use Simulator for login, channel state, rich text, replies and logout. Bluetooth capture latency and background audio stability require hardware tests.
+
+## Check audio on a device
+
+The preferred I/O rate and period are 48 kHz and 5 ms. Each route negotiates its actual values. Test first syllables, double talk, unplugging, background use and call interruptions on the earpiece, speaker, wired headset and Bluetooth. Verify device reopening on route or rate changes and check microphone safety after unplugging. Follow the [latency guide](doc:latency) for each route separately.
+
+## Distribute test builds
+
+Check the Apple team’s app record, identifier, signing capabilities and build number. Release builds require cargo-about and the locked dependencies. Archive in Xcode, verify privacy declarations and third-party notices, then upload to App Store Connect. Testers can install through TestFlight after processing and assignment to a test group.

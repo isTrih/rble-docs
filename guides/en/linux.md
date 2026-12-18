@@ -1,6 +1,6 @@
-# Ubuntu and systemd
+# Standalone Ubuntu service
 
-Choose this route to manage the Linux process directly. The standard build is tested on Ubuntu 24.04 LTS x86-64 with Qt 5, OpenSSL, Protobuf and SQLite.
+For the voice process alone, manage it with systemd. Use [managed setup](doc:managed) for the accounts service. The standard build is tested on Ubuntu 24.04 LTS x86-64 with Qt 5, OpenSSL, Protobuf and SQLite.
 
 ## Compile and test
 
@@ -22,8 +22,7 @@ The script runs two parallel jobs by default and executes CTest. On a small mach
 sudo bash ops/install.sh
 sudoedit /etc/rble/rble.ini
 sudo systemctl enable --now rble
-sudo systemctl status rble --no-pager
-sudo journalctl -u rble -n 40 --no-pager
+sudo systemctl is-active rble
 ```
 
 The installer creates a dedicated account, configuration and state directories, and a unit file. It preserves existing INI files. The loopback sample has no guest password. Set `serverpassword` before opening remote access. The service account needs read access to configuration and certificates and write access to `/var/lib/rble`.
@@ -36,7 +35,7 @@ sudo ss -lntup 'sport = :64738'
 sudo -u rble test -s /var/lib/rble/rble.sqlite
 ```
 
-Look for both TCP and UDP listeners. The `-fg` option keeps the process under systemd supervision. Fresh databases disable SuperUser password login. Follow [account management](doc:identity) to enable it.
+Look for both TCP and UDP listeners. The `-fg` option keeps the process under systemd supervision. Fresh databases disable SuperUser password login. Review the [standalone identity rules](doc:identity) before enabling privileged access.
 
 ## Upgrade
 

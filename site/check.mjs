@@ -1,0 +1,134 @@
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import Ajv from 'ajv/dist/2020.js'
+import {pages,base,url,canonical,snapshot,languages} from './catalog.mjs'
+import {content,root} from './content.mjs'
+
+const read=file=>readFileSync(join(root,file),'utf8')
+const dist=file=>read('dist/'+file)
+const books=content()
+const byPath=new Map()
+const targets=[]
+const examples={}
+const usedPaths=new Set()
+const permissions=[]
+const tags=['manrope.txt','lucide.txt','image-credits.txt','LICENSE.txt']
+const apiExamples={api:'Device',control:'IssueVoice',assets:'Cosmetic',messages:'SendMessage',music:'JukeboxCommandV1'}
+const checkPrivate=(file,text)=>{
+  // Never print the matched data.
+  const unsafe=/(?:BEGIN [A-Z ]*PRIVATE KEY|(?:[?&](?:key|token|secret|signature)=\S+)|(?:gh[pousr]_|github_pat_)[a-z\d_]{16,}|(?:ASIA|AKIA)[0-9A-Z]{16}|Bearer [a-z\d_-]{32,}|rble-v1:[a-z\d_-]{43}|\/Users\/[^/]+\/|\/\.ssh\/|(?:\d{1,3}\.){3}\d{1,3})/gi
+  for(const m of text.matchAll(unsafe)) {
+    if(!['127.0.0.1','0.0.0.0'].includes(m[0])) throw Error('Review sensitive data in '+file)
+  }
+}
+const collect=(path,html)=>{
+  checkPrivate(path,html)
+  assert(!byPath.has(path),'Duplicate route '+path)
+  const anchors=new Set()
+  byPath.set(path,anchors)
+  new HTMLRewriter().on('*',{element(node){
+    const id=node.getAttribute('id')
+    if(id){assert(!anchors.has(id),'Duplicate anchor in '+path);anchors.add(id)}
+    for(const attr of ['href','src']){
+      const to=node.getAttribute(attr)
+      if(to===null)continue
+      assert(to.length>0 && /^(#|\/(?!\/)|https:\/\/)/.test(to),'Invalid link in '+path)
+      const target=new URL(to,canonical+path)
+      assert(!target.username&&!target.password,'Embedded credentials in '+path)
+      if(target.origin===canonical) {
+        assert(target.pathname.startsWith(base),'Outside Pages base in '+path)
+        targets.push([path,target.pathname,target.hash.slice(1)])
+      } else assert(node.tagName==='a','Unexpected external resource in '+path)
+    }
+  }}).transform(html)
+  assert(anchors.has('content') && anchors.has('search'),'Missing landmarks in '+path)
+  assert.equal(html.match(/<h1[> ]/g)?.length,1,path)
+}
+const sitemap=dist('sitemap.xml')
+const routes=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]))
+assert.equal(routes.size,(pages.length+1)*languages.length)
+const ids=pages.map(p=>p.id).sort()
+assert.equal(new Set(ids).size,ids.length)
+for(const lang of languages){
+  assert.deepEqual(readdirSync(join(root,'guides',lang)).filter(n=>n.endsWith('.md')).map(n=>n.slice(0,-3)).sort(),ids)
+  const data=dist('search-'+lang+'.json')
+  checkPrivate('search-'+lang,data)
+  const index=JSON.parse(data)
+  assert.equal(index.length,pages.length)
+  for(const id of ['',...ids]){
+    const path=url(lang,id)
+    const html=dist(path.slice(base.length)+'index.html')
+    collect(path,html)
+    assert(routes.has(canonical+path),path)
+    assert(html.includes('rel="canonical" href="'+canonical+path+'"'),path)
+    assert(html.includes('class="language" href="'+url(lang==='en'?'zh':'en',id)+'"'),path)
+    if(!id)continue
+    const item=books[lang][id]
+    const article=read(item.file)
+    checkPrivate(item.file,article)
+    const row=index.find(v=>v.path===path)
+    assert.deepEqual(row,{path,title:item.title,group:item.group[lang],sections:item.sections},item.file)
+    assert(html.includes(item.html) && html.includes('/'+item.file+'"'),item.file)
+    assert.equal(html.includes('class="scope"'),item.planned||item.reference,item.file)
+    for(const section of item.sections.slice(1))assert(byPath.get(path).has(section.id),path)
+    if(item.upstream){
+      const file='hugo/content/documentation/'+item.upstream
+      const original=read(file)
+      assert(html.includes('/'+snapshot+'/'+file),item.file)
+      assert.equal(item.cc,original.includes('creativecommons.org/licenses/by-sa/2.5/'),item.file)
+      assert(html.includes(item.cc?'creativecommons.org/licenses/by-sa/2.5/':base+'LICENSE.txt'),item.file)
+    }
+    if(id==='license')for(const t of tags)assert(html.includes(base+t),item.file)
+    if(id==='roles') {
+      const bits=[...article.matchAll(/^\| (\d+) \| `([A-Z_]+)` \| `(\d+)` \|/gm)].map(([,n,name,value])=>{
+        assert.equal((1n<<BigInt(n)).toString(),value)
+        return [name,Number(n)]
+      })
+      assert(bits.length>0)
+      if(lang==='zh') permissions.push(...bits)
+      else assert.deepEqual(bits,permissions)
+    }
+    for(const [,method,route] of article.matchAll(/`(GET|PUT|POST|PATCH|DELETE) (\/api\/v1\/[^`?]+)`/g))
+      usedPaths.add(method.toLowerCase()+' '+route)
+    const blocks=[...article.matchAll(/^```json\n([\s\S]+?)\n```$/gm)].map(m=>JSON.parse(m[1]))
+    if(blocks.length || id in apiExamples){
+      assert.equal(blocks.length,1,item.file)
+      assert(Object.hasOwn(apiExamples,id),item.file)
+      if(lang==='zh')examples[apiExamples[id]]=blocks[0]
+      else assert.deepEqual(examples[apiExamples[id]],blocks[0])
+    }
+  }
+}
+collect(base+'404.html',dist('404.html'))
+for(const [path,to,hash] of targets) {
+  if(!byPath.has(to))assert(!to.endsWith('/')&&existsSync(join(root,'dist',to.slice(base.length))),path+' -> '+to)
+  if(hash)assert(byPath.get(to)?.has(hash),path+' -> '+to+'#'+hash)
+}
+console.log(`Checked ${byPath.size} HTML files, ${targets.length} internal links, both search indexes, sources and notices`)
+
+const sibling=resolve(root,process.env.RBLE_CORE??'../rble')
+const fromCore=name=>readFileSync(join(sibling,name),'utf8')
+if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
+  const api=JSON.parse(fromCore('accounts/openapi.json'))
+  const ajv=new Ajv({strict:false,validateFormats:false})
+  for(const [schema,example] of Object.entries(examples)){
+    const validate=ajv.compile({components:api.components,$ref:'#/components/schemas/'+schema})
+    if(!validate(example))throw Error(schema+' '+ajv.errorsText(validate.errors))
+  }
+  for(const methodPath of usedPaths){
+    const [method,route]=methodPath.split(' ')
+    assert(api.paths[route]?.[method],methodPath)
+  }
+  const policy=fromCore('accounts/src/policy.rs')
+  const bits=[...policy.matchAll(/const\s+([A-Z_]+)\s*=\s*1\s*<<\s*(\d+)/g)].map(([,s,n])=>[s,Number(n)])
+  assert.deepEqual(bits,permissions)
+  const descriptor=api.components.schemas.AssetDescriptor.properties
+  const formats=[...descriptor.static_format.enum,...descriptor.animated_format.anyOf[0].enum]
+  const validator=fromCore('accounts/src/cosmetics.rs')
+  for(const format of formats){
+    assert(validator.includes('"'+format+'"'),format)
+    for(const lang of languages)assert(books[lang].assets.html.includes('<code>'+format+'</code>'),format)
+  }
+  console.log(`Checked ${bits.length} permissions, ${formats.length} formats, ${usedPaths.size} operations and ${Object.keys(examples).length} examples against the core`)
+} else console.log('Standalone guide checks passed. Set RBLE_CORE to also check the API and Rust code.')

@@ -3,20 +3,23 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.14"
+    "bun": ">=1.2.20"
   },
   "scripts": {
-    "build": "node site/build.mjs",
-    "check": "node site/check.mjs",
-    "test": "npm run build && npm run check",
-    "preview": "node site/preview.mjs",
-    "browser": "node site/browser.mjs"
+    "build": "bun site/build.mjs",
+    "check": "bun site/check.mjs",
+    "test": "bun run build && bun run check",
+    "preview": "bun site/preview.mjs",
+    "browser": "bun site/browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",
-    "markdown-it": "15.1.0"
+    "markdown-it": "15.1.0",
+    "lucide-static": "1.94.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "ajv": "8.20.0",
     "playwright-core": "1.66.1"
   }
 }

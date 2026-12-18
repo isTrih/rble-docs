@@ -1,0 +1,24 @@
+# iOS 26 客户端
+
+iOS 使用 SwiftUI 与 AVAudioSession，通过 C ABI 连接[共享内核](doc:native)。应用标识为 `com.chaozj.rble`。工程与保留的 macOS 参考工程分开。
+
+## 构建模拟器版本
+
+在 Apple Silicon Mac 上安装 Xcode 26、CMake、Bun 和稳定 Rust 工具链，在 `rble` 根目录执行。工程构建阶段会为选中的平台编译 Rust 静态库。
+
+```sh
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
+xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
+  -configuration Debug -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
+
+模拟器可验证登录、频道状态、富文本、引用和退出。不要用模拟器推断蓝牙采集延迟或后台音频稳定性。
+
+## 检查真机音频
+
+会话偏好为 48 kHz 和 5 ms I/O，实际周期由当前路由协商。对听筒、外放、有线和蓝牙分别测试首字、双讲、拔耳机、切后台、来电中断和恢复。路由或采样率变化后确认设备重开，断开耳机时检查麦克风安全状态。对照[延迟指南](doc:latency)分别记录每条路由。
+
+## 分发测试版本
+
+在 Apple 团队下核对 App 记录、标识、签名能力和构建号。Release 构建需要 cargo-about 及锁定的依赖。用 Xcode Archive 归档，验证隐私说明与第三方声明，上传 App Store Connect。只有在处理完成且分配给测试组后，测试者才能通过 TestFlight 安装。

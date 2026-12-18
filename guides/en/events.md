@@ -1,0 +1,19 @@
+# WebSocket and domain events
+
+`/api/v1/ws` delivers changes to signed-in members. Data operations use [REST](doc:api). The stream drives refreshes and recovery. Voice media has a separate transport.
+
+## Authenticate and stay connected
+
+Native clients upgrade to WSS with a Bearer header. A browser must provide an allowed HTTPS Origin and login credentials to `POST /api/v1/ws/tickets`. Within 20 seconds, offer `rble.v1` then `rble.ticket.<ticket>` as subprotocols. The server selects only the former. Tickets are single use and origin bound. Keep credentials out of URLs and use exactly one upgrade method.
+
+Each account may open up to 16 connections. The server rechecks sessions every 2 seconds and sends Ping every 25 seconds. At a heartbeat check, it disconnects if more than 65 seconds have passed without Ping or Pong. Only respond with standard heartbeat frames. Reauthenticate on 4001 and back off on 1013.
+
+## Resume a subscription
+
+Omitting a cursor starts at the latest position. Wait for `ready`, load initial state and then apply pending notifications. Deduplicate by `event_id`. Persist `cursor` after successful handling and pass it as a query parameter on reconnect. Batches contain up to 64 events. Gaps in visible cursors are expected. Resubscribe and reload on `invalid_cursor`.
+
+Clients receive personal notifications, `directory.changed` and authorized events for the current mixed channel. On `message.sent`, `message.edited` or `message.withdrawn`, refresh using the [channel revision](doc:messages). Load a new snapshot on each move.
+
+## Transaction boundary
+
+A write transaction records both audit and outbox entries. An event carries `schema_version`, `type`, `occurred_at`, `aggregate_type`, `aggregate_id`, `aggregate_revision` and a minimal `payload`. Internal audit context stays private. Future [WASM](doc:wasm) and [Bot](doc:bots) consumers need independent grants and offsets.

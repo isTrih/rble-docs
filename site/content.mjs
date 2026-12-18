@@ -1,0 +1,71 @@
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import MarkdownIt from 'markdown-it'
+import {pages,byId,url,languages} from './catalog.mjs'
+
+export const root = join(import.meta.dir,'..')
+const md = new MarkdownIt({html:false, linkify:false, typographer:false})
+export const escape = md.utils.escapeHtml
+
+// Route only typed references into the current language, independent of
+// directory depth. Broken references must fail the build before deployment.
+md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
+  const link = tokens[i]
+  const href = link.attrGet('href')
+  if (href.startsWith('doc:')) {
+    const id = href.slice(4)
+    if (!Object.hasOwn(byId,id)) throw Error(`${env.file} links to unknown article ${id}`)
+    link.attrSet('href',url(env.lang,id))
+    env.links.add(id)
+  } else if (!/^https:\/\/[^/]/.test(href)) {
+    throw Error(`${env.file} has an unsupported link`)
+  }
+  return renderer.renderToken(tokens, i, options)
+}
+md.renderer.rules.table_open = () => '<div class="table-scroll"><table>'
+md.renderer.rules.table_close = () => '</table></div>\n'
+md.renderer.rules.image = () => {throw Error('Use a local figure with attribution')}
+
+function read(lang,page) {
+  const file = `guides/${lang}/${page.id}.md`
+  const source = readFileSync(join(root,file),'utf8').trim()
+  const match = source.match(/^# ([^\n]+)\n\n([^#][^\n]+)\n/)
+  if (!match) throw Error(`Missing article title or introduction in ${file}`)
+  const title = match[1].trim()
+  const env = {file,lang,links:new Set()}
+  const tokens = md.parse(source.slice(match[1].length + 4),env)
+  const sections = [{id:'',name:title,text:''}]
+  let section = sections[0]
+  // Bilingual headings share stable ordinal anchors. Only the rendered text
+  // enters the search index, never destinations, HTML or line numbers.
+  for (const [i,node] of tokens.entries()) {
+    if (node.type==='heading_open') {
+      if (node.tag!=='h2') throw Error('Expected h2 in '+file)
+      const id = 's'+sections.length
+      section = {id,name:tokens[i+1].content,text:''}
+      sections.push(section)
+      node.attrSet('id',id)
+    } else if (node.type==='inline' && tokens[i-1]?.type!=='heading_open') {
+      section.text+=' '+node.children.map(n=>n.content).join('')
+    } else if (node.type==='fence') {
+      section.text+=' '+node.content
+    }
+  }
+  for (const s of sections) s.text = s.text.replace(/\s+/gu,' ').trim()
+  const html = md.renderer.render(tokens,md.options,env)
+  if (sections.length<3 || sections.some(s=>!s.text)) throw Error('Incomplete article '+file)
+  return {...page,title,lang,file,sections,html,links:[...env.links],description:sections[0].text}
+}
+
+export function content() {
+  const books = Object.fromEntries(languages.map(lang=>[lang,
+    Object.fromEntries(pages.map(p=>[p.id,read(lang,p)]))
+  ]))
+  for (const {id} of pages) {
+    const zh = books.zh[id], en = books.en[id]
+    if (zh.sections.length!==en.sections.length || zh.links.sort().join()!==en.links.sort().join()) {
+      throw Error(`Bilingual headings or references disagree in ${id}`)
+    }
+  }
+  return books
+}

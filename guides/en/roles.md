@@ -1,0 +1,46 @@
+# Roles and permission bits
+
+Each account inherits Member and can hold several other roles. Global grants combine with bitwise OR. Scoped overrides follow priority. API masks are decimal strings.
+
+## Read the bit positions
+
+Bits start at zero. A single mask is `1 << bit`. Use `BigInt` in JavaScript. Viewing members and managing invitations together yields `"10"`. Unknown bits are rejected.
+
+| Bit | Identifier | Mask | Permission |
+|---|---|---|---|
+| 0 | `VOICE_CONNECT` | `1` | Connect to voice |
+| 1 | `MEMBERS_VIEW` | `2` | View members |
+| 2 | `USERS_MANAGE` | `4` | Manage accounts |
+| 3 | `INVITES_MANAGE` | `8` | Manage invitations |
+| 4 | `ROLES_MANAGE` | `16` | Manage roles |
+| 5 | `COSMETICS_MANAGE` | `32` | Manage cosmetics |
+| 6 | `COSMETICS_GRANT` | `64` | Grant or revoke cosmetics |
+| 7 | `AUDIT_READ` | `128` | Read audit log |
+| 8 | `CHANNEL_VIEW` | `256` | View channels |
+| 9 | `MESSAGES_SEND` | `512` | Send messages |
+| 10 | `THREADS_CREATE` | `1024` | Create topics |
+| 11 | `MEDIA_UPLOAD` | `2048` | Upload media |
+| 12 | `MENTION_ALL` | `4096` | Mention everyone |
+| 13 | `MESSAGES_MODERATE` | `8192` | Moderate messages |
+| 14 | `CONFIG_PUBLISH` | `16384` | Publish config |
+| 15 | `RELEASE_PUBLISH` | `32768` | Publish releases |
+| 16 | `PLUGINS_MANAGE` | `65536` | Manage plugins |
+| 17 | `BOTS_MANAGE` | `131072` | Manage bots |
+| 18 | `IP_HISTORY_VIEW` | `262144` | View IP history of other accounts (Owner only) |
+| 19 | `CHANNELS_MANAGE` | `524288` | Manage channels |
+| 20 | `MESSAGES_PIN` | `1048576` | Manage public pins |
+
+Bits 10–12 and 14–17 reserve future capabilities. Bit 18 requires the built-in Owner. Everyone can inspect their own records. `metadata` must be a JSON object of at most 4096 serialized bytes.
+
+## Apply overrides
+
+1. Combine Member and assigned roles. Reject a disabled account or invalid session first.
+2. Traverse the scopes supplied by the operation. Channel chat applies `server` then `channel`. The `group` and `resource` scopes are reserved.
+3. Within each scope apply lower priorities first, higher priorities next, and user overrides last. Deny wins at equal priority.
+4. Allow and Deny cannot overlap within a rule. Setting both to `"0"` removes it, restoring inheritance.
+
+For a read-only announcement room, apply `deny="512"` to Member and `allow="512"` to a higher-priority editor role. Check [native text permission](doc:acl) too, and keep the room in mixed mode.
+
+## Prevent privilege escalation
+
+Delegated roles must rank below the actor and contain only permissions the actor has. Scoped overrides cannot create global administration powers. Removing a denial also requires the corresponding permission. Granting or revoking a role forces a new sign-in for the target. Verify using a second test account in the [console](doc:console).

@@ -1,0 +1,23 @@
+# Opus and encrypted UDP
+
+Voice prefers `64738/UDP`. The [TLS control stream](doc:control) negotiates keys and counters for both directions. The relay uses channel membership, targets and ACLs. Media packets stay off the identity service and UI thread.
+
+## Read a packet
+
+Use the 1.5 encrypted envelope. Verify the peer, integrity and replay window before parsing. The first plaintext byte is 0 for `Audio` or 1 for `Ping`. See `src/MumbleUDP.proto` for fields. The sender sets a target. Receivers distinguish talkers by the server-provided `sender_session`. Use the stable member ID for persistent preferences.
+
+Each tick is 480 mono samples at 48 kHz. Advance `frame_number` in 10 ms units, so a two-tick packet advances it by 2. End a turn with `is_terminator`. The client caps plaintext media at 1024 bytes and reserves 32 bytes for headers at the Opus send boundary.
+
+## Budget the bitrate
+
+| Server bandwidth limit | Packet duration |
+|---|---|
+| Unlimited or at least 56 kbps | 10 ms |
+| 30 to under 56 kbps | 20 ms |
+| Below 30 kbps | 40 ms |
+
+Allow for relay header charges and headroom. Prefer 64 kbps Opus LowDelay where possible. Below a 40 kbps codec budget, switch to voice mode with in-band FEC. Receivers handle timing, gain and loss concealment per speaker, then soft-clip the mix.
+
+## Recover connectivity
+
+Only matching probe replies establish two-way UDP connectivity. A late reply or brief reordering should not cause route flapping. Use the type 1 TLS tunnel during sustained UDP loss and keep probing. Verify the return path for listen-only members after recovery. Discard queued speech older than 50 ms or from a previous capture generation. Check transitions and dropouts with the [test procedure](doc:latency).

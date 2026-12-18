@@ -1,52 +1,32 @@
-# Deploy with Docker Compose
+# Standalone voice container
 
-Install Docker Engine and Compose v2 on Linux. This builds from a pinned Rble commit. The first build downloads source and Ubuntu packages. [Offline images](doc:offline) are available for restricted networks.
+Standalone Compose uses the native guest and registered-user model for legacy voice installations. Rble invitations, the console and channel chat require [managed deployment](doc:managed).
 
-## Start the service
+## Start an isolated instance
+
+Use a shell with no other Compose project overrides. The host mapping defaults to loopback.
 
 ```sh
 git clone https://github.com/isTrih/rble-docker.git
 cd rble-docker
-docker compose config -q
-docker compose up -d --build --wait
-docker compose ps
+docker compose -f compose.yaml config -q
+docker compose -f compose.yaml up -d --build --wait
+docker compose -f compose.yaml ps
 ```
 
-Wait for `server` to become `healthy`. The process runs as UID 10001 with a read-only root filesystem. A volume named `state` supplies writable storage at `/data`. The first start generates a random guest password there. Recreating the container preserves it.
+The container runs as UID 10001. On first start it writes a random guest secret to `/data/rble.ini` on the `state` volume. Recreating the container preserves it. Manage the password through private volume access. Keep settings, command history and screen output out of support requests.
 
-## Get the connection details
-
-The default host endpoint is `127.0.0.1:64738`. Read the guest password in a private terminal without screen recording. Keep configuration out of support tickets and logs.
+## Check both transports
 
 ```sh
-docker compose exec -T server sed -n 's/^serverpassword=//p' /data/rble.ini
+docker compose -f compose.yaml port server 64738
+docker compose -f compose.yaml port --protocol udp server 64738
+docker compose -f compose.yaml exec -T server rble-health
+docker compose -f compose.yaml exec -T server cat /usr/local/share/doc/rble/REVISION
 ```
 
-[Set the admin password separately](doc:identity). The internal `0.0.0.0` listener is reachable on the container network, so keep untrusted workloads separate.
+The health check needs `allowping=true`. `RBLE_BIND_IP` and `RBLE_PORT` change only the host mapping and require container recreation. Review [networking and TLS](doc:network) before allowing external access.
 
-## Change the host port
+## Stop and maintain
 
-Add these lines to the project’s `.env` file. This example keeps host access local and the internal port at 64738.
-
-```ini
-RBLE_BIND_IP=127.0.0.1
-RBLE_PORT=26473
-```
-
-```sh
-docker compose up -d --wait
-docker compose port server 64738
-docker compose port --protocol udp server 64738
-```
-
-Changing port mappings recreates the container. Review [networking and TLS](doc:network) before opening access. A welcome message or a guest password can be [updated live](doc:reload).
-
-## Routine operations
-
-```sh
-docker compose logs --tail 50 server
-docker compose exec -T server cat /usr/local/share/doc/rble/REVISION
-docker compose exec -T server rble-health
-```
-
-The health check uses a local UDP status query and requires `allowping=true`. Stop with `docker compose stop server`. Avoid `down -v` on a production project because it deletes persistent volumes.
+`docker compose -f compose.yaml stop server` preserves state. Cleanup with `-v` may delete the database. Verify restoration using the [backup guide](doc:backup). A welcome text change can use [live reload](doc:reload).

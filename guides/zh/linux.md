@@ -1,6 +1,6 @@
-# Ubuntu 与 systemd
+# Ubuntu 独立语音服务
 
-这条路径适合直接管理 Linux 进程的主机。标准构建在 Ubuntu 24.04 LTS 的 x86-64 环境验证，使用 Qt 5、OpenSSL、Protobuf 和 SQLite。
+可以用 systemd 直接管理独立语音进程。需要账号服务时请按[托管部署](doc:managed)操作。标准构建在 Ubuntu 24.04 LTS 的 x86-64 环境验证，使用 Qt 5、OpenSSL、Protobuf 和 SQLite。
 
 ## 编译和测试
 
@@ -22,8 +22,7 @@ build/rble-server --version
 sudo bash ops/install.sh
 sudoedit /etc/rble/rble.ini
 sudo systemctl enable --now rble
-sudo systemctl status rble --no-pager
-sudo journalctl -u rble -n 40 --no-pager
+sudo systemctl is-active rble
 ```
 
 安装脚本创建独立系统用户、配置目录、状态目录和服务单元，不覆盖已有 INI 文件。示例只绑定回环地址，默认没有访客密码。请在远程开放前填写 `serverpassword`。服务账号必须能读配置和证书，并能写入 `/var/lib/rble`。

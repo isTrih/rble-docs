@@ -3,7 +3,9 @@
 export const groups = [
   ['开始使用', 'Get started', 'book', [
     ['intro', '_index.md'],
+    ['connect', 'join/'],
     ['server', 'mumble-server/_index.md'],
+    ['managed', 'server/managed/'],
     ['docker', 'server/docker/'],
     ['linux', 'server/linux/'],
     ['offline', 'server/offline/'],
@@ -15,20 +17,42 @@ export const groups = [
     ['config', 'administration/config-file/index.md'],
     ['reload', 'administration/live-reload/'],
     ['identity', 'administration/accounts/'],
+    ['console', 'administration/console/'],
+    ['roles', 'administration/roles/'],
+    ['channels', 'administration/channels/'],
+    ['cosmetics', 'administration/cosmetics/'],
+    ['region', 'administration/location/'],
     ['acl', 'administration/acl/index.md'],
     ['backup', 'administration/backups/'],
     ['debug', 'administration/troubleshooting/'],
   ]],
   ['开发与协议', 'Client development', 'code', [
     ['developer', 'developer/_index.md'],
+    ['native', 'developer/native/'],
+    ['slint', 'developer/desktop/'],
+    ['ios', 'developer/ios/'],
+    ['api', 'developer/api/'],
     ['control', 'developer/control/'],
     ['voice', 'developer/voice/'],
+    ['latency', 'developer/voice/latency/'],
+    ['assets', 'developer/assets/'],
+    ['events', 'developer/events/'],
     ['messages', 'developer/messages/'],
     ['cvp', 'developer/channel-viewer-protocol/index.md'],
     ['markup', 'html-and-css.md'],
     ['translation', 'developer/translation.md'],
   ]],
-  ['管理脚本', 'Server scripting', 'terminal', [
+  ['后续开发', 'Roadmap', 'route', [
+    ['media', 'roadmap/media/'],
+    ['im', 'roadmap/im/'],
+    ['config-cloud', 'roadmap/remote-config/'],
+    ['release', 'roadmap/releases/'],
+    ['wasm', 'roadmap/wasm/'],
+    ['bots', 'roadmap/bots/'],
+    ['music', 'roadmap/music/'],
+    ['android', 'roadmap/android/'],
+  ]],
+  ['管理脚本参考', 'Scripting reference', 'terminal', [
     ['scripts', 'mumble-server/scripting/_index.md'],
     ['ice', 'mumble-server/scripting/ice/_index.md'],
     ['compile', 'mumble-server/scripting/ice/compiling.md'],
@@ -77,7 +101,7 @@ export const pages = groups.flatMap(([zh, en, icon, entries], section) =>
       ? 'documentation/' + path.replace(/_?index\.md$/, '').replace(/\.md$/, '/')
       : 'documentation/' + path
     const cc = ['ice', 'compile', 'endpoint', 'php', 'php-setup', 'glacier', 'rpc'].includes(id)
-    return { id, route, upstream, cc, section, group: { zh, en }, icon, reference: section >= 4 && section <= 6 }
+    return { id, route, upstream, cc, section, group: { zh, en }, icon, reference: ['terminal', 'screen', 'layers', 'game'].includes(icon), planned: icon === 'route' }
   })
 )
 export const byId = Object.fromEntries(pages.map(page => [page.id, page]))

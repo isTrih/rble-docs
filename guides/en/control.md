@@ -1,0 +1,25 @@
+# TLS control protocol
+
+Port `64738/TCP` carries Mumble 1.5 control frames. In managed mode the [account service](doc:api) issues a voice ticket. The voice process verifies it over a private Unix socket. Clients use only the public TLS services.
+
+## Request one admission ticket
+
+After login, send the target server number to `POST /api/v1/voice/tickets`. The current channel service uses instance 1.
+
+```json
+{ "server": 1 }
+```
+
+A ticket lasts 30 seconds and is bound to the login session and voice server. Verify the certificate and host, then put the username and ticket into the username and password fields of `Authenticate`. Request a fresh ticket on reconnect. Keep tickets out of storage, URLs and crash reports.
+
+## Frame the handshake
+
+Read a two-byte type and four-byte payload length, both in network byte order. Decode the payload using `src/Mumble.proto`. The Rust client limits a frame to 1 MiB, a type 1 media tunnel to 1024 bytes and initial synchronization to 8 MiB in total.
+
+1. Receive a compatible `Version`, reply with the client version and send `Authenticate` with Opus enabled.
+2. Apply `CryptSetup`, `ChannelState`, `UserState` and other incremental state.
+3. Once `ServerSync` confirms this session, verify the root channel and cipher state and start [UDP probes](doc:voice).
+
+## Switch or revoke a session
+
+Request a move with `UserState.channel_id`. Wait for server confirmation before changing rooms. Stop old audio while waiting and preserve independent microphone and speaker settings. On rejection or removal, invalidate stale playout and room views. Refresh [channel state](doc:messages) upon rejoining to avoid showing messages in the wrong room.
