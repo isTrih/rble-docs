@@ -111,6 +111,9 @@ ${modal}
   const previewLabel = t(`桌面预览版 ${build} · ${version}`,`Desktop preview ${build} · ${version}`)
   const requirements = client => client.platform==='android' ? 'Android 14+ · ARM64' : client.system + ' · ' +
     (client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
+  const shortRequirements = client => client.platform==='android'
+    ? '14+ · ARM64 · APK'
+    : requirements(client).replace(/^(Windows|macOS) /,'')
   function downloadList() {
     return `<div class="packages">
       <div class="edition"><strong>${t('原生客户端','Native apps')} · ${version}</strong><a href="${release}">${previewLabel}${icon('arrow-up-right')}</a></div>
@@ -170,11 +173,13 @@ ${modal}
           <p>${description}</p>
           <div class="clients">
           ${clients.map(client=>`<a href="${client.mirror??client.original}" rel="noreferrer">
-            <span><strong>${client.name}</strong> <small>${client.platform==='android'?'14+ · ARM64 · APK':requirements(client)}</small></span>
+            <span><strong>${client.name}</strong> <small>${shortRequirements(client)}</small></span>
             <span class="sr-only">${client.mirror?t('镜像下载','Mirror download'):t('下载','Download')}</span>${icon('download')}</a>`).join('')}
           </div>
-          <div class="download-meta">${t('桌面镜像 · Android 直连','Desktop mirrors · Direct APK')}
-            ${article('downloads',t('原始下载与校验','Originals and checksums')+icon('arrow-right'))}</div>
+          <div class="download-meta">
+            <span>${t('镜像慢？试试直连','Slow mirror? Download directly')}</span>
+            ${clients.filter(c=>c.storage).map(c=>`<a href="${c.storage}" rel="noreferrer" aria-label="${c.name} ${t('直连下载','direct download')}">${c.name}${icon('download')}</a>`).join('')}
+            ${article('downloads',t('所有来源与校验','All sources and checksums')+icon('arrow-right'))}</div>
           <small class="signing">${t('Windows 未签名，Mac 已签名并公证，Android 已签名。','Windows is unsigned. Mac is signed and notarized. Android is signed.')}</small>
         </div>
         <div class="sound" aria-hidden="true">${wave()}<img src="${base}rble.svg" width="384" height="384" alt=""></div>

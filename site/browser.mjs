@@ -63,6 +63,8 @@ try {
     await visit(lang)
     await inspect('home-'+lang)
     assert.deepEqual(await page.locator('.clients a').evaluateAll(nodes=>nodes.map(a=>a.href)),clients.map(c=>c.mirror??c.original))
+    assert.deepEqual(await page.locator('.download-meta a[rel="noreferrer"]').evaluateAll(nodes=>nodes.map(a=>a.href)),
+      clients.map(c=>c.storage).filter(Boolean))
     await page.locator('.primary a').first().click()
     await page.waitForURL(origin+url(lang,'downloads'))
     await inspect('downloads-'+lang)

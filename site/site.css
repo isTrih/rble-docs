@@ -98,7 +98,7 @@ footer a {color:var(--muted)}
 .clients a:hover {text-decoration:none;background:var(--press)}
 .clients a:active {transform:translateY(1px)}
 .clients strong {font-weight:770;font-size:1.1rem;display:block}
-.clients small {display:block;color:inherit;font-weight:540;font-size:.79rem;margin-top:1px;white-space:normal}
+.clients small {display:block;color:inherit;font-weight:540;font-size:.79rem;margin-top:1px;white-space:normal;text-wrap:balance;word-break:keep-all}
 .clients svg {width:22px;height:22px}
 .download-meta,.download-meta a,.edition,.edition a,.more {display:flex;align-items:center}
 .download-meta,.signing {font-size:.86rem;color:var(--muted);line-height:1.65}

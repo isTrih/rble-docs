@@ -23,9 +23,15 @@ const patches=channel.packages.flatMap(p=>p.deltas.map(({patch,from_build})=>{
 for(const client of [...clients,...patches]) {
   for(const source of (client.mirror?['original','mirror','storage']:['original'])) {
     const label=client.file+' '+source
+    let failure='request failed'
     try {
       const response=await fetch(client[source],{signal:AbortSignal.timeout(150_000)})
-      if(response.status!==200 || !response.url.startsWith('https://')) throw Error()
+      if(response.status!==200 || !response.url.startsWith('https://')) {
+        failure=response.status!==200?'HTTP '+response.status:'unexpected protocol'
+        await response.body?.cancel()
+        throw Error()
+      }
+      failure='download interrupted or invalid size'
       let count=0
       const hash=new Bun.CryptoHasher('sha256')
       for await(const chunk of response.body) {
@@ -33,10 +39,12 @@ for(const client of [...clients,...patches]) {
         if(count>client.bytes) throw Error()
         hash.update(chunk)
       }
-      if(count!==client.bytes || hash.digest('hex')!==client.sha256) throw Error()
+      if(count!==client.bytes) throw Error()
+      failure='SHA-256 mismatch'
+      if(hash.digest('hex')!==client.sha256) throw Error()
       console.log(label,'size and SHA-256 verified')
     } catch {
-      console.error(label,'download or integrity check failed')
+      console.error(label,failure)
       process.exitCode=1
     }
   }

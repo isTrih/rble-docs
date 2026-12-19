@@ -86,10 +86,10 @@ for(const lang of languages){
           assert(!c.mirror)
         }else assert.equal(c.mirror,'https://all.hlmirror.com/'+c.original)
         assert.equal(html.split('href="'+(c.mirror??c.original)+'"').length,2)
+        if(c.storage)assert.equal(html.split('href="'+c.storage+'"').length,2)
         if(id==='downloads'){
           assert(html.includes('href="'+c.original+'"') && html.includes('href="'+release+'"'))
           assert(html.includes('<code>'+c.sha256+'</code>'))
-          if(c.storage)assert(html.includes('href="'+c.storage+'"'))
           assert(books[lang][id].html.includes(c.file),'Update the verification example for '+c.platform)
         }
       }
