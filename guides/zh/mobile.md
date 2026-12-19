@@ -1,6 +1,6 @@
 # 手机上通话与锁屏
 
-手机通话功能目前供内部测试。iPhone 通过指定的 TestFlight 邀请安装，Android 仅有内部构建。官网[下载页](doc:downloads)只提供公开的桌面预览版。
+Android 14+ ARM64 手机可在[下载页](doc:downloads)直接安装已签名的 APK。iPhone 通过指定的 TestFlight 邀请安装。
 
 ## 进入频道
 

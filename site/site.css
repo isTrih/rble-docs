@@ -86,13 +86,19 @@ footer a {color:var(--muted)}
 .actions .primary-button:hover {background:var(--press);color:var(--paper)}
 .secondary-button {background:var(--soft);color:var(--ink)}
 .secondary-button:hover {background:var(--selected)}
-.clients {display:flex;gap:14px;margin-top:30px;max-width:470px}
-.clients a {flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 19px;
+.clients {display:flex;gap:12px;margin-top:30px;max-width:580px;flex-wrap:wrap}
+.clients a:last-child {background:var(--soft);color:var(--accent)}
+.clients a:last-child:hover {background:var(--selected)}
+@media(min-width:761px) and (max-width:1160px), (max-width:610px) {
+  .clients a:last-child {flex-basis:100%;display:flex;align-items:center;justify-content:space-between}
+  .clients a:last-child span:first-child {display:flex;align-items:baseline;gap:9px}
+}
+.clients a {flex:1;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:13px 13px;
   background:var(--accent);color:var(--paper);border-radius:12px;line-height:1.5}
 .clients a:hover {text-decoration:none;background:var(--press)}
 .clients a:active {transform:translateY(1px)}
 .clients strong {font-weight:770;font-size:1.1rem;display:block}
-.clients small {display:block;color:inherit;font-weight:540;font-size:.79rem;margin-top:1px;white-space:nowrap}
+.clients small {display:block;color:inherit;font-weight:540;font-size:.79rem;margin-top:1px;white-space:normal}
 .clients svg {width:22px;height:22px}
 .download-meta,.download-meta a,.edition,.edition a,.more {display:flex;align-items:center}
 .download-meta,.signing {font-size:.86rem;color:var(--muted);line-height:1.65}

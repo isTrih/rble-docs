@@ -53,7 +53,7 @@ const ids=pages.map(p=>p.id).sort()
 assert.equal(new Set(ids).size,ids.length)
 assert.deepEqual(pages.filter(p=>p.section===0).map(p=>p.id),
   ['intro','downloads','connect','talk','mobile','chat','account','help'])
-assert.deepEqual(clients.map(c=>[c.platform,c.arch]),[['windows','x64'],['macos','arm64']])
+assert.deepEqual(clients.map(c=>[c.platform,c.arch]),[['windows','x64'],['macos','arm64'],['android','arm64']])
 for(const lang of languages){
   assert.deepEqual(readdirSync(join(root,'guides',lang)).filter(n=>n.endsWith('.md')).map(n=>n.slice(0,-3)).sort(),ids)
   const data=dist('search-'+lang+'.json')
@@ -70,8 +70,12 @@ for(const lang of languages){
     if(!id || id==='downloads'){
       for(const c of clients){
         assert.match(c.sha256,/^[0-9a-f]{64}$/)
-        assert.equal(c.mirror,'https://all.hlmirror.com/'+c.original)
-        assert.equal(html.split('href="'+c.mirror+'"').length,2)
+        if(c.platform==='android'){
+          assert.equal(c.original,'https://chat.trih.top:64740/rble-media/media/releases/android/'+c.file)
+          assert.match(c.file,/^Rble-\d+\.\d+\.\d+-\d+-android-arm64\.apk$/)
+          assert(!c.mirror)
+        }else assert.equal(c.mirror,'https://all.hlmirror.com/'+c.original)
+        assert.equal(html.split('href="'+(c.mirror??c.original)+'"').length,2)
         if(id==='downloads'){
           assert(html.includes('href="'+c.original+'"') && html.includes('href="'+release+'"'))
           assert(html.includes('<code>'+c.sha256+'</code>'))

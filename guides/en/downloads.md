@@ -1,6 +1,6 @@
 # Download and install
 
-The mirror and GitHub offer the same ZIP. If the mirror is unavailable, use the direct GitHub link for your platform. You’ll also need your server address and an account or invitation.
+Download Android directly from Rble storage. The desktop mirror and GitHub offer the same ZIP. If the mirror is unavailable, use the direct GitHub link for your platform. You’ll also need your server address and an account or invitation.
 
 ## Install on Windows
 
@@ -21,6 +21,14 @@ Open **Apple menu → About This Mac**. Check for macOS 26 or later and an Apple
 3. Allow microphone access when you first test your sound or unmute.
 
 The Mac build is signed with Developer ID and notarized by Apple. The stapled ticket, Gatekeeper assessment and app launch were verified after extraction.
+
+## Install on Android
+
+Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-3-android-arm64.apk` and its checksum to the download above.
+
+1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
+2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled.
+3. Future versions with the same signature can update this installation in place. The internal test build has its own app ID and data. Sign in again when you switch to the public app.
 
 ## Verify your download
 
@@ -44,4 +52,4 @@ If the checksums differ, keep the file closed. Delete the downloaded copy, downl
 
 Choose **退出 Rble** in the tray or menu bar before updating. Extract the new app separately and keep the old copy until you can sign in and join a call. For help, see [common problems](doc:help).
 
-iPhone uses invitation-only TestFlight. Android 14+ on ARM64 is in private testing. There are no public mobile links or browser client. Testers can read [mobile calls and the lock screen](doc:mobile).
+iPhone uses invitation-only TestFlight. Android is available above. There is no browser client. See [mobile calls and the lock screen](doc:mobile).

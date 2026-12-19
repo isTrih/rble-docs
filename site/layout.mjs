@@ -109,20 +109,21 @@ ${modal}
     </div>`
   }
   const previewLabel = t(`桌面预览版 2 · ${version}`,`Desktop preview 2 · ${version}`)
-  const requirements = client => client.system + ' · ' +
+  const requirements = client => client.platform==='android' ? 'Android 14+ · ARM64' : client.system + ' · ' +
     (client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
   function downloadList() {
     return `<div class="packages">
-      <div class="edition"><strong>${previewLabel}</strong><a href="${release}">${t('版本说明','Release notes')}${icon('arrow-up-right')}</a></div>
+      <div class="edition"><strong>${t('原生客户端','Native apps')} · ${version}</strong><a href="${release}">${previewLabel}${icon('arrow-up-right')}</a></div>
       ${clients.map(client=>{
+        const apk = client.platform==='android'
         const signed = client.platform==='macos'
-        const status = signed?t('已签名并通过 Apple 公证','Signed and notarized by Apple'):t('未签名','Unsigned')
+        const status = apk?t('发行签名 · 构建 3','Release signed · Build 3'):signed?t('已签名并通过 Apple 公证','Signed and notarized by Apple'):t('未签名','Unsigned')
         return `<section class="package" aria-label="${client.name}">
           <strong>${requirements(client)}</strong>
-          <div class="package-meta">${status} · ZIP · ${(client.bytes/1e6).toFixed(1)} MB</div>
+          <div class="package-meta">${status} · ${client.format} · ${(client.bytes/1e6).toFixed(1)} MB</div>
           <div class="actions">
-            <a href="${client.mirror}" class="primary-button" rel="noreferrer" aria-label="${client.name} ${t('镜像下载','mirror download')}">${icon('download')}${t('镜像下载','Mirror download')}</a>
-            <a href="${client.original}" rel="noreferrer" aria-label="${client.name} ${t('GitHub 原始下载','Direct from GitHub')}">${t('GitHub 原始下载','Direct from GitHub')}${icon('arrow-up-right')}</a>
+            ${apk?`<a href="${client.original}" class="primary-button" rel="noreferrer">${icon('download')}${t('下载 Android 安装包','Download APK')}</a>`:`<a href="${client.mirror}" class="primary-button" rel="noreferrer" aria-label="${client.name} ${t('镜像下载','mirror download')}">${icon('download')}${t('镜像下载','Mirror download')}</a>
+            <a href="${client.original}" rel="noreferrer" aria-label="${client.name} ${t('GitHub 原始下载','Direct from GitHub')}">${t('GitHub 原始下载','Direct from GitHub')}${icon('arrow-up-right')}</a>`}
           </div>
           <details><summary>${t('查看 SHA-256 校验值','Show SHA-256 checksum')}</summary>
             <p>${client.file}</p><pre><code>${client.sha256}</code></pre></details>
@@ -167,13 +168,13 @@ ${modal}
         <div class="intro"><h1>${t('开麦，<br>在自己的频道。','Your channel.<br>Your voice.')}</h1>
           <p>${description}</p>
           <div class="clients">
-          ${clients.map(client=>`<a href="${client.mirror}" rel="noreferrer">
-            <span><strong>${client.name}</strong> <small>${requirements(client)}</small></span>
-            <span class="sr-only">${t('镜像下载','Mirror download')}</span>${icon('download')}</a>`).join('')}
+          ${clients.map(client=>`<a href="${client.mirror??client.original}" rel="noreferrer">
+            <span><strong>${client.name}</strong> <small>${client.platform==='android'?'14+ · ARM64 · APK':requirements(client)}</small></span>
+            <span class="sr-only">${client.mirror?t('镜像下载','Mirror download'):t('下载','Download')}</span>${icon('download')}</a>`).join('')}
           </div>
-          <div class="download-meta">${previewLabel} · ${t('镜像下载','Mirror downloads')}
+          <div class="download-meta">${t('桌面镜像 · Android 直连','Desktop mirrors · Direct APK')}
             ${article('downloads',t('原始下载与校验','Originals and checksums')+icon('arrow-right'))}</div>
-          <small class="signing">${t('Windows 版未签名，Mac 版已签名并通过 Apple 公证。','Windows is unsigned. The Mac build is signed and notarized.')}</small>
+          <small class="signing">${t('Windows 未签名，Mac 已签名并公证，Android 已签名。','Windows is unsigned. Mac is signed and notarized. Android is signed.')}</small>
         </div>
         <div class="sound" aria-hidden="true">${wave()}<img src="${base}rble.svg" width="384" height="384" alt=""></div>
       </div>

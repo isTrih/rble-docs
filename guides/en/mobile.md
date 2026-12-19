@@ -1,6 +1,6 @@
 # Calls and the lock screen
 
-Mobile builds are in private testing. The iPhone app requires a specific TestFlight invitation. Android has an internal build. The [downloads page](doc:downloads) lists the public desktop previews.
+Install the signed APK for Android 14+ ARM64 from [downloads](doc:downloads). The iPhone app requires a TestFlight invitation.
 
 ## Join a channel
 

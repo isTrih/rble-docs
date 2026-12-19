@@ -2,7 +2,7 @@
 import {clients} from './downloads.mjs'
 
 for(const client of clients) {
-  for(const source of ['original','mirror']) {
+  for(const source of (client.mirror?['original','mirror']:['original'])) {
     const label=client.file+' '+source
     try {
       const response=await fetch(client[source],{signal:AbortSignal.timeout(150_000)})

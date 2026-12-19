@@ -1,6 +1,6 @@
 # Android 14+ 原生端
 
-Android 内部构建仅支持 arm64-v8a。Kotlin 与 Jetpack Compose 通过 JNI 调用[共享内核](doc:native)。实际通话和后台使用见[手机指南](doc:mobile)。
+Android [公开安装包](doc:downloads)仅支持 arm64-v8a。Kotlin 与 Jetpack Compose 通过 JNI 调用[共享内核](doc:native)。实际通话和后台使用见[手机指南](doc:mobile)。
 
 ## 构建和检查
 

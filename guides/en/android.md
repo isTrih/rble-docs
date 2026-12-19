@@ -1,6 +1,6 @@
 # Native Android 14+ client
 
-Internal Android builds target arm64-v8a. Kotlin and Jetpack Compose call the [shared core](doc:native) over JNI. See [mobile calls](doc:mobile) for in-call controls and background behavior.
+The [public Android APK](doc:downloads) targets arm64-v8a. Kotlin and Jetpack Compose call the [shared core](doc:native) over JNI. See [mobile calls](doc:mobile) for in-call controls and background behavior.
 
 ## Build and check
 
