@@ -16,6 +16,10 @@
 
 当前语音会话可在混合或纯语音频道接收 `appearance.changed`。通知中 `aggregate_id` 为成员 ID，`aggregate_revision` 为资料版本，`payload` 为空对象。客户端合并短时间内的通知，通过 `POST /api/v1/members/cards` 分批刷新，每批最多 100 人。切换频道或恢复连接时重新获取当前成员卡。纯语音频道不接收文字事件。断线回放也按当前会话和权限过滤。
 
+## 客户端配置
+
+收到 `config.changed` 后，用当前设备的凭据重新请求[外观快照](doc:config-cloud)，带上原有 ETag。通知只含修订信息和空的 `payload`，不含规则、设备 ID 或分组。素材下架会让同一版配置的校验值改变。收到相同版本号时仍要核查 ETag。登录、重连、等级或角色变化和到达 `next_change` 时也要刷新。
+
 ## 事务边界
 
 写事务同时记录审计和 outbox。事件包括 `schema_version`、`type`、`occurred_at`、`aggregate_type`、`aggregate_id`、`aggregate_revision` 和最小化的 `payload`。内部审计上下文不直接发给成员。后续 [WASM](doc:wasm) 和 [Bot](doc:bots) 各自需要授权和消费位置。

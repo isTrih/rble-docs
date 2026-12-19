@@ -17,6 +17,8 @@ Clients select a `zstd-prefix-v1` patch for the installed build. The dictionary 
 3. Check the result against its own signed size and digest. Desktop installers use different packaging for identical app binaries. The reconstructed APK is byte-identical to the full APK.
 4. Recheck the file and session before installation. A failed check leaves the running build intact.
 
+From desktop preview 4 to 5 the Windows patch is 6,078,693 bytes and the Mac patch is 6,241,443 bytes. The Android build 5 to 6 patch is 2,989,789 bytes. This saves about 67%, 73% and 87% of the respective full downloads. Other versions depend on an exact base match.
+
 ## Installation
 
 | Platform | Behavior |
@@ -30,4 +32,4 @@ Clients select a `zstd-prefix-v1` patch for the installed build. The dictionary 
 
 Publish immutable full installers and patches first. Verify every download and digest before updating the pointer with an ETag precondition. Signing material stays in the build environment. Renew the manifest before expiry.
 
-Stable and beta channels, phased rollout, minimum versions and icon pack policies are planned. Themes and other non-executable resources will have their own manifests. See [remote configuration](doc:config-cloud).
+[Community themes and icons](doc:config-cloud) use an independent configuration snapshot. Clients report their icon pack version. When a preset requires a newer pack, they display Classic and suggest an update. Binary releases use the `preview` channel. Stable and beta channels, phased rollouts and minimum versions are planned.

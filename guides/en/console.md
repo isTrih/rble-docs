@@ -21,4 +21,4 @@ The page shows a new [invite](doc:identity) or reset credential only once. Trans
 
 ## Delegate and audit
 
-Assign [roles](doc:roles). Channel managers can edit [profiles and layout](doc:channels). Cosmetic managers maintain the [catalog and grants](doc:cosmetics). Check the target and audit entry after a change. Some pages may be hidden, and the server checks each request independently. Remote configuration, plugin and distribution panels are planned.
+Assign [roles](doc:roles). Channel managers can edit [profiles and layout](doc:channels). Cosmetic managers maintain the [catalog and grants](doc:cosmetics). Check the target and audit entry after a change. Some pages may be hidden, and the server checks each request independently. Use [Client configuration](doc:config-cloud) to preview a theme for a device or restore a revision. Plugin and release administration are still in development.

@@ -16,6 +16,10 @@ Clients receive personal notifications, `directory.changed` and authorized event
 
 The active voice session can receive `appearance.changed` in mixed and voice-only channels. The event uses the member ID as `aggregate_id` and their profile revision as `aggregate_revision`, with an empty `payload` object. Coalesce bursts and refresh up to 100 cards per `POST /api/v1/members/cards` request. Refresh cards after moving or reconnecting. Voice-only channels never receive text events. Replay checks current membership and permissions too.
 
+## Client configuration
+
+On `config.changed`, request the [appearance snapshot](doc:config-cloud) again with the current device session and the last ETag. The event carries a revision and an empty `payload`. It omits device IDs, groups and targeting rules. Removing an asset can change the checksum within the same revision, so check the ETag even when the revision matches. Refresh on sign-in, reconnect, role or level changes, and at `next_change`.
+
 ## Transaction boundary
 
 A write transaction records both audit and outbox entries. An event carries `schema_version`, `type`, `occurred_at`, `aggregate_type`, `aggregate_id`, `aggregate_revision` and a minimal `payload`. Internal audit context stays private. Future [WASM](doc:wasm) and [Bot](doc:bots) consumers need independent grants and offsets.

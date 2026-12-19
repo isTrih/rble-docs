@@ -2,6 +2,8 @@
 
 Download Android directly from Rble storage. For desktop, choose the mirror, Rble storage or GitHub. All three sources offer the same installer in Simplified Chinese. You’ll also need your server address and an account or invitation.
 
+Desktop preview 5 and Android build 6 add [community themes and icons](doc:config-cloud). Rble reuses cached pictures and videos across restarts. There is no fixed disk quota. You can [inspect or clear the cache](doc:chat) in settings.
+
 ## Install on Windows
 
 Use an x64 PC running Windows 10 22H2 or later. Check **Settings → System → About → System type**. This build targets x64 processors only.
@@ -24,7 +26,7 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 ## Install on Android
 
-Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-5-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-6-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled.
@@ -37,13 +39,13 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-4-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-5-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.1.0-4-macos-arm64.pkg
+shasum -a 256 Rble-0.1.0-5-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.

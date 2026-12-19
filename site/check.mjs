@@ -15,7 +15,7 @@ const examples={}
 const usedPaths=new Set()
 const permissions=[]
 const tags=['manrope.txt','lucide.txt','image-credits.txt','LICENSE.txt']
-const apiExamples={api:'Device',control:'IssueVoice',assets:'Cosmetic',messages:'SendMessage',music:'JukeboxCommandV1'}
+const apiExamples={api:'Device',control:'IssueVoice',assets:'Cosmetic',messages:'SendMessage',music:'JukeboxCommandV1','config-cloud':'ConfigRule'}
 const checkPrivate=(file,text)=>{
   // Never print the matched data.
   const unsafe=/(?:BEGIN [A-Z ]*PRIVATE KEY|(?:[?&](?:key|token|secret|signature)=\S+)|(?:gh[pousr]_|github_pat_)[a-z\d_]{16,}|(?:ASIA|AKIA)[0-9A-Z]{16}|Bearer [a-z\d_-]{32,}|rble-v1:[a-z\d_-]{43}|\/Users\/[^/]+\/|\/\.ssh\/|(?:\d{1,3}\.){3}\d{1,3})/gi
@@ -126,6 +126,10 @@ for(const lang of languages){
     if(blocks.length || id in apiExamples){
       assert.equal(blocks.length,1,item.file)
       assert(Object.hasOwn(apiExamples,id),item.file)
+      if(id==='config-cloud'){
+        assert(Array.isArray(blocks[0]) && blocks[0].length===1,item.file)
+        blocks[0]=blocks[0][0]
+      }
       if(lang==='zh')examples[apiExamples[id]]=blocks[0]
       else assert.deepEqual(examples[apiExamples[id]],blocks[0])
     }

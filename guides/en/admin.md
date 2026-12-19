@@ -4,7 +4,7 @@ Open the shield in the channel header to reach **管理中心** (Management). On
 
 ## Run the community from your phone
 
-![Management on an iPhone with all nine tools enabled](../../site/assets/manager.png)
+![Management on an iPhone showing the available tools](../../site/assets/manager.png)
 
 | Task | Where to start |
 | --- | --- |
@@ -14,6 +14,7 @@ Open the shield in the channel header to reach **管理中心** (Management). On
 | Delegate tasks | Create a role in **角色与权限** and assign it on the member page. Use **权限覆写** for individual channel rules. |
 | Set the default voice room, groups and announcements | Open **频道与论坛**. Headings organize the list. Forums only carry text and attachments. |
 | Grant a badge or title | In **装扮库**, provide a still and optional animation. Grant, expire or revoke it on the member page. |
+| Set a theme or welcome message | Open [Client configuration](doc:config-cloud), add a rule and preview it before publishing. Set an end time or restore an earlier revision. |
 | Moderate uploads | In **媒体存储**, filter by account ID and check the upload ID and purpose before removal. Cached copies may persist. |
 | Check presence and changes | **运行状态** shows voice and messaging presence. A dash means the voice heartbeat expired. Inspect changes in **操作审计**. |
 
@@ -32,4 +33,4 @@ Check the server address, build number and actual permissions. A custom role nam
 
 Online clients refresh when an existing role changes. Assigning or removing a role invalidates the affected member's sessions. Sign in again. If direct uploads are disabled, the operator needs to enable [object storage](doc:media). iOS build 5 and earlier lack the full mobile management screen.
 
-Remote configuration, releases, plugins and bot management remain in development. Reserved bits alone do not enable those tools.
+Release, plugin and bot management remain in development. Reserved bits alone do not enable those tools.

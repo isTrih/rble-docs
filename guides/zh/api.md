@@ -22,7 +22,7 @@ curl --fail --silent --show-error "$base/openapi.json" -o openapi.json
   "device_id": "demo-desktop-01",
   "platform": "windows",
   "app_version": "0.1.0",
-  "icon_pack_version": 1
+  "icon_pack_version": 2
 }
 ```
 

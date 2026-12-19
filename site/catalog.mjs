@@ -29,6 +29,7 @@ export const groups = [
     ['reload', 'administration/live-reload/'],
     ['identity', 'administration/accounts/'],
     ['console', 'administration/console/'],
+    ['config-cloud', 'roadmap/remote-config/'],
     ['roles', 'administration/roles/'],
     ['channels', 'administration/channels/'],
     ['cosmetics', 'administration/cosmetics/'],
@@ -56,7 +57,6 @@ export const groups = [
     ['translation', 'developer/translation.md'],
   ]],
   ['后续开发', 'Roadmap', 'route', [
-    ['config-cloud', 'roadmap/remote-config/'],
     ['wasm', 'roadmap/wasm/'],
     ['bots', 'roadmap/bots/'],
     ['music', 'roadmap/music/'],
