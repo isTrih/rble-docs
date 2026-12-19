@@ -23,7 +23,7 @@ Clients select a `zstd-prefix-v1` patch for the installed build. The dictionary 
 3. Check the result against its own signed size and digest. Desktop installers use different packaging for identical app binaries. The reconstructed APK is byte-identical to the full APK.
 4. Recheck the file and session before installation. A failed check leaves the running build intact.
 
-From desktop preview 5 to 6 the Windows patch is 6,345,964 bytes and the Mac patch is 6,366,546 bytes. The Android build 6 to 7 patch is 2,993,206 bytes. This saves about 66%, 73% and 87% of the respective full downloads. Other versions depend on an exact base match.
+From desktop preview 6 to 7 the Windows patch is 6,093,947 bytes and the Mac patch is 6,153,541 bytes. The Android build 7 to 8 patch is 2,786,709 bytes. This saves about 68%, 74% and 88% of the respective full downloads. Other versions depend on an exact base match.
 
 ## Installation
 

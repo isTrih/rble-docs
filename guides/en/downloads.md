@@ -2,7 +2,7 @@
 
 Download Android directly from Rble storage. For desktop, choose the mirror, Rble storage or GitHub. All three sources offer the same installer in Simplified Chinese. You’ll also need your server address and an account or invitation.
 
-Desktop preview 6 and Android build 7 keep compressed media after a successful upload so you can view your own pictures and videos without downloading them again. There is no fixed disk quota. You can [inspect or clear the cache](doc:chat) in settings. Administrators can manage [plugins and bots](doc:admin) and [announce an update](doc:release).
+Desktop preview 7 and Android build 8 share one download when several views open the same item at once. You can reopen photos and videos you sent from the locally compressed copy. The disk cache has no fixed quota. While signed in, you can [inspect or clear the cache](doc:chat) even if your community disables media storage. Administrators can manage [plugins and bots](doc:admin) and [announce an update](doc:release).
 
 ## Install on Windows
 
@@ -26,7 +26,7 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 ## Install on Android
 
-Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-7-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-8-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled.
@@ -39,13 +39,13 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-6-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-7-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.1.0-6-macos-arm64.pkg
+shasum -a 256 Rble-0.1.0-7-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.

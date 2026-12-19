@@ -32,6 +32,10 @@ In the iPhone test build, disconnecting a wired or Bluetooth headset silences bo
 
 Each account has one voice connection per server. Joining on your phone ends the call on your computer. Chat can continue on other devices. Leave the pins list and check whether the room allows messages. Guarded rooms may require a voice session on the same device. See [channel chat](doc:chat).
 
+## Is the app downloading a picture or video again?
+
+Check your [local media cache](doc:chat), then open a received attachment, close the viewer and open the same message again. With diagnostics enabled, `preview_disk` means the viewer reused the local copy. `preview_downloaded` means the app fetched the full attachment. Both require an online permission check. Switching accounts, clearing the cache, a damaged file or insufficient disk space can prevent reuse.
+
 ## Export local diagnostics
 
 Open **本机诊断** in desktop sound and display settings or in mobile settings. Enable recording, reproduce the problem and export the log. Only the latest 1 MiB of runtime state stays on the device. Review the file before deciding whether to share it. You can clear the log at any time.

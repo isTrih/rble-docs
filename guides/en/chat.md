@@ -26,7 +26,7 @@ Select text and open **Aa** for bold, italics, strikethrough, quotes and code. U
 
 ## Manage local media storage
 
-Rble keeps avatars, thumbnails and posters separately for each server and account. The first time you open a received picture or video, Rble downloads the full attachment. After you send an attachment, Rble keeps its locally compressed copy once the server confirms the upload or reuse. Opening your own attachment can skip that download. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
+Rble keeps avatars, thumbnails and posters separately for each server and account. Rble downloads a received picture or video in full only when you open it. If several views in the app request the same item at once, they share one download. After you send an attachment, Rble keeps its locally compressed copy once the server confirms the upload or reuse. Opening your own attachment can skip that download. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
 
 The disk cache can grow as you send or view media, up to the space available on your device. To see how much space the cache uses or clear it, open the media cache on your device.
 
@@ -36,7 +36,7 @@ The disk cache can grow as you send or view media, up to the space available on 
 | iPhone | 设置 → 媒体缓存 |
 | Android | 我的 → 媒体缓存 |
 
-Clearing the cache keeps your saved channel files, server messages and other accounts’ caches intact. An open video can keep playing until you close the viewer.
+While signed in, you can check and clear your local cache even if your community turns off media storage. Clearing it also removes temporary previews left after an unexpected shutdown. It keeps your saved channel files, server messages and other accounts’ caches intact. An open video can keep playing until you close the viewer.
 
 ## Start and reply to topics
 
