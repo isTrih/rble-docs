@@ -4,7 +4,7 @@ import {join,resolve} from 'node:path'
 import Ajv from 'ajv/dist/2020.js'
 import {pages,base,url,canonical,snapshot,languages} from './catalog.mjs'
 import {content,root} from './content.mjs'
-import {clients,release} from './downloads.mjs'
+import {clients,release,tag,version,build} from './downloads.mjs'
 
 const read=file=>readFileSync(join(root,file),'utf8')
 const dist=file=>read('dist/'+file)
@@ -46,13 +46,23 @@ const collect=(path,html)=>{
   assert(anchors.has('content') && anchors.has('search'),'Missing landmarks in '+path)
   assert.equal(html.match(/<h1[> ]/g)?.length,1,path)
 }
+assert.equal(dist('desktop-v1.json'),read('site/assets/desktop-v1.json'))
+assert.equal(tag,'desktop-v'+version+'-preview.'+build)
+for(const c of clients) {
+  assert(Number.isSafeInteger(c.bytes)&&c.bytes>0)
+  if(c.platform!=='android'){
+    const suffix=c.platform==='windows'?'windows-x64-setup.exe':'macos-arm64.pkg'
+    assert.equal(c.file,'Rble-'+version+'-'+build+'-'+suffix)
+    assert(c.original.endsWith('/releases/download/'+tag+'/'+c.file))
+  }
+}
 const sitemap=dist('sitemap.xml')
 const routes=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]))
 assert.equal(routes.size,(pages.length+1)*languages.length)
 const ids=pages.map(p=>p.id).sort()
 assert.equal(new Set(ids).size,ids.length)
 assert.deepEqual(pages.filter(p=>p.section===0).map(p=>p.id),
-  ['intro','downloads','connect','talk','mobile','chat','account','help'])
+  ['intro','downloads','connect','talk','mobile','chat','im','files','account','help'])
 assert.deepEqual(clients.map(c=>[c.platform,c.arch]),[['windows','x64'],['macos','arm64'],['android','arm64']])
 for(const lang of languages){
   assert.deepEqual(readdirSync(join(root,'guides',lang)).filter(n=>n.endsWith('.md')).map(n=>n.slice(0,-3)).sort(),ids)
@@ -130,6 +140,7 @@ console.log(`Checked ${byPath.size} HTML files, ${targets.length} internal links
 const sibling=resolve(root,process.env.RBLE_CORE??'../rble')
 const fromCore=name=>readFileSync(join(sibling,name),'utf8')
 if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
+  assert.equal(read('site/release-public.txt'),fromCore('crates/rble-core/src/release-public.txt'))
   const api=JSON.parse(fromCore('accounts/openapi.json'))
   const ajv=new Ajv({strict:false,validateFormats:false})
   for(const [schema,example] of Object.entries(examples)){

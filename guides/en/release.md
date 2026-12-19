@@ -2,7 +2,13 @@
 
 Keep data resources and executable code on separate channels. Config, text, themes and cosmetics can follow resource manifests. Executable changes must follow a trusted software release process.
 
-## Manifest and verification
+## Current desktop preview
+
+Starting in preview 3, open About to check for updates. `desktop-v1.json` contains a payload and its Ed25519 signature. The client verifies the exact payload against an embedded public key, then checks the `preview` channel, version and increasing build number, issue and expiry times, platform, file name and size. Renew the signature before expiry. The maximum lifetime is 121 days. If the mirror fails, the client tries the original GitHub asset.
+
+A worker writes a temporary file and checks its size and SHA-256 before saving it. Changing voice channels does not interrupt a download. The client verifies the installer again before launch and keeps the app open while a call, draft or transfer is active. See [installation](doc:downloads) for the signing status of each package. Android currently ships a full signed APK. iOS uses internal TestFlight.
+
+## Planned manifest and verification
 
 Select by stable or beta channel, platform, architecture, source version and destination. Record minimum version, mandatory or suggested policy, rollout bucket, icon pack, sizes and SHA-256. Store full packages and patches in [object storage](doc:media). Sign canonical manifests offline with Ed25519 and keep signing secrets away from application servers.
 

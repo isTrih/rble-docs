@@ -38,6 +38,7 @@ write('.nojekyll','')
 const files={
   'site/site.css':'site.css','site/client.js':'client.js','LICENSE':'LICENSE.txt',
   'site/assets/rble.svg':'rble.svg',
+  'site/assets/desktop-v1.json':'desktop-v1.json',
   'site/assets/README.md':'image-credits.txt','node_modules/lucide-static/LICENSE':'lucide.txt',
   'node_modules/@fontsource-variable/manrope/LICENSE':'manrope.txt',
   'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2':'manrope.woff2'

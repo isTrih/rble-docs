@@ -22,9 +22,11 @@ Choose **编辑** to edit your message or **撤回** to withdraw it. Withdrawal 
 
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
+Select text and open **Aa** for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). Select a photo or video from the composer, or paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
+
 ## Start and reply to topics
 
-A text forum lists posts. Select **发布帖子**, add a title, optional tags and a body. Open a post to reply within that discussion. In ordinary channels, you can also start a thread on a message. Locked or archived topics accept no replies. Withdrawing the first post removes the discussion from the list.
+A text forum lists posts. Select **发布帖子**, add a title, optional tags and a body. The opening post is number 1. Each reply has a stable number that survives withdrawals. In ordinary channels, you can also start a thread on a message. Locked or archived topics accept no replies. Withdrawing the first post removes the discussion from the list.
 
 ## Read and manage shared pins
 

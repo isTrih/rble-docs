@@ -1,13 +1,13 @@
 # 下载与安装
 
-Android 从 Rble 官方存储直连下载。桌面镜像与 GitHub 原始下载提供同一份 ZIP。镜像不可用时，请选择对应的 GitHub 原始下载。首次加入还需要社区的服务器地址和账号或邀请码。
+Android 从 Rble 官方存储直连下载。桌面镜像与 GitHub 原始下载提供同一份中文安装包。镜像不可用时，请选择对应的 GitHub 原始下载。首次加入还需要社区的服务器地址和账号或邀请码。
 
 ## 安装 Windows 版
 
 使用 Windows 10 22H2 或更高版本的 x64 电脑。打开「设置 → 系统 → 系统信息」，查看系统类型。此包只面向 x64 处理器。
 
-1. 下载 ZIP，按下方方法核对 SHA-256。
-2. 右键选择「全部解压」，打开解压后的 `Rble` 文件夹，运行 `Rble.exe`。
+1. 下载名称以 `-setup.exe` 结尾的安装包，按下方方法核对 SHA-256。
+2. 双击打开中文安装向导，按提示为当前用户安装。完成后可以从开始菜单打开 Rble，也可以勾选创建桌面快捷方式。
 3. 看到登录窗口后，先[检测连接和试音](doc:connect)。
 
 此预览包未做 Windows 代码签名，系统可能提示发布者未知。已核对 x64 文件格式、依赖和文件清单，同版源码通过 Windows 编译与单元测试。实际游戏负载和音频设备仍需真机验证。如系统拦截，请保留安全防护，停止安装并向管理员确认。
@@ -16,15 +16,15 @@ Android 从 Rble 官方存储直连下载。桌面镜像与 GitHub 原始下载�
 
 点苹果菜单的「关于本机」，确认系统为 macOS 26 或更高版本，「芯片」一栏显示 Apple 系列芯片。此包不支持 Intel Mac。
 
-1. 核对下载的 ZIP 后，双击解压。
-2. 把 `Rble.app` 拖到「应用程序」，从那里打开。
+1. 核对 `.pkg` 安装包，先从菜单栏退出旧版 Rble。
+2. 双击安装包并按提示操作。完成后从「应用程序」打开 Rble。
 3. 首次试音或开麦时，按系统提示允许访问麦克风。
 
-Mac 版使用 Developer ID 签名并通过 Apple 公证。已验证解压后的公证票据、Gatekeeper 检查和应用启动。
+Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均已通过签名与 Gatekeeper 检查。
 
 ## 安装 Android 版
 
-适用于 Android 14 及以上的 ARM64 手机。点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-3-android-arm64.apk` 和上方校验值。
+适用于 Android 14 及以上的 ARM64 手机。点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-4-android-arm64.apk` 和上方校验值。
 
 1. 在下载列表打开 APK。若系统要求安装授权，只给本次使用的浏览器或文件管理器授权，安装后可以撤销。
 2. 认准应用名 Rble，包名为 `com.chaozj.rble`。请勿绕过系统安全检查。首次登录需要服务器账号或邀请码。
@@ -37,19 +37,19 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。已验证解压后的�
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-windows-x64.zip | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-3-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS 终端**
 
 ```sh
-shasum -a 256 Rble-0.1.0-macos-arm64.zip
+shasum -a 256 Rble-0.1.0-3-macos-arm64.pkg
 ```
 
-如果校验值不同，请勿打开文件。删除该下载副本，改用 GitHub 原始下载并再次核对。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。
+如果校验值不同，请勿打开文件。删除该副本并重新下载。桌面端可改用 GitHub 原始下载。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。
 
 ## 更新与其他设备
 
-更新前在托盘或菜单栏选择「退出 Rble」。将新版本解压到单独的文件夹，保留旧版，确认新版本能登录和通话后再处理旧文件。需要帮助时查看[常见问题](doc:help)。
+桌面预览版 3 起，点登录窗或频道页的「关于 Rble」，选「检查更新」。有新版本时点「下载更新」，通话中也能下载。程序会校验更新清单的签名、安装包大小和 SHA-256。结束通话、处理好草稿和文件任务后，点「退出并安装」打开安装向导。旧版没有此按钮时，在托盘或菜单栏选择「退出 Rble」，从本页下载安装包。需要帮助时查看[常见问题](doc:help)。
 
 iPhone 版仅向指定测试者开放 TestFlight。Android 版可以从本页下载。暂无网页版客户端。通话设置和后台操作请看[手机通话与锁屏](doc:mobile)。

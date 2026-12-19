@@ -4,7 +4,7 @@ First identify where the problem occurs. Is it the download, sign-in, joining vo
 
 ## The download fails or the app will not open
 
-Use the direct GitHub link for the same platform on [download and install](doc:downloads). Check your OS, processor and ZIP checksum. Extract all files on Windows. The Mac build requires Apple silicon. Stop if verification fails or your operating system blocks the app.
+Use the direct GitHub link for the same platform on [download and install](doc:downloads). Check your OS, processor and installer checksum. Windows requires an x64 processor. The Mac build requires Apple silicon. Stop if verification fails or your operating system blocks the app.
 
 ## Cannot connect to the server
 
@@ -31,5 +31,9 @@ In the iPhone test build, disconnecting a wired or Bluetooth headset silences bo
 ## Another device disconnects me or I cannot send messages
 
 Each account has one voice connection per server. Joining on your phone ends the call on your computer. Chat can continue on other devices. Leave the pins list and check whether the room allows messages. Guarded rooms may require a voice session on the same device. See [channel chat](doc:chat).
+
+## Export local diagnostics
+
+Open **本机诊断** in desktop sound and display settings or in mobile settings. Enable recording, reproduce the problem and export the log. Only the latest 1 MiB of runtime state stays on the device. Review the file before deciding whether to share it. You can clear the log at any time.
 
 If the problem persists, tell your operator the time, operating system, app version and steps that led to the error. Hide addresses, accounts, invites and private messages before sharing a screenshot.

@@ -4,19 +4,21 @@ Windows x64 and macOS share `clients/slint`. Slint 1.18.1 renders the interface,
 
 ## Build locally
 
-In the `rble` repository, use stable Rust 1.92 or later, CMake, Bun and a native C++ toolchain. Use MSVC x64 on Windows and the macOS 26 SDK on Mac. Packaging collects license notices with cargo-about.
+In the `rble` repository, use stable Rust 1.92 or later, CMake, Bun and a native C++ toolchain. Use MSVC x64 on Windows and the macOS 26 SDK on Mac. Windows setup requires Unicode NSIS 3. Packaging collects license notices with cargo-about.
 
 ```sh
 cargo install cargo-about --version 0.9.3 --features cli --locked
 cargo test --locked --manifest-path clients/slint/Cargo.toml
 ```
 
-Pick the command for your platform. Cross-building Windows on Mac also requires MinGW-w64 and the `x86_64-pc-windows-gnu` Rust target. Find the archive and SHA-256 in `build/slint`. Platform signing and on-device qualification are separate release steps.
+Pick the command for your platform. Cross-building Windows on Mac also requires MinGW-w64 and the `x86_64-pc-windows-gnu` Rust target. Look in `build/slint` for the per-user Windows `-setup.exe` with its SHA-256 or for `Rble.app` with its separate AVFoundation encoder.
 
 ```sh
 bun clients/slint/package.ts macos
 bun clients/slint/package.ts windows
 ```
+
+For Mac distribution, sign the embedded `RbleMedia` helper first, then sign and notarize the app. Use `bun clients/slint/macos-installer.ts <notarized-app> <new-folder>` to create a signed `.pkg`. Notarize the package and staple its ticket before calculating SHA-256. The desktop updater reads a [signed manifest](doc:release).
 
 ## Windows and hotkeys
 

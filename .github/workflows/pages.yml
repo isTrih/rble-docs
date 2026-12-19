@@ -27,9 +27,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: isTrih/rble
-          ref: d5a3d0686502e67b539e6640b2554f9cec674435
+          ref: c9cb67a817a1f3f8de9d4679da85a8e5ae5be53a
           path: .test/core
-          sparse-checkout: accounts
+          sparse-checkout: |
+            accounts
+            crates/rble-core/src
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:

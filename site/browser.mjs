@@ -142,7 +142,7 @@ try {
     await page.waitForURL('**/#s1')
     for(const w of [320,375,376,470,581,760,768,920,921,1024,1181,1280]){
       await set(w)
-      for(const id of ['','downloads','connect','mobile','chat','admin','latency','managed','media','roles','android']){
+      for(const id of ['','downloads','connect','mobile','chat','files','im','admin','latency','managed','media','roles','android']){
         await visit(lang,id)
         await fit()
       }

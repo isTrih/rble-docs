@@ -4,19 +4,21 @@ Windows x64 和 macOS 共用 `clients/slint`。Slint 1.18.1 负责界面，winit
 
 ## 本地构建
 
-在 `rble` 仓库安装稳定版 Rust 1.92 或更新版本、CMake、Bun 和本机 C++ 工具链。Windows 原生打包用 MSVC x64，Mac 需要 macOS 26 SDK。打包还要用 cargo-about 收集许可证。
+在 `rble` 仓库安装稳定版 Rust 1.92 或更新版本、CMake、Bun 和本机 C++ 工具链。Windows 原生打包用 MSVC x64，Mac 需要 macOS 26 SDK。Windows 中文安装包使用 Unicode NSIS 3。打包还要用 cargo-about 收集许可证。
 
 ```sh
 cargo install cargo-about --version 0.9.3 --features cli --locked
 cargo test --locked --manifest-path clients/slint/Cargo.toml
 ```
 
-在相应平台选择一条命令。Mac 交叉构建 Windows 还需 Rust 的 `x86_64-pc-windows-gnu` 目标与 MinGW-w64。产物和 SHA-256 写入 `build/slint`。正式发布前另做平台签名和实机验收。
+在相应平台选择一条命令。Mac 交叉构建 Windows 还需 Rust 的 `x86_64-pc-windows-gnu` 目标与 MinGW-w64。Windows 产物为单用户中文 `-setup.exe` 和 SHA-256。Mac 产物为包含独立 AVFoundation 转码程序的 `Rble.app`。这两种构建均输出到 `build/slint`。
 
 ```sh
 bun clients/slint/package.ts macos
 bun clients/slint/package.ts windows
 ```
+
+Mac 分发时先签内嵌的 `RbleMedia`，再签整个应用并公证。使用 `bun clients/slint/macos-installer.ts <已公证的应用> <新目录>` 生成签名的 `.pkg`，公证并装订票据后再计算 SHA-256。桌面端按[签名清单](doc:release)获取安装包。
 
 ## 窗口和热键
 

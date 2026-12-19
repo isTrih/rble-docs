@@ -1,17 +1,19 @@
-# Mentions and member DMs
+# Mention a member or start a private chat
 
-[Channel messages and topics](doc:messages) are available today. Mention alerts and private conversations are planned.
+Type `@` in a [channel message or post](doc:chat) to draw a teammate’s attention. Choose **发起私聊** in the channel list for a one-to-one conversation. Both actions keep your voice channel unchanged.
 
-## Current channel features
+## Pick a recipient
 
-Click to browse and double-click to switch voice rooms. Chat works independently of the call. Forums start with posts. Ordinary messages can branch into threads. Topics support pins, locks, archives and last-activity sorting. Read positions drive channel counts. Withdrawing a message clears its quoted preview.
+Use the mention button or type `@`, then filter by nickname or member number. Select a result before sending. Use the number to tell identical names apart. Typing a nickname alone does not select an account.
 
-Check view, send, post and upload permissions with [resource overrides](doc:roles). Attachments need confirmed and accessible [media references](doc:media).
+Results respect channel access. Mentioning a role or everyone requires [group mention permission](doc:roles). People who cannot read the channel do not receive alerts for it.
 
-## Mentions and unread alerts
+## Find unread posts
 
-Member, role and everyone mentions will require separate permissions. Record the recipient set when the message is committed. Retries must not repeat alerts. Restore unread counts on reconnect and check access again after permission changes.
+The directory shows unread messages and mentions. Open a topic to read its replies. The channel timeline and each topic keep separate reading positions, so opening one topic leaves other topics unread.
 
-## Direct conversations
+## Chat with a teammate
 
-Two active members on the same server share one conversation. Only those participants may access its text, images, video, replies and read state. End access when a member is disabled. Friends and cross-server contact lists are outside the scope.
+Choose **发起私聊** and search for another active member of the same server. No friend request is required. Starting again opens the same conversation. Send text, replies, pictures and videos and see when messages have been read. Uploads still require [media permission](doc:media).
+
+Only the two active participants can read this conversation and its attachments through the service. An administrator role does not add anyone to the conversation. Disabling either account closes access. The server stores messages, and recipients can retain copies they already saved.

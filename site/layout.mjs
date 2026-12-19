@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {pages,byId,base,canonical,repo,docs,url,groups,snapshot} from './catalog.mjs'
 import {root,escape as esc} from './content.mjs'
-import {clients,release,version} from './downloads.mjs'
+import {clients,release,version,build} from './downloads.mjs'
 
 const icons = new Map()
 function icon(name) {
@@ -108,7 +108,7 @@ ${modal}
         '<a href="'+base+'LICENSE.txt">BSD-3-Clause</a>'}
     </div>`
   }
-  const previewLabel = t(`桌面预览版 2 · ${version}`,`Desktop preview 2 · ${version}`)
+  const previewLabel = t(`桌面预览版 ${build} · ${version}`,`Desktop preview ${build} · ${version}`)
   const requirements = client => client.platform==='android' ? 'Android 14+ · ARM64' : client.system + ' · ' +
     (client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
   function downloadList() {
@@ -117,7 +117,7 @@ ${modal}
       ${clients.map(client=>{
         const apk = client.platform==='android'
         const signed = client.platform==='macos'
-        const status = apk?t('发行签名 · 构建 3','Release signed · Build 3'):signed?t('已签名并通过 Apple 公证','Signed and notarized by Apple'):t('未签名','Unsigned')
+        const status = apk?t(`发行签名 · 构建 ${client.build}`,`Release signed · Build ${client.build}`):signed?t('已签名并通过 Apple 公证','Signed and notarized by Apple'):t('未签名','Unsigned')
         return `<section class="package" aria-label="${client.name}">
           <strong>${requirements(client)}</strong>
           <div class="package-meta">${status} · ${client.format} · ${(client.bytes/1e6).toFixed(1)} MB</div>

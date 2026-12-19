@@ -1,5 +1,12 @@
 // Optional online release check. Never forward credentials or print signed redirect URLs.
-import {clients} from './downloads.mjs'
+import {readFileSync} from 'node:fs'
+import {clients,expires} from './downloads.mjs'
+import {base,canonical} from './catalog.mjs'
+
+const manifest = await fetch(canonical+base+'desktop-v1.json',{redirect:'error',signal:AbortSignal.timeout(20_000)})
+if (!manifest.ok || (await manifest.text())!==readFileSync(import.meta.dir+'/assets/desktop-v1.json','utf8') ||
+    expires<=Date.now()/1000) throw Error('Published desktop update manifest differs or expired')
+console.log('Verified live signed desktop update manifest')
 
 for(const client of clients) {
   for(const source of (client.mirror?['original','mirror']:['original'])) {
