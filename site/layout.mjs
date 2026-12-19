@@ -125,8 +125,8 @@ ${modal}
           <strong>${requirements(client)}</strong>
           <div class="package-meta">${status} · ${client.format} · ${(client.bytes/1e6).toFixed(1)} MB</div>
           <div class="actions">
-            ${apk?`<a href="${client.original}" class="primary-button" rel="noreferrer">${icon('download')}${t('下载 Android 安装包','Download APK')}</a>`:`<a href="${client.mirror}" class="primary-button" rel="noreferrer" aria-label="${client.name} ${t('镜像下载','mirror download')}">${icon('download')}${t('镜像下载','Mirror download')}</a>
-            <a href="${client.storage}" rel="noreferrer" aria-label="${client.name} ${t('Rble 直连','Direct from Rble')}">${t('Rble 直连','Direct from Rble')}${icon('arrow-up-right')}</a>
+            ${apk?`<a href="${client.original}" class="primary-button" rel="noreferrer">${icon('download')}${t('下载 Android 安装包','Download APK')}</a>`:`<a href="${client.storage}" class="primary-button" rel="noreferrer" aria-label="${client.name} ${t('Rble 直连','Direct from Rble')}">${icon('download')}${t('Rble 直连','Direct from Rble')}</a>
+            <a href="${client.mirror}" rel="noreferrer" aria-label="${client.name} ${t('镜像下载','Mirror download')}">${t('镜像下载','Mirror download')}${icon('arrow-up-right')}</a>
             <a href="${client.original}" rel="noreferrer" aria-label="${client.name} ${t('GitHub 原始下载','Direct from GitHub')}">${t('GitHub 原始下载','Direct from GitHub')}${icon('arrow-up-right')}</a>`}
           </div>
           <details><summary>${t('查看 SHA-256 校验值','Show SHA-256 checksum')}</summary>
@@ -172,13 +172,13 @@ ${modal}
         <div class="intro"><h1>${t('开麦，<br>在自己的频道。','Your channel.<br>Your voice.')}</h1>
           <p>${description}</p>
           <div class="clients">
-          ${clients.map(client=>`<a href="${client.mirror??client.original}" rel="noreferrer">
+          ${clients.map(client=>`<a href="${client.storage??client.original}" rel="noreferrer">
             <span><strong>${client.name}</strong> <small>${shortRequirements(client)}</small></span>
-            <span class="sr-only">${client.mirror?t('镜像下载','Mirror download'):t('下载','Download')}</span>${icon('download')}</a>`).join('')}
+            <span class="sr-only">${t('直连下载','Direct download')}</span>${icon('download')}</a>`).join('')}
           </div>
           <div class="download-meta">
-            <span>${t('镜像慢？试试直连','Slow mirror? Download directly')}</span>
-            ${clients.filter(c=>c.storage).map(c=>`<a href="${c.storage}" rel="noreferrer" aria-label="${c.name} ${t('直连下载','direct download')}">${c.name}${icon('download')}</a>`).join('')}
+            <span>${t('备用镜像','Download mirrors')}</span>
+            ${clients.filter(c=>c.mirror).map(c=>`<a href="${c.mirror}" rel="noreferrer" aria-label="${c.name} ${t('镜像下载','mirror download')}">${c.name}${icon('download')}</a>`).join('')}
             ${article('downloads',t('所有来源与校验','All sources and checksums')+icon('arrow-right'))}</div>
           <small class="signing">${t('Windows 未签名，Mac 已签名并公证，Android 已签名。','Windows is unsigned. Mac is signed and notarized. Android is signed.')}</small>
         </div>

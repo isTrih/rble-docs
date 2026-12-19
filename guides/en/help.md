@@ -4,7 +4,7 @@ First identify where the problem occurs. Is it the download, sign-in, joining vo
 
 ## The download fails or the app will not open
 
-Use the direct GitHub link for the same platform on [download and install](doc:downloads). Check your OS, processor and installer checksum. Windows requires an x64 processor. The Mac build requires Apple silicon. Stop if verification fails or your operating system blocks the app.
+Choose **Direct from Rble** or **Download APK** on [download and install](doc:downloads). Desktop installers are also available on GitHub. If the mirror returns HTTP 429, switch sources. Check your OS, processor and installer checksum. Windows requires an x64 processor. The Mac build requires Apple silicon. Stop if verification fails or your operating system blocks the app.
 
 ## Cannot connect to the server
 

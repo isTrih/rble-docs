@@ -31,9 +31,9 @@ Run `bun run browser` after a build. It starts its own loopback server. Set `CHR
 
 ## 发布 · Publishing
 
-客户端发布后更新 [下载清单](site/downloads.mjs) 里的固定标签、平台、字节数和 SHA-256，以及两种语言的验证示例和签名状态。所有下载入口使用同一份清单。运行 `bun run verify:downloads` 从 GitHub 和镜像各下载一次，校验长度及文件摘要。镜像只用于公开安装包。
+客户端发布后更新[签名清单](site/assets)、两种语言的验证示例和签名状态。[下载入口](site/downloads.mjs)默认使用 Rble 直连。Windows 和 Mac 另有备用镜像与 GitHub 原始下载。运行 `bun run verify:downloads` 核对在线清单，再逐一下载三个平台的安装包和增量补丁，校验长度及 SHA-256。镜像只用于公开桌面安装包。
 
-Run `bun run verify:downloads` after publishing a desktop release. It checks both the pinned GitHub assets and the mirror against the reviewed sizes and checksums. This network check is separate from offline site validation.
+Run `bun run verify:downloads` after publishing. It compares the live update feeds with the signed local copies, then checks the installers and patches in Rble storage and both desktop downloads on GitHub and the mirror. This network check is separate from offline site validation.
 
 [GitHub Actions](.github/workflows/pages.yml) checks feature branches and pull requests. Successful pushes to `main` publish only `dist/` through the protected `github-pages` environment. Manual runs default to checks only. Select `main` and enable `publish` to redeploy. Keep `main` in the deployment branch policy of `github-pages`. The historical `master` branch stays unchanged. Neither the core checkout nor test outputs are included in the site artifact.
 

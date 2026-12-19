@@ -1,6 +1,6 @@
 # Download and install
 
-Download Android directly from Rble storage. For desktop, choose the mirror, Rble storage or GitHub. All three sources offer the same installer in Simplified Chinese. You’ll also need your server address and an account or invitation.
+Choose your platform above to download directly from Rble storage. Windows and Mac also offer a mirror and a GitHub link. If the mirror reports too many requests (HTTP 429), choose **Direct from Rble**. You’ll also need your server address and an account or invitation.
 
 Desktop preview 8 and Android build 9 let you [preview and wear cosmetics](doc:account). Several views can share one download of the same item. You can reopen photos and videos you sent from the locally compressed copy. The disk cache has no fixed quota. While signed in, you can [inspect or clear the cache](doc:chat) even if your community disables media storage. Administrators can manage [plugins and bots](doc:admin) and [announce an update](doc:release).
 

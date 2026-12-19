@@ -52,6 +52,20 @@ cargo test --locked --release -p rble-core --lib driver_clocked_relay -- --ignor
 
 A silent output clock paces synthetic speech through DSP, Opus, encrypted UDP and mixing. Only digital silence reaches the device. The microphone stays closed. Timing spans DSP input to observation of the callback consuming the corresponding sample, including worker wake-up. Measure waveform shift, frame assembly and physical output latency separately. Only samples that pass the age and channel checks count. A discarded sample fails the test. Compare percentiles, concealment, software queue shortfalls and driver-reported xruns across runs.
 
+The instrumented `driver_clocked_relay` gives each endpoint a dedicated voice worker. Read `Driver gaps` to find out where an original frame was when the mixer decided to conceal a 10 ms gap. A frame can miss two deadlines and still play later. Compare received frames, rendered originals and concealment ticks separately.
+
+| Field | State at the playout decision |
+|---|---|
+| `not_sent` | The encoder had yet to finish this frame. |
+| `send_queue` | Encoding finished, but the sender had yet to dequeue a valid frame. |
+| `not_received` | The frame left the send queue but never reached the test listener by the end of the run. |
+| `transport` | The frame arrived later. The receiving socket task had yet to finish processing it. |
+| `delivery` | The socket task finished, but the event was still pending delivery. |
+| `mixer` | The listener received the event. The mixer thread had yet to take it. |
+| `buffered` | The mixer thread had the frame. Check ordering and the playout queue. |
+
+`Driver transport` includes framing, scheduling on both endpoints, the network and the relay. A spike in this interval alone cannot establish packet loss or a server stall. The test uses application timestamps and prints only aggregate measurements.
+
 ## Qualify physical devices
 
 Feed an offline test signal into a reference track and the sender. Capture the reference and the remote output on the same recorder. Keep levels safe and isolate acoustic leakage. Estimate the offset by cross-correlation and subtract the calibrated fixture delay. Repeat for each route, separating cold starts and continuous speech.
