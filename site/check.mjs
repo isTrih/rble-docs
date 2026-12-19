@@ -89,6 +89,7 @@ for(const lang of languages){
         if(id==='downloads'){
           assert(html.includes('href="'+c.original+'"') && html.includes('href="'+release+'"'))
           assert(html.includes('<code>'+c.sha256+'</code>'))
+          if(c.storage)assert(html.includes('href="'+c.storage+'"'))
           assert(books[lang][id].html.includes(c.file),'Update the verification example for '+c.platform)
         }
       }

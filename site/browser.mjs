@@ -68,7 +68,7 @@ try {
     await inspect('downloads-'+lang)
     for(const [i,c] of clients.entries()){
       const box=page.locator('.package').nth(i)
-      assert.deepEqual(await box.locator('a').evaluateAll(nodes=>nodes.map(a=>a.href)),[c.mirror,c.original].filter(Boolean))
+      assert.deepEqual(await box.locator('.actions a').evaluateAll(nodes=>nodes.map(a=>a.href)),[c.mirror,c.storage,c.original].filter(Boolean))
       await box.locator('summary').click()
       await box.locator('button.copy').click()
       assert.equal(await page.evaluate(()=>window.copied),c.sha256)

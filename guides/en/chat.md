@@ -24,6 +24,20 @@ To upload, your server needs [media storage](doc:media) and your account needs u
 
 Select text and open **Aa** for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). Select a photo or video from the composer, or paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
 
+## Manage local media storage
+
+Rble keeps avatars, thumbnails and posters separately for each server and account. Opening a picture or video downloads the full chat attachment the first time. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
+
+There is no fixed disk quota. To see how much space the cache uses or clear it, open the media cache on your device.
+
+| Device | Menu |
+|---|---|
+| Windows and Mac | 音频与显示 → 媒体缓存 → 清理缓存 |
+| iPhone | 设置 → 媒体缓存 |
+| Android | 我的 → 媒体缓存 |
+
+Clearing the cache keeps your saved channel files, server messages and other accounts’ caches intact. An open video can keep playing until you close the viewer.
+
 ## Start and reply to topics
 
 A text forum lists posts. Select **发布帖子**, add a title, optional tags and a body. The opening post is number 1. Each reply has a stable number that survives withdrawals. In ordinary channels, you can also start a thread on a message. Locked or archived topics accept no replies. Withdrawing the first post removes the discussion from the list.

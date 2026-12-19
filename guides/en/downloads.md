@@ -1,6 +1,6 @@
 # Download and install
 
-Download Android directly from Rble storage. The desktop mirror and GitHub offer the same installer in Simplified Chinese. If the mirror is unavailable, use the direct GitHub link for your platform. You’ll also need your server address and an account or invitation.
+Download Android directly from Rble storage. For desktop, choose the mirror, Rble storage or GitHub. All three sources offer the same installer in Simplified Chinese. You’ll also need your server address and an account or invitation.
 
 ## Install on Windows
 
@@ -24,7 +24,7 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 ## Install on Android
 
-Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-4-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-5-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled.
@@ -37,19 +37,25 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-3-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-4-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.1.0-3-macos-arm64.pkg
+shasum -a 256 Rble-0.1.0-4-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.
 
 ## Updates and other devices
 
-From desktop preview 3 onward, open **关于 Rble** (About) from sign-in or the channel list. Select **检查更新** (Check for updates). If an update is available, choose **下载更新** (Download). You can stay in your call while it downloads. Rble verifies the manifest signature, installer size and SHA-256. Finish your call, drafts and file transfers before selecting **退出并安装** (Quit and install). On older builds, quit Rble from the tray or menu bar and install from this page. For help, see [common problems](doc:help).
+Desktop preview 4 and Android build 5 introduce automatic update checks and background downloads from Rble storage. Clients prefer a smaller incremental patch when available. You can also select **检查更新** in **关于 Rble**.
+
+- **Windows** waits for voice and reconnects to end, drafts to be resolved and transfers to finish. It then installs silently and relaunches Rble.
+- **Mac** shows **更新已就绪**. Select it, choose **退出并安装** and follow the system installer.
+- **Android** offers **安装更新** under **我的 → 关于 Rble**. On first use, Android may ask you to allow installation from Rble. Return to Rble to confirm. The full APK above also works.
+
+On desktop preview 3, manually check, download and install once through **关于 Rble**. For earlier desktop versions or Android build 4 and below, install the current version from this page once. Quit an older desktop app from its tray or menu bar before using the installer. For help, see [common problems](doc:help).
 
 iPhone uses invitation-only TestFlight. Android is available above. There is no browser client. See [mobile calls and the lock screen](doc:mobile).

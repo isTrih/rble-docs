@@ -33,9 +33,32 @@ const desktop=[
   return {...client,build,file,sha256,bytes:size,original,mirror:'https://all.hlmirror.com/'+original}
 })
 
-const apk='Rble-0.1.0-4-android-arm64.apk'
+// Keep the public page and the app update feed on the same signed artifacts.
+export const storage='https://chat.trih.top:64740/rble-media/media/releases/'
+const data=JSON.parse(read('assets/updates-v2.json'))
+const payload=Buffer.from(data.payload,'base64url')
+assert(verify(null,payload,trusted,Buffer.from(data.signature,'base64url')),'Invalid storage update signature')
+export const channel=JSON.parse(payload)
+assert.equal(channel.schema,2)
+assert.equal(channel.channel,'preview')
+assert.equal(channel.packages.length,3)
+assert(Number.isSafeInteger(channel.expires)&&Number.isSafeInteger(channel.issued))
+assert(channel.expires>channel.issued && channel.expires-channel.issued<=121*86400)
+for (const client of desktop) {
+  const app=channel.packages.find(p=>p.platform===client.platform+'-'+client.arch)
+  assert.equal(app.build,client.build)
+  assert.equal(app.version,version)
+  assert.deepEqual(app.full,{file:client.file,size:client.bytes,sha256:client.sha256})
+  client.storage=storage+'desktop/'+client.file
+}
+const android=channel.packages.find(p=>p.platform==='android-arm64')
+const apk=android.full
+assert.match(android.version,/^\d+\.\d+\.\d+$/)
+assert(Number.isSafeInteger(android.build)&&android.build>0)
+assert.equal(apk.file,'Rble-'+android.version+'-'+android.build+'-android-arm64.apk')
+assert.match(apk.sha256,/^[a-f0-9]{64}$/)
+assert(Number.isSafeInteger(apk.size)&&apk.size>1024**2&&apk.size<=160*1024**2)
 export const clients=[...desktop,{
-  platform:'android',name:'Android',system:'Android 14+',arch:'arm64',format:'APK',build:4,
-  file:apk,original:'https://chat.trih.top:64740/rble-media/media/releases/android/'+apk,
-  bytes:21667032,sha256:'5737306a5fbfc93d40a49b253cf2f9457663d172e7a6869b3af81fccc649a35c',
+  platform:'android',name:'Android',system:'Android 14+',arch:'arm64',format:'APK',build:android.build,
+  file:apk.file,original:storage+'android/'+apk.file,bytes:apk.size,sha256:apk.sha256,
 }]

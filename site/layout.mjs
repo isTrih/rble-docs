@@ -123,6 +123,7 @@ ${modal}
           <div class="package-meta">${status} · ${client.format} · ${(client.bytes/1e6).toFixed(1)} MB</div>
           <div class="actions">
             ${apk?`<a href="${client.original}" class="primary-button" rel="noreferrer">${icon('download')}${t('下载 Android 安装包','Download APK')}</a>`:`<a href="${client.mirror}" class="primary-button" rel="noreferrer" aria-label="${client.name} ${t('镜像下载','mirror download')}">${icon('download')}${t('镜像下载','Mirror download')}</a>
+            <a href="${client.storage}" rel="noreferrer" aria-label="${client.name} ${t('Rble 直连','Direct from Rble')}">${t('Rble 直连','Direct from Rble')}${icon('arrow-up-right')}</a>
             <a href="${client.original}" rel="noreferrer" aria-label="${client.name} ${t('GitHub 原始下载','Direct from GitHub')}">${t('GitHub 原始下载','Direct from GitHub')}${icon('arrow-up-right')}</a>`}
           </div>
           <details><summary>${t('查看 SHA-256 校验值','Show SHA-256 checksum')}</summary>

@@ -1,6 +1,6 @@
 # 下载与安装
 
-Android 从 Rble 官方存储直连下载。桌面镜像与 GitHub 原始下载提供同一份中文安装包。镜像不可用时，请选择对应的 GitHub 原始下载。首次加入还需要社区的服务器地址和账号或邀请码。
+Android 从 Rble 官方存储直连下载。桌面版可选镜像下载、Rble 直连或 GitHub 原始下载。三个来源提供同一份中文安装包。首次加入还需要社区的服务器地址和账号或邀请码。
 
 ## 安装 Windows 版
 
@@ -24,7 +24,7 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 
 ## 安装 Android 版
 
-适用于 Android 14 及以上的 ARM64 手机。点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-4-android-arm64.apk` 和上方校验值。
+适用于 Android 14 及以上的 ARM64 手机。点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-5-android-arm64.apk` 和上方校验值。
 
 1. 在下载列表打开 APK。若系统要求安装授权，只给本次使用的浏览器或文件管理器授权，安装后可以撤销。
 2. 认准应用名 Rble，包名为 `com.chaozj.rble`。请勿绕过系统安全检查。首次登录需要服务器账号或邀请码。
@@ -37,19 +37,25 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-3-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-4-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS 终端**
 
 ```sh
-shasum -a 256 Rble-0.1.0-3-macos-arm64.pkg
+shasum -a 256 Rble-0.1.0-4-macos-arm64.pkg
 ```
 
 如果校验值不同，请勿打开文件。删除该副本并重新下载。桌面端可改用 GitHub 原始下载。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。
 
 ## 更新与其他设备
 
-桌面预览版 3 起，点登录窗或频道页的「关于 Rble」，选「检查更新」。有新版本时点「下载更新」，通话中也能下载。程序会校验更新清单的签名、安装包大小和 SHA-256。结束通话、处理好草稿和文件任务后，点「退出并安装」打开安装向导。旧版没有此按钮时，在托盘或菜单栏选择「退出 Rble」，从本页下载安装包。需要帮助时查看[常见问题](doc:help)。
+桌面预览版 4 和 Android 构建 5 开始，Rble 会自动检查更新并在后台下载。更新包来自官方对象存储，优先下载较小的增量包。你仍然可以在「关于 Rble」中选择「检查更新」。
+
+- **Windows** 会等通话和重连结束、草稿与文件任务处理完毕，再静默安装并重启 Rble。
+- **Mac** 显示「更新已就绪」后，点开并选择「退出并安装」，按系统提示继续。
+- **Android** 打开「我的 → 关于 Rble」，点「安装更新」。首次安装可能需要在系统设置里允许 Rble 安装应用，返回后再次确认。也可以直接使用本页的完整 APK。
+
+如果仍在用桌面预览版 3，先到「关于 Rble」手动检查、下载并安装一次。更早的桌面版和 Android 构建 4 及以下请先从本页覆盖安装一次。旧版的桌面安装包需要先从托盘或菜单栏退出 Rble。遇到问题可以查看[常见问题](doc:help)。
 
 iPhone 版仅向指定测试者开放 TestFlight。Android 版可以从本页下载。暂无网页版客户端。通话设置和后台操作请看[手机通话与锁屏](doc:mobile)。

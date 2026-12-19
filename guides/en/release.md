@@ -1,25 +1,33 @@
-# Resources and software releases
+# Client updates and distribution
 
-Keep data resources and executable code on separate channels. Config, text, themes and cosmetics can follow resource manifests. Executable changes must follow a trusted software release process.
+For installation steps, see [downloads](doc:downloads). Beginning with desktop preview 4 and public Android build 5, Rble reads a signed manifest from its own object storage. Changing your community server leaves the software update source unchanged.
 
-## Current desktop preview
+## Checks and downloads
 
-Starting in preview 3, open About to check for updates. `desktop-v1.json` contains a payload and its Ed25519 signature. The client verifies the exact payload against an embedded public key, then checks the `preview` channel, version and increasing build number, issue and expiry times, platform, file name and size. Renew the signature before expiry. The maximum lifetime is 121 days. If the mirror fails, the client tries the original GitHub asset.
+Desktop checks shortly after launch. Android checks in the foreground. Clients check again about every six hours and retry after about 15 minutes on failure. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS uses internal TestFlight.
 
-A worker writes a temporary file and checks its size and SHA-256 before saving it. Changing voice channels does not interrupt a download. The client verifies the installer again before launch and keeps the app open while a call, draft or transfer is active. See [installation](doc:downloads) for the signing status of each package. Android currently ships a full signed APK. iOS uses internal TestFlight.
+The `updates-v2.json` envelope contains an unpadded Base64URL `payload` and `signature`. The client verifies the exact payload bytes using a built-in Ed25519 public key, then checks schema 2, the `preview` channel, issue and expiry times, platform and build number. Manifests can be valid for up to 121 days. Clients accept only the fixed HTTPS origin and predetermined filenames. Desktop preview 3 still reads `desktop-v1.json` from the website.
 
-## Planned manifest and verification
+## Incremental installers
 
-Select by stable or beta channel, platform, architecture, source version and destination. Record minimum version, mandatory or suggested policy, rollout bucket, icon pack, sizes and SHA-256. Store full packages and patches in [object storage](doc:media). Sign canonical manifests offline with Ed25519 and keep signing secrets away from application servers.
+Clients select a `zstd-prefix-v1` patch for the installed build. The dictionary is the installed executable on desktop and the installed APK on Android. Members can delete the installer from their last upgrade.
 
-Clients pin trusted roots and check signatures, versions, expiry and architecture before verifying downloaded and reconstructed files. Keep the working version on unknown keys, downgrades, expiry or digest mismatch. The console handles signed results and controlled release policies only.
+1. Check the dictionary size and SHA-256. Without a match, download the full installer.
+2. Verify the patch length and digest, then reconstruct the installer locally with a bounded decoder. If fetching or applying the patch fails, fall back to the full download.
+3. Check the result against its own signed size and digest. Desktop installers use different packaging for identical app binaries. The reconstructed APK is byte-identical to the full APK.
+4. Recheck the file and session before installation. A failed check leaves the running build intact.
 
-## Installation by platform
+## Installation
 
-| Platform | Planned behavior |
+| Platform | Behavior |
 |---|---|
-| Windows x64 and macOS | Verify the base, fetch zstd or bsdiff patches in the background, verify platform signatures and switch atomically after exit |
-| iOS | Link only to full releases in TestFlight or the App Store |
-| Self-distributed [Android](doc:android) | Reconstruct and verify a complete signed APK and invoke the system installer |
+| Windows x64 | When voice is idle, drafts are resolved and transfers are finished, the installer waits for the old process to exit, replaces the app silently and relaunches it. The preview EXE has no Windows code signature. |
+| macOS 26+ on Apple silicon | Choose **退出并安装** to open the system installer. The app and both PKG variants are signed, notarized and verified individually. |
+| [Android](doc:android) ARM64 | Rble verifies the package name, increasing build number and signing certificate. Only an explicit choice opens system permissions or the package installer. |
+| iOS | Install full builds using TestFlight. |
 
-Verify a full download if a delta fails. Preserve a rollback copy and record the result. Schedule downloads, patching and disk verification below voice work. Avoid restarts during a call. Data-only updates remain subject to platform rules and [icon compatibility](doc:config-cloud).
+## Publishing and future work
+
+Publish immutable full installers and patches first. Verify every download and digest before updating the pointer with an ETag precondition. Signing material stays in the build environment. Renew the manifest before expiry.
+
+Stable and beta channels, phased rollout, minimum versions and icon pack policies are planned. Themes and other non-executable resources will have their own manifests. See [remote configuration](doc:config-cloud).
