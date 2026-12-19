@@ -22,7 +22,7 @@ Use 3 to 32 characters for the username. Common Chinese characters, English lett
 
 Select **加入语音** in the lobby to join the default room. Your microphone starts muted. When ready, select the microphone at the lower left. Your teammates appear on the right.
 
-Select another channel on the left to move. Your mic and speaker choices stay in place. Section headings only group rooms. Each account can join one voice channel per server. Joining from another device ends the previous voice connection.
+Select a channel to check messages, announcements and people in voice. Double-click an available voice room to move your call. Your mic and speaker choices stay in place. Section headings only group rooms. Each account can join one voice channel per server. Joining from another device ends the previous voice connection.
 
 ## Chat and leave
 

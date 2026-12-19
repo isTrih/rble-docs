@@ -1,12 +1,16 @@
-# Channel messages, cards and shared pins
+# Channel chat, topics and shared pins
 
-[Join voice](doc:connect) on this device to chat in the main channel or another room with text enabled. Your microphone can stay muted. Voice-only channels have no message box.
+Sign in and select a channel once to read the messages you have access to. You can stay in one voice room while posting in another channel. The call bar always shows the actual voice room.
+
+## Browse or move
+
+The channel list shows announcements, recent messages, unread counts and voice participants. Open a channel's details to preview its description. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
+
+![Reading a forum while talking in a different voice room](../../site/assets/forum.png)
 
 ## Send, reply and edit
 
-Type at the bottom of the channel. Press `Enter` to send or `Shift + Enter` for a new line. Select the smiley for emoji. To reply, hover over a message, select **引用回复** and check the quote above the composer before sending.
-
-You can use bold, italics, strikethrough, quotes, code and links. Try this example.
+Type at the bottom of the channel. On desktop, press `Enter` to send or `Shift + Enter` for a new line. Choose **引用回复** in a message menu and check the preview above the composer. Use bold, italics, strikethrough, quotes, code and links.
 
 ```text
 **Game night** starts *at eight*.
@@ -14,27 +18,20 @@ You can use bold, italics, strikethrough, quotes, code and links. Try this examp
 The room code is `Blue`. ~~Old time cancelled~~
 ```
 
-Hover over your own message, select **编辑** and choose **保存** after editing. Select **撤回** and confirm to withdraw it. Withdrawal also clears its pin and quoted preview.
+Choose **编辑** to edit your message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Older cards remain readable. Members cannot send cards from chat. Check the destination before opening an external link.
 
-## Send a game card
+To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
-Select **卡片** below the message box. Add a title and optional icon, then enter up to eight fields, one per line. For example, give the card the title “Friday game” and add these two lines.
+## Start and reply to topics
 
-```text
-Time: Friday at 20:30
-Place: Main channel
-```
-
-You can include a web link. Always check the actual address in the confirmation dialog before opening someone else’s link.
+A text forum lists posts. Select **发布帖子**, add a title, optional tags and a body. Open a post to reply within that discussion. In ordinary channels, you can also start a thread on a message. Locked or archived topics accept no replies. Withdrawing the first post removes the discussion from the list.
 
 ## Read and manage shared pins
 
-Select the pin at the top right to open **频道置顶**. Choose **返回消息** to return to chat. Pins are shared with everyone who can read that channel.
+Open **频道置顶** with the pin icon. Anyone who can read the channel sees the same pins. Members with permission can pin and unpin messages. Each room holds up to 12 pinned messages.
 
-With permission, hover over a message and select **频道置顶** to pin it or **取消频道置顶** to unpin it. Each room can hold 12 pins. If the control is missing, ask your operator about your permissions.
+![Channel view with an announcement, shared pin and voice participants](../../site/assets/desktop.png)
 
-![Example channel with shared pins in the header, a message box at the bottom and members on the right](../../site/assets/desktop.png)
+## Find a missing composer
 
-## Find a missing message box
-
-Leave the pins list and check whether the channel is voice-only or read-only. If you joined voice on another device, use that device to read the channel. See [common problems](doc:help) for other fixes.
+Voice-only rooms have no text chat. In forums, open a topic or start a post. A locked room may require you to join voice on this device. Otherwise leave the pin list and check your posting permissions. See [common problems](doc:help).

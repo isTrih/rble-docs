@@ -95,7 +95,7 @@ try {
     assert.equal(await page.evaluate(()=>window.copied),await page.locator('pre').first().innerText().then(s=>s.trimEnd()))
     await visit(lang,'latency')
     await inspect('guide-'+lang)
-    for (const id of ['managed','roles','assets','license','wasm']) {
+    for (const id of ['managed','roles','assets','license','wasm','admin','chat']) {
       await visit(lang,id)
       await inspect(id+'-'+lang)
     }
@@ -117,6 +117,17 @@ try {
     await visit(lang,'downloads')
     await page.locator('.package summary').first().click()
     await inspect('downloads-phone-'+lang)
+    for (const [id,asset] of [['admin','manager.png'],['chat','forum.png']]) {
+      await visit(lang,id)
+      const screenshot=page.locator(`a.screenshot[href$="/${asset}"] img`)
+      await screenshot.scrollIntoViewIfNeeded()
+      await screenshot.evaluate(image=>image.decode())
+      const box=await screenshot.boundingBox()
+      assert(box && box.width>180 && box.x>=0 && box.x+box.width<=390,id+' phone preview')
+      assert(await screenshot.evaluate(img=>img.naturalWidth===Number(img.getAttribute('width')) &&
+        img.naturalHeight===Number(img.getAttribute('height')) && !!img.alt),id+' local preview')
+      await inspect(id+'-phone-'+lang)
+    }
     await visit(lang,'roles','#s3')
     await inspect('permissions-'+lang)
     await page.locator('.language').click()
@@ -131,7 +142,7 @@ try {
     await page.waitForURL('**/#s1')
     for(const w of [320,375,376,470,581,760,768,920,921,1024,1181,1280]){
       await set(w)
-      for(const id of ['','downloads','connect','mobile','latency','managed','media','roles','android']){
+      for(const id of ['','downloads','connect','mobile','chat','admin','latency','managed','media','roles','android']){
         await visit(lang,id)
         await fit()
       }

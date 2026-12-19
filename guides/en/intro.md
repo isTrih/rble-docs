@@ -1,6 +1,6 @@
 # Rble user guide
 
-To talk with your team, you need the Rble app, your community’s server address and an account. Ask the server operator for an invite if you’re new. Existing members can sign in directly.
+Ask the administrator for an invite and server address. After signing in, check announcements and see who’s talking. Click a channel to [chat or reply to topics](doc:chat). Double-click a voice room to join the call.
 
 Testing on a phone? See [mobile calls and the lock screen](doc:mobile).
 
@@ -12,7 +12,7 @@ Testing on a phone? See [mobile calls and the lock screen](doc:mobile).
 
 ## During a call
 
-- **Switch channels.** Select a channel name on the left. Your mic and speaker settings follow you. Headings group channels and cannot be joined.
+- **Switch channels.** Select a channel on the left to browse. Double-click to move voice. Your mic and speaker settings follow you. Headings group channels and cannot be joined.
 - **Turn down one person.** Select their name on the right and drag the volume slider. Only your playback changes.
 - **Find the next game time.** Select the pin at the top of the channel to see [shared pins](doc:chat). Hover over a message and select **引用回复** to reply.
 - **Change your nickname or badge.** Use the lower-left controls to [edit your profile](doc:account) and manage cosmetics. You can also sign an old device out from the devices panel.

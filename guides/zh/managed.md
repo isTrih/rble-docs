@@ -7,8 +7,8 @@
 把开发分支放在同一个父目录。正式发布时检出经过验证的一对子仓库完整提交，保留提交号和平台镜像摘要。
 
 ```sh
-git clone --branch feat/media-direct --recurse-submodules https://github.com/isTrih/rble.git
-git clone --branch feat/media-storage https://github.com/isTrih/rble-docker.git
+git clone --branch feat/community-directory --recurse-submodules https://github.com/isTrih/rble.git
+git clone --branch feat/managed-community-storage https://github.com/isTrih/rble-docker.git
 cd rble-docker
 export RBLE_REV=$(sed -n 's/^  RBLE_REV: //p' .github/workflows/managed.yml)
 test "$(git -C ../rble rev-parse HEAD)" = "$RBLE_REV" || exit 1

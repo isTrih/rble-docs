@@ -1,17 +1,17 @@
-# Topics, mentions and member DMs
+# Mentions and member DMs
 
-Phase three extends [voice channel messages](doc:messages) with a dedicated Rust messaging module. Existing modules retain ownership of accounts, channel instances, permissions and cosmetics.
+[Channel messages and topics](doc:messages) are available today. Mention alerts and private conversations are planned.
 
-## Channels and topics
+## Current channel features
 
-Maintain one active voice connection for every joinable room. Model text grouping, order and discussion views separately. Resolve view, send, post and upload permissions with [resource overrides](doc:roles). Attachments need confirmed, accessible [media references](doc:media).
+Click to browse and double-click to switch voice rooms. Chat works independently of the call. Forums start with posts. Ordinary messages can branch into threads. Topics support pins, locks, archives and last-activity sorting. Read positions drive channel counts. Withdrawing a message clears its quoted preview.
 
-A Forum starts with topics. A Thread branches from a message. Both use titles, tags, opening posts, replies, pins, locks, archives and a last-activity index. Locking stops regular replies. Archiving preserves visible history. Recheck access to any quoted or replied-to content.
+Check view, send, post and upload permissions with [resource overrides](doc:roles). Attachments need confirmed and accessible [media references](doc:media).
 
-## Mentions and unread counts
+## Mentions and unread alerts
 
-Authorize member, role and everyone mentions independently. Update recipients and unread cursors on commit. Retries cannot double notify. Version edits and remove excerpts on withdrawal. Notifications invalidate state. Recheck permissions on fetch and replay. Refresh badges, titles, frames and bubbles by member and revision.
+Member, role and everyone mentions will require separate permissions. Record the recipient set when the message is committed. Retries must not repeat alerts. Restore unread counts on reconnect and check access again after permission changes.
 
 ## Direct conversations
 
-Order the stable IDs of two active members on the same server and enforce one conversation per pair. Only those participants may access text, images, video, replies and read state. Disable subscriptions when membership ends. Friends, stranger discovery and cross-server social graphs are outside the scope.
+Two active members on the same server share one conversation. Only those participants may access its text, images, video, replies and read state. End access when a member is disabled. Friends and cross-server contact lists are outside the scope.

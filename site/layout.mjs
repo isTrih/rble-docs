@@ -108,7 +108,7 @@ ${modal}
         '<a href="'+base+'LICENSE.txt">BSD-3-Clause</a>'}
     </div>`
   }
-  const previewLabel = t(`桌面预览版 ${version}`,`Desktop preview ${version}`)
+  const previewLabel = t(`桌面预览版 2 · ${version}`,`Desktop preview 2 · ${version}`)
   const requirements = client => client.system + ' · ' +
     (client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
   function downloadList() {
@@ -155,10 +155,10 @@ ${modal}
   }
 
   function home() {
-    const description=t('Rble 是开源的低延迟团队语音工具。和队友在频道里说话、发消息，把集合时间置顶给所有人。','Rble is open-source voice chat for teams. Join a channel to talk, send messages and pin the next game time for everyone.')
+    const description=t('Rble 是开源的团队聊天与低延迟语音工具。登录就能看频道、发消息、回帖子。和队友通话时，还能去别的频道讨论。','Rble brings team chat and low-latency voice to your own server. Read and post as soon as you sign in. Stay on a call while you chat in another channel.')
     const map=[
       ['talk','mic',t('设置语音','Set up voice'),t('设置按住说话的快捷键，减少回声，单独调高队友的音量。','Set a push-to-talk key, reduce echo and adjust a teammate’s volume.')],
-      ['chat','messages-square',t('频道聊天','Chat in a channel'),t('引用回复，用卡片约时间，在频道置顶里找到集合地点。','Reply to a message, share a game card and find shared pins.')],
+      ['chat','messages-square',t('频道聊天','Chat in a channel'),t('一边通话一边看别的频道，发帖讨论，在公共置顶里找集合地点。','Browse another channel while talking, start a topic and find shared pins.')],
       ['account','user-round',t('管理账号','Manage your account'),t('修改昵称、佩戴徽章，或让遗失的设备退出登录。','Change your nickname, wear a badge or sign a lost device out.')],
       ['help','life-buoy',t('常见问题','Get help'),t('连不上服务器、听不到队友或找不到输入框时，从这里排查。','Troubleshoot connections, silent audio and missing message boxes.')],
     ]
@@ -180,10 +180,10 @@ ${modal}
       <section class="walk"><div class="wrap">
         <div class="context"><h2>${t('第一次进频道','Your first call')}</h2>
           <p>${t('打开 Rble，点登录窗口右上角的耳机，录 3 秒听听自己的声音。试音只在本机回放。','Open Rble and select the headphones on the sign-in screen. Record three seconds to hear how you sound. The recording stays on your device.')}</p>
-          <p>${t('用邀请码注册，或登录已有账号。进入频道后再开麦，换频道会保留你的麦克风和扬声器设置。','Register with an invite or sign in. Unmute when you’re ready. Your mic and speaker settings stay the same when you switch channels.')}</p>
+          <p>${t('用邀请码注册，或登录已有账号。单击看聊天，双击加入语音。换语音频道会保留麦克风和扬声器设置。','Register with an invite or sign in. Click to browse, double-click to join voice. Your mic and speaker settings stay the same when you switch rooms.')}</p>
           ${article('connect',t('登录并加入语音','Sign in and join voice')+icon('arrow-right'),'text-link')}
         </div>
-        <figure><img src="${base}desktop.png" alt="${t('Rble 桌面端的语音频道、公共置顶与消息卡片示例','Rble desktop preview with channels, shared pins and a message card')}" width="${imageWidth}" height="${imageHeight}">
+        <figure><img src="${base}desktop.png" alt="${t('Rble 桌面端的频道、通话成员与公共置顶消息','Rble desktop with channels, voice participants and pinned messages')}" width="${imageWidth}" height="${imageHeight}">
           <figcaption>${t('桌面开发版 · 示例数据','Desktop development build · Example data')} · ${article('license','OpenMoji &amp; Lucide')}</figcaption>
         </figure>
       </div></section>

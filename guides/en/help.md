@@ -30,6 +30,6 @@ In the iPhone test build, disconnecting a wired or Bluetooth headset silences bo
 
 ## Another device disconnects me or I cannot send messages
 
-Each account has one voice connection per server. Joining on your phone ends the call on your computer. On the device in the call, leave the pins list and check whether the channel allows messages. See [channel chat](doc:chat).
+Each account has one voice connection per server. Joining on your phone ends the call on your computer. Chat can continue on other devices. Leave the pins list and check whether the room allows messages. Guarded rooms may require a voice session on the same device. See [channel chat](doc:chat).
 
 If the problem persists, tell your operator the time, operating system, app version and steps that led to the error. Hide addresses, accounts, invites and private messages before sharing a screenshot.

@@ -6,7 +6,7 @@
 
 可接入现有的 S3 兼容服务或自建独立存储。用专用私有桶和独立域名，分开账号服务、存储管理员与 CDN 的凭据。CDN 仅可读取 `media/` 下的成品。禁止公开写入、列举和读取暂存区。对象地址一旦分享，任何持有公开地址的人都可能访问。
 
-[RustFS 编排与权限模板](https://github.com/isTrih/rble-docker/tree/feat/media-storage/media)包含单节点示例。实际联调使用 RustFS 1.1.0。使用现有 MinIO 集群时，以其 HTTPS S3 API 入口作为签名地址，管理控制台只留在内网。为对象存储单独挂载持久盘、配置备份，尽量与语音分开主机和带宽。
+[RustFS 编排与权限模板](https://github.com/isTrih/rble-docker/tree/feat/managed-community-storage/media)包含单节点示例。实际联调使用 RustFS 1.1.0。使用现有 MinIO 集群时，以其 HTTPS S3 API 入口作为签名地址，管理控制台只留在内网。为对象存储单独挂载持久盘、配置备份，尽量与语音分开主机和带宽。
 
 上线前按所选版本逐项验证 SigV4 条件 PUT、带校验和的 HEAD、条件 CopyObject 和 DELETE。AWS S3、OSS、COS、R2 和 MinIO 的实际能力取决于版本和区域。如果长度或校验和未受约束，请保持关闭。
 
@@ -21,6 +21,7 @@
 | `MEDIA_S3_ACCESS_KEY_FILE`、`MEDIA_S3_SECRET_KEY_FILE` | 应用专用身份的两个绝对路径 |
 | `MEDIA_PUBLIC_BASE_URL` | 成品读取基址，可带路径。原生端支持 HTTP 和 HTTPS，公网推荐 HTTPS |
 | `MEDIA_USER_QUOTA_BYTES` | 每位成员的总额度，默认 2 GiB，含有效预留 |
+| `MEDIA_TOTAL_QUOTA_BYTES` | 可选全站配额。包含已确认、有效预留和待删除文件。为暂存、备份及对象元数据另留空间。 |
 
 ```sh
 export COMPOSE_FILE="${COMPOSE_FILE}:compose.media.yaml"
@@ -28,6 +29,12 @@ docker compose config -q
 ```
 
 只给需要上传的[角色](doc:roles)授予第 11 位。可按频道覆写。管理台查看占用与撤下内容需要第 21 位。原生客户端无需配置浏览器 CORS。数据库仅保存相对键，域名和协议可以独立切换。
+
+## 同域名的独立 HTTPS 端口
+
+在 RustFS 项目中叠加 `compose.rustfs-tls.yaml`，用 `RBLE_STORAGE_TLS_DIR` 挂载只读的服务证书链与私钥目录。存储账号与应用账号必须分离。RustFS 会每 5 秒检查证书更新。先在回环地址验证桶策略，再对外开放存储端口。
+
+例如签名端点设为 `https://chat.example.org:64740`，发布基址设为 `https://chat.example.org:64740/rble-media`。公开读取仅限成品前缀 `media/`，不允许列桶、匿名写入或读取 `incoming/`。设备和账号容器都需要能通过同一个端点完成 TLS 验证。确认后再启用上传。
 
 ## 直传与确认
 

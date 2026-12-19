@@ -6,7 +6,7 @@ Managed installations with migration 008 support optional object storage. Upload
 
 Use an existing S3-compatible service or a separate self-hosted store. Create a dedicated private bucket and use separate identities for the application, storage administration and CDN. Allow the CDN to read published objects only under `media/`. Deny public writes, listing and staging access. Anyone who obtains a public media address may be able to view its contents.
 
-The [RustFS deployment and access policies](https://github.com/isTrih/rble-docker/tree/feat/media-storage/media) include a single-node example. Integration testing used RustFS 1.1.0. For an existing MinIO cluster, use its HTTPS S3 API endpoint for signing. Keep its management console private. Mount persistent storage and configure backups. Prefer separate hosts and bandwidth budgets for storage and voice.
+The [RustFS deployment and access policies](https://github.com/isTrih/rble-docker/tree/feat/managed-community-storage/media) include a single-node example. Integration testing used RustFS 1.1.0. For an existing MinIO cluster, use its HTTPS S3 API endpoint for signing. Keep its management console private. Mount persistent storage and configure backups. Prefer separate hosts and bandwidth budgets for storage and voice.
 
 Verify conditional SigV4 PUT, checksum-enabled HEAD, conditional CopyObject and DELETE on your chosen version. Support on AWS S3, OSS, COS, R2 and MinIO varies by version and region. Keep uploads disabled if length or checksum enforcement fails.
 
@@ -21,6 +21,7 @@ Continue in the [managed deployment](doc:managed) shell and directory, keeping e
 | `MEDIA_S3_ACCESS_KEY_FILE`, `MEDIA_S3_SECRET_KEY_FILE` | Two absolute paths for the scoped application identity |
 | `MEDIA_PUBLIC_BASE_URL` | Published media base with optional path. Native apps support HTTP and HTTPS. Prefer HTTPS on public networks |
 | `MEDIA_USER_QUOTA_BYTES` | Per-member quota including active reservations, default 2 GiB |
+| `MEDIA_TOTAL_QUOTA_BYTES` | Optional server cap on confirmed, reserved and pending deletion bytes. Leave room for staging, backups and object metadata. |
 
 ```sh
 export COMPOSE_FILE="${COMPOSE_FILE}:compose.media.yaml"
@@ -28,6 +29,12 @@ docker compose config -q
 ```
 
 Grant bit 11 to [roles](doc:roles) that need uploads. Channel overrides are available. Bit 21 controls storage review and takedowns in the console. Native clients need no browser CORS settings. SQLite stores relative keys so the origin and scheme can change independently.
+
+## Serve HTTPS on a separate port
+
+Add `compose.rustfs-tls.yaml` to the RustFS project and mount a dedicated read-only certificate and key directory with `RBLE_STORAGE_TLS_DIR`. Keep the storage administrator separate from the application account. RustFS checks the certificate every five seconds. Verify the bucket policy over loopback before exposing the port.
+
+For example, sign using `https://chat.example.org:64740` and serve under `https://chat.example.org:64740/rble-media`. Only the published `media/` prefix may allow anonymous reads. Deny listing, anonymous writes and public reads of `incoming/`. Verify TLS on the same endpoint from both clients and the account container before enabling uploads.
 
 ## Upload and confirm
 

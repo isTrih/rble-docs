@@ -14,4 +14,4 @@
 
 ## 交互卡片
 
-`InteractiveCardV1` 组合应用 ID、展示卡片和操作列表。操作仅传 `action_id` 和显示名称。后续由宿主重新验证用户、频道、应用和动作权限，再派发给[授权应用](doc:wasm)。现有[消息](doc:messages)仅接收静态卡片。
+`InteractiveCardV1` 组合应用 ID、展示卡片和操作列表。操作仅传 `action_id` 和显示名称。后续由宿主重新验证用户、频道、应用和动作权限，再派发给[授权应用](doc:wasm)。现有[消息](doc:messages)可阅读历史卡片，成员不能发送或编辑卡片。

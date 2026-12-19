@@ -4,19 +4,25 @@ Mobile builds are in private testing. The iPhone app requires a specific TestFli
 
 ## Join a channel
 
-Sign in with your community account and choose **连接语音** to join the default channel. Tap another channel to move there with the same mic and speaker settings. Section headings are for navigation only. Joining from another device ends the previous voice connection for that account.
+Sign in to see rooms, announcements and voice participants. Tap once to browse [messages or topics](doc:chat). Long-press for details. Double-tap a voice room or use the headphones button to move your call with the same mic and speaker settings. **加入语音** joins your default voice room. Section headings are for navigation only. Joining from another device ends the previous voice connection for that account.
 
 The call bar shows the channel, participant count and join time. The mic controls what others hear from you. The speaker controls what you hear from them. Tap a member to adjust just that voice. Switching apps releases push-to-talk.
+
+Operators can open [Management](doc:admin) from the shield in the channel header. Update older test builds first.
 
 ## Lock your iPhone or switch apps
 
 Starting in iOS 26 preview 0.1.0 build 5, open **语音设置** and enable **锁屏与灵动岛显示通话**. Allow Live Activities in the system settings for Rble. The Lock Screen and expanded Dynamic Island show the channel, headcount and join time. Turn off that display to keep the channel name private while staying in the call.
 
+Open the call bar and select **画中画** (Picture in Picture) when available. Under **语音设置**, turn on **切到后台时使用画中画** to request automatic PiP. iOS controls its availability. Live Activities handle the lock screen and Dynamic Island separately.
+
 Leave listening on to hear teammates in the background. You can mute your microphone. If you turn off both directions, iOS may suspend the app. After a long suspension or network change, Rble tries to return to your previous channel.
 
-## Android call notification
+## Android Picture in Picture and call notifications
 
 On a 64-bit ARM device running Android 14 or newer, allow notifications when you join. The call notification shows the channel, headcount and elapsed time. Use it to mute or leave. Return to the app to turn on the microphone.
+
+On supported devices, open **我的** and enable **通话时自动画中画**. The system window shows only the call summary. Return to Rble for messages.
 
 If only local connections fail on Android 17 or newer, tap the server name on the sign-in screen and select **允许连接局域网服务器**. The server certificate must match the hostname you enter.
 

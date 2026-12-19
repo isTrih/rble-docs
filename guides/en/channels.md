@@ -1,10 +1,10 @@
 # Channels and sections
 
-One account has one active voice connection per server. Every joinable room carries voice. A section is a heading with a position. It cannot be clicked, joined or selected as the default room.
+One account has one active voice connection per server. Mixed rooms carry voice and chat. Voice-only rooms disable chat. Forums group text posts and replies and cannot be joined by voice or set as the default voice destination. A section is a heading with a position. It cannot be clicked, joined or selected as the default room.
 
 ## Create and organize
 
-Create a channel in the [console](doc:console). Its name must be unique among existing and pending rooms, with at most 48 characters. Accounts queues the operation and voice applies it to its own database. Refresh after `applied`. For `rejected` or `expired`, check permissions and the voice connection.
+Create a room or forum in [mobile management](doc:admin) or the [console](doc:console). Forums appear directly in the directory. Its name must be unique among existing and pending rooms, with at most 48 characters. For voice rooms, the account service queues the operation and voice applies it to its own database. Refresh after `applied`. For `rejected` or `expired`, check permissions and the voice connection.
 
 Add section titles, order them and put each channel in at most one section. A layout accepts 64 sections with titles of up to 48 characters. Choose an actual room as the default destination. Submit the layout `revision` when saving. On `layout_changed`, fetch the latest layout and merge.
 
@@ -16,4 +16,4 @@ The default destination still respects [voice ACLs](doc:acl). The client gates t
 
 ## Before archiving
 
-Move participants out, select another default and allow previous presence records to expire. Only idle rooms created through the managed API can be archived. Root and inherited voice channels are protected. Messages belong to a channel instance. Reusing a numeric ID cannot inherit the old messages or channel overrides.
+Move participants out, select another default and allow previous presence records to expire. You can archive a forum or an idle voice room created through the managed API. Root and inherited voice channels are protected. Messages belong to a channel instance. Reusing a numeric ID cannot inherit the old messages or channel overrides.

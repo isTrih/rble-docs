@@ -1,6 +1,6 @@
 # 频道消息、引用和公共置顶
 
-主频道也是语音频道。需要当前账号会话已经进入目标频道，其他登录设备没有旁听消息的权限。分类没有消息流。纯语音频道返回空消息并拒绝写入。
+先调用 `GET /api/v1/community` 获取当前账号可见的目录。按 `instance` 识别频道，展示允许预览的成员、公告、摘要和未读数。浏览与语音连接独立，普通频道允许有权限的设备直接收发消息。受原生 ACL 保护的频道还要求当前会话通过语音准入。分类没有消息流，纯语音频道拒绝文字写入。
 
 ## 读取频道状态
 
@@ -8,7 +8,7 @@
 
 订阅[事件](doc:events)后按频道实例和消息 ID 更新。消息作者带昵称、当前[装扮引用](doc:cosmetics)和 `profile_revision`。旧服务缺少资料版本时按 0 处理。新成员卡只覆盖版本较低的作者资料，同时更新历史消息和置顶。合并旧页时再核对一次版本，保留当前频道修订号与滚动位置。
 
-`voice_required` 或 `channel_changed` 表示需要等待语音状态确认。不要把旧频道草稿自动重发到新频道。
+收到 `voice_required` 时等待本机语音准入，收到 `channel_changed` 时重新拉目录并清除已失效实例的缓存。不要把旧频道草稿自动重发到新频道。
 
 ## 发送和回复
 
@@ -18,17 +18,18 @@
 {
   "nonce": "example-post-00001",
   "body": {
-    "text": "**Ready** for round two?",
-    "card": {
-      "title": "Round two",
-      "icon": "🎧",
-      "fields": [{ "label": "Start", "value": "20:00" }]
-    }
+    "text": "**Ready** for round two?"
   }
 }
 ```
 
-回复时在顶层加 `reply_to`，引用同一实例内仍然可见的消息 ID。卡片最多 8 组字段。`InteractiveCardV1` 只为未来授权应用保留。普通成员不能附带回调和操作。文本规则见[富文本](doc:markup)。
+回复时在顶层加 `reply_to`，引用同一实例内仍然可见的消息 ID。旧卡片只读，成员提交卡片或编辑旧卡片都会被拒绝。`InteractiveCardV1` 只为未来授权应用保留。文本规则见[富文本](doc:markup)。
+
+## 论坛和子话题
+
+调用 `POST /api/v1/channels/{channel}/topics`。论坛传 `post`，包含新消息的 `nonce` 和 `body`。普通聊天传 `source`，指定当前频道内的一条可见顶级消息。两者只能选一个。标题最多 96 个字符，标签不重复，最多 6 个，每个最多 24 个字符。
+
+使用 `topic` 参数读写楼层。话题列表按置顶和最近活动排序，使用 `topics_before` 翻页。通过 `PATCH /api/v1/channels/{channel}/topics/{id}` 更新置顶、锁定或归档。确认读到一条消息后用 `PUT /api/v1/channels/{channel}/read/{id}` 推进已读标记，老设备不能将其倒退。
 
 ## 修订与治理
 

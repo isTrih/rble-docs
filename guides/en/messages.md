@@ -1,6 +1,6 @@
 # Channel messages, replies and pins
 
-The main channel carries voice too. The current login session must be in the requested channel. Other devices on the account cannot read along. Sections have no message stream. Voice-only channels return empty lists and reject writes.
+Fetch `GET /api/v1/community` for the visible directory. Key channels by `instance` and use the permitted members, announcements, excerpts and unread counts. Browsing is independent of audio. Authorized sessions can chat in ordinary rooms. Rooms guarded by a native ACL require voice admission on that device. Sections have no message stream. Voice-only rooms reject text.
 
 ## Read channel state
 
@@ -8,7 +8,7 @@ The main channel carries voice too. The current login session must be in the req
 
 Subscribe to [events](doc:events) and update by channel instance and message ID. Authors include a nickname, current [equipment](doc:cosmetics) and `profile_revision`. Treat a missing profile revision as zero. Apply a newer card to matching authors in both history and pins. Recheck after merging an older page. Preserve the channel revision and scroll position.
 
-On `voice_required` or `channel_changed`, wait for voice confirmation. Never automatically resend an old draft to another channel.
+On `voice_required`, wait for admission on this device. On `channel_changed`, fetch the directory again and evict the previous instance. Never automatically resend an old draft to another channel.
 
 ## Send and reply
 
@@ -18,17 +18,18 @@ Send this shape to `POST /api/v1/channels/{channel}/messages`. Generate a new ra
 {
   "nonce": "example-post-00001",
   "body": {
-    "text": "**Ready** for round two?",
-    "card": {
-      "title": "Round two",
-      "icon": "🎧",
-      "fields": [{ "label": "Start", "value": "20:00" }]
-    }
+    "text": "**Ready** for round two?"
   }
 }
 ```
 
-Add a top-level `reply_to` with a visible message ID in the same instance. Cards allow up to eight fields. `InteractiveCardV1` is reserved for future authorized apps. Member submissions cannot contain callbacks or actions. See [rich text](doc:markup).
+Add a top-level `reply_to` with a visible message ID in the same instance. Members cannot send cards or edit legacy cards. Older cards remain readable. `InteractiveCardV1` is reserved for future authorized apps. See [rich text](doc:markup).
+
+## Forums and threads
+
+Call `POST /api/v1/channels/{channel}/topics`. Use `post` with a new message nonce and body in a forum, or `source` with the ID of a visible top-level message in a mixed room. Supply exactly one of them. Titles accept 96 characters. Include up to six unique tags of at most 24 characters each.
+
+Pass `topic` when reading or sending replies. Topics sort by pin and last activity. Page with `topics_before`. Use `PATCH /api/v1/channels/{channel}/topics/{id}` to pin, lock or archive. Advance the read marker through a visible message with `PUT /api/v1/channels/{channel}/read/{id}`. A stale device cannot move it backwards.
 
 ## Edit and moderate
 

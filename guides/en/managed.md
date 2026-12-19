@@ -7,8 +7,8 @@ Start on a fresh Linux host with Docker Engine, BuildKit, Compose v2.24 or later
 Place the development branches in sibling directories. For a release, check out the tested full commit IDs for both repositories and record the platform image digests.
 
 ```sh
-git clone --branch feat/media-direct --recurse-submodules https://github.com/isTrih/rble.git
-git clone --branch feat/media-storage https://github.com/isTrih/rble-docker.git
+git clone --branch feat/community-directory --recurse-submodules https://github.com/isTrih/rble.git
+git clone --branch feat/managed-community-storage https://github.com/isTrih/rble-docker.git
 cd rble-docker
 export RBLE_REV=$(sed -n 's/^  RBLE_REV: //p' .github/workflows/managed.yml)
 test "$(git -C ../rble rev-parse HEAD)" = "$RBLE_REV" || exit 1

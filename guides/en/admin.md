@@ -1,18 +1,35 @@
 # Manage a community
 
-Create a protected Owner account, then delegate specific jobs. Administration uses the same HTTPS API across interfaces.
+Open the shield in the channel header to reach **管理中心** (Management). On iPhone you can also select your avatar. On Android open **我的** (Me). Each account sees the tools its roles allow.
 
-## Opening checklist
+## Run the community from your phone
 
-1. [Initialize accounts](doc:identity) and compare Owner and ordinary member access.
-2. Enable the [console](doc:console) if needed and restrict its origin.
-3. Assign separate [roles](doc:roles) for invites, rooms, cosmetics and audit access. Test with ordinary accounts.
-4. Set the [default channel](doc:channels) and review [native access control](doc:acl).
+![Management on an iPhone with all nine tools enabled](../../site/assets/manager.png)
 
-## Investigate permission errors
+| Task | Where to start |
+| --- | --- |
+| Find a member, check presence or review devices | Open **成员管理** and search by nickname, username or ID. Select the member. |
+| Reset a password, sign someone out, disable or enable an account | Confirm the target on the member page. Deliver the one-time reset code privately. |
+| Invite a member | Open **邀请码**, set a lifetime and use count, then share the invitation privately. You can revoke it early. |
+| Delegate tasks | Create a role in **角色与权限** and assign it on the member page. Use **权限覆写** for individual channel rules. |
+| Set the default voice room, groups and announcements | Open **频道与论坛**. Headings organize the list. Forums only carry text and attachments. |
+| Grant a badge or title | In **装扮库**, provide a still and optional animation. Grant, expire or revoke it on the member page. |
+| Moderate uploads | In **媒体存储**, filter by account ID and check the upload ID and purpose before removal. Cached copies may persist. |
+| Check presence and changes | **运行状态** shows voice and messaging presence. A dash means the voice heartbeat expired. Inspect changes in **操作审计**. |
 
-Check that the account is active and the right device is connected. Inspect global roles, resource overrides, channel ACLs and room mode, in that order. Seeing a button does not guarantee authority over a particular target. Every write rechecks the acting account.
+Operators without member-list access can enter a member ID. A moderator who only manages messages works from the message or topic menu. Storage credentials stay on the host.
 
-## Maintenance and audit
+## Set up operators
 
-[Back up both databases](doc:backup) before important changes. Use audit records to compare actor, target, timestamp and action. Share anonymized connection statistics and follow [privacy rules](doc:region) for raw addresses.
+1. [Initialize accounts](doc:identity). Keep a protected Owner account and check member access using an ordinary account.
+2. Give each operator the [roles](doc:roles) they need for invitations, channels, cosmetics and audit access. Member lookup and account management have separate permissions.
+3. Set a [default voice room](doc:channels) and check [native access control](doc:acl). Enable the standalone [web console](doc:console) if needed.
+4. [Back up both databases](doc:backup) before important changes. Follow [privacy rules](doc:region) for connection addresses.
+
+## Troubleshoot missing tools
+
+Check the server address, build number and actual permissions. A custom role named Administrator still needs the relevant bits. Priority and protected-role rules apply to every action, including attempts to change your own access.
+
+Online clients refresh when an existing role changes. Assigning or removing a role invalidates the affected member's sessions. Sign in again. If direct uploads are disabled, the operator needs to enable [object storage](doc:media). iOS build 5 and earlier lack the full mobile management screen.
+
+Remote configuration, releases, plugins and bot management remain in development. Reserved bits alone do not enable those tools.
