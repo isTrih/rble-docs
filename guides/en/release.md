@@ -6,7 +6,13 @@ For installation steps, see [downloads](doc:downloads). Beginning with desktop p
 
 Desktop checks shortly after launch. Android checks in the foreground. Clients check again about every six hours and retry after about 15 minutes on failure. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS uses internal TestFlight.
 
-The `updates-v2.json` envelope contains an unpadded Base64URL `payload` and `signature`. The client verifies the exact payload bytes using a built-in Ed25519 public key, then checks schema 2, the `preview` channel, issue and expiry times, platform and build number. Manifests can be valid for up to 121 days. Clients accept only the fixed HTTPS origin and predetermined filenames. Desktop preview 3 still reads `desktop-v1.json` from the website.
+From desktop preview 6 and Android build 7, the build selects `preview`, `beta` or `stable`. Public previews read `updates-preview-v3.json`. Desktop previews 4 and 5 and Android builds 5 and 6 still use `updates-v2.json`. Desktop preview 3 reads `desktop-v1.json` from the website.
+
+The envelope contains an unpadded Base64URL `payload` and `signature`. The client verifies the exact payload bytes using a built-in Ed25519 public key, then checks the schema, channel, issue and expiry times, platform and build number. Manifests can be valid for up to 121 days. Clients accept only the fixed HTTPS origin and predetermined filenames. They reject older revisions and changes to an existing build's artifacts.
+
+## Why did my teammate get an update first?
+
+Each platform has a start time and rollout percentage. Your installation picks a random group locally and keeps it across checks. The update service never needs your account or device ID. Once the rollout starts, builds below the minimum get the update regardless of group. A required update can restrict new logins only after the installer has been downloaded and verified. Current calls and drafts are preserved.
 
 ## Incremental installers
 
@@ -17,7 +23,7 @@ Clients select a `zstd-prefix-v1` patch for the installed build. The dictionary 
 3. Check the result against its own signed size and digest. Desktop installers use different packaging for identical app binaries. The reconstructed APK is byte-identical to the full APK.
 4. Recheck the file and session before installation. A failed check leaves the running build intact.
 
-From desktop preview 4 to 5 the Windows patch is 6,078,693 bytes and the Mac patch is 6,241,443 bytes. The Android build 5 to 6 patch is 2,989,789 bytes. This saves about 67%, 73% and 87% of the respective full downloads. Other versions depend on an exact base match.
+From desktop preview 5 to 6 the Windows patch is 6,345,964 bytes and the Mac patch is 6,366,546 bytes. The Android build 6 to 7 patch is 2,993,206 bytes. This saves about 66%, 73% and 87% of the respective full downloads. Other versions depend on an exact base match.
 
 ## Installation
 
@@ -28,8 +34,14 @@ From desktop preview 4 to 5 the Windows patch is 6,078,693 bytes and the Mac pat
 | [Android](doc:android) ARM64 | Rble verifies the package name, increasing build number and signing certificate. Only an explicit choice opens system permissions or the package installer. |
 | iOS | Install full builds using TestFlight. |
 
-## Publishing and future work
+## Announce an update to your community
 
-Publish immutable full installers and patches first. Verify every download and digest before updating the pointer with an ETag precondition. Signing material stays in the build environment. Renew the manifest before expiry.
+1. Open **版本分发** in [Management](doc:admin). This requires the [permission](doc:roles) `RELEASE_PUBLISH`.
+2. Choose a channel and preview the verified builds, minimum builds, patches, icon packs, start times and rollout. Only a signed revision the community has yet to announce can proceed.
+3. Confirm and check the revision in history. A `release.changed` event prompts clients on that channel to check the official feed. Clients coalesce repeated hints. A community cannot change the installation channel or download origin.
 
-[Community themes and icons](doc:config-cloud) use an independent configuration snapshot. Clients report their icon pack version. When a preset requires a newer pack, they display Classic and suggest an update. Binary releases use the `preview` channel. Stable and beta channels, phased rollouts and minimum versions are planned.
+Use `GET /api/v1/admin/releases` to read the catalog, `POST /api/v1/admin/releases/preview` to preview and `PUT /api/v1/admin/releases` with the channel, preview digest and expected revision to announce. If the release changes, preview again. Administrators can do this from iOS while the iOS app itself stays on TestFlight.
+
+Software publishers upload immutable full installers and patches first. Verify every download and digest before updating the pointer with an ETag precondition. Signing material stays in the build environment. Renew the manifest before expiry.
+
+[Community themes and icons](doc:config-cloud) use an independent configuration snapshot. Clients report their icon pack version. When a preset requires a newer pack, they display Classic and suggest an update. In V3 each platform's `icon_pack_version` identifies the pack provided by that build.

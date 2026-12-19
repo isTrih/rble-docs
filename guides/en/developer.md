@@ -8,6 +8,7 @@ Rble retains the 1.5 server and protocol files. Independent native apps connect 
 |---|---|
 | `accounts` | HTTPS, sessions, permissions, messaging, audit and private auth socket |
 | `src/murmur` | TLS control, channel ACLs, encrypted UDP relay and voice SQLite |
+| `sdk/wasm`, `sdk/bot` | [Wasm ABI and examples](doc:wasm), [Bun bot](doc:bots) |
 | `crates/rble-protocol` | Message types shared between client and service |
 | `crates/rble-core` | Account requests, WebSocket, voice protocol, DSP and local cache |
 | `clients/desktop` | Shared native sessions, voice state projections and system credential vault |

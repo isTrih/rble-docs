@@ -22,4 +22,19 @@ On `config.changed`, request the [appearance snapshot](doc:config-cloud) again w
 
 ## Transaction boundary
 
-A write transaction records both audit and outbox entries. An event carries `schema_version`, `type`, `occurred_at`, `aggregate_type`, `aggregate_id`, `aggregate_revision` and a minimal `payload`. Internal audit context stays private. Future [WASM](doc:wasm) and [Bot](doc:bots) consumers need independent grants and offsets.
+A write transaction records both audit and outbox entries. An event carries `schema_version`, `type`, `occurred_at`, `aggregate_type`, `aggregate_id`, `aggregate_revision` and a minimal `payload`. Internal audit context stays private. [Wasm](doc:wasm) and [bot](doc:bots) consumers have independent grants and offsets.
+
+## Extension events, version 1
+
+Administrators can use `GET /api/v1/admin/extensions` to discover available events and channel instances. Message text is excluded by default. Account events expose member identifiers and omit credentials, addresses, device IDs and administrative audit data.
+
+| Category | Events |
+|---|---|
+| Registration and levels | `account.registered`, `profile.level_changed` |
+| Cosmetics | `cosmetics.granted`, `cosmetics.revoked`, `cosmetics.expired`, `cosmetics.equipped` |
+| Voice | `voice.joined`, `voice.channel_changed`, `voice.left`, `voice.duration_recorded` |
+| Messages | `message.sent`, `message.replied`, `message.edited`, `message.withdrawn`, `message.pinned`, `message.unpinned` |
+| Topics and files | `topic.created`, `topic.updated`, `file.added`, `file.removed` |
+| Configuration | `config.changed` and `release.changed` for release revisions |
+
+Channel payloads include `channel`, `instance` and `member` when available. A voice duration event reports `seconds` spent in one channel segment. Reusing a channel number cannot inherit an old grant. Direct messages, archived channels and channels guarded by native ACLs are excluded. Even with `read_text`, replay reads only currently visible text and cannot recover a withdrawn or hidden message. Effects from extensions do not feed other extensions.

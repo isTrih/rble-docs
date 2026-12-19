@@ -1,6 +1,6 @@
 // Optional online release check. Never forward credentials or print signed redirect URLs.
 import {readFileSync} from 'node:fs'
-import {clients,expires,channel,storage} from './downloads.mjs'
+import {clients,expires,channel,feeds,storage} from './downloads.mjs'
 import {base,canonical} from './catalog.mjs'
 
 const manifest = await fetch(canonical+base+'desktop-v1.json',{redirect:'error',signal:AbortSignal.timeout(20_000)})
@@ -8,10 +8,12 @@ if (!manifest.ok || (await manifest.text())!==readFileSync(import.meta.dir+'/ass
     expires<=Date.now()/1000) throw Error('Published desktop update manifest differs or expired')
 console.log('Verified live signed desktop update manifest')
 
-const live=await fetch(storage+'updates-v2.json',{redirect:'error',signal:AbortSignal.timeout(20_000)})
-if (!live.ok || (await live.text())!==readFileSync(import.meta.dir+'/assets/updates-v2.json','utf8') ||
-    channel.expires<=Date.now()/1000) throw Error('Published storage update manifest differs or expired')
-console.log('Verified live signed storage update manifest')
+for (const [file,feed] of feeds) {
+  const live=await fetch(storage+file,{redirect:'error',signal:AbortSignal.timeout(20_000)})
+  if (!live.ok || (await live.text())!==readFileSync(import.meta.dir+'/assets/'+file,'utf8') ||
+      feed.expires<=Date.now()/1000) throw Error('Published storage update manifest differs or expired: '+file)
+  console.log('Verified live signed storage manifest',file)
+}
 const patches=channel.packages.flatMap(p=>p.deltas.map(({patch,from_build})=>{
   if(patch.file!=='Rble-'+p.version+'-'+p.build+'-'+p.platform+'-from-'+from_build+'.zst')
     throw Error('Unexpected patch name')

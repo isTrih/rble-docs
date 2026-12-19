@@ -51,14 +51,14 @@ export const groups = [
     ['latency', 'developer/voice/latency/'],
     ['assets', 'developer/assets/'],
     ['events', 'developer/events/'],
+    ['wasm', 'roadmap/wasm/'],
+    ['bots', 'roadmap/bots/'],
     ['messages', 'developer/messages/'],
     ['cvp', 'developer/channel-viewer-protocol/index.md'],
     ['markup', 'html-and-css.md'],
     ['translation', 'developer/translation.md'],
   ]],
   ['后续开发', 'Roadmap', 'route', [
-    ['wasm', 'roadmap/wasm/'],
-    ['bots', 'roadmap/bots/'],
     ['music', 'roadmap/music/'],
   ]],
   ['管理脚本参考', 'Scripting reference', 'terminal', [

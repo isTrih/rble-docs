@@ -15,7 +15,7 @@ const examples={}
 const usedPaths=new Set()
 const permissions=[]
 const tags=['manrope.txt','lucide.txt','image-credits.txt','LICENSE.txt']
-const apiExamples={api:'Device',control:'IssueVoice',assets:'Cosmetic',messages:'SendMessage',music:'JukeboxCommandV1','config-cloud':'ConfigRule'}
+const apiExamples={wasm:'PluginScope',bots:'BotMessage',api:'Device',control:'IssueVoice',assets:'Cosmetic',messages:'SendMessage',music:'JukeboxCommandV1','config-cloud':'ConfigRule'}
 const checkPrivate=(file,text)=>{
   // Never print the matched data.
   const unsafe=/(?:BEGIN [A-Z ]*PRIVATE KEY|(?:[?&](?:key|token|secret|signature)=\S+)|(?:gh[pousr]_|github_pat_)[a-z\d_]{16,}|(?:ASIA|AKIA)[0-9A-Z]{16}|Bearer [a-z\d_-]{32,}|rble-v1:[a-z\d_-]{43}|\/Users\/[^/]+\/|\/\.ssh\/|(?:\d{1,3}\.){3}\d{1,3})/gi
@@ -145,7 +145,7 @@ console.log(`Checked ${byPath.size} HTML files, ${targets.length} internal links
 const sibling=resolve(root,process.env.RBLE_CORE??'../rble')
 const fromCore=name=>readFileSync(join(sibling,name),'utf8')
 if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
-  assert.equal(read('site/release-public.txt'),fromCore('crates/rble-core/src/release-public.txt'))
+  assert.equal(read('site/release-public.txt'),fromCore('crates/rble-protocol/src/release-public.txt'))
   const api=JSON.parse(fromCore('accounts/openapi.json'))
   const ajv=new Ajv({strict:false,validateFormats:false})
   for(const [schema,example] of Object.entries(examples)){

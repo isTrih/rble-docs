@@ -23,7 +23,7 @@ Send this shape to `POST /api/v1/channels/{channel}/messages`. Generate a new ra
 }
 ```
 
-Add a top-level `reply_to` with a visible message ID in the same instance. Members cannot send cards or edit legacy cards. Older cards remain readable. `InteractiveCardV1` is reserved for future authorized apps. See [rich text](doc:markup).
+Add a top-level `reply_to` with a visible message ID in the same instance. Only authorized [bots](doc:bots) and [plugins](doc:wasm) can send notification cards. Members can read these cards and cannot edit them. `InteractiveCardV1` is reserved for future authorized apps. See [rich text](doc:markup).
 
 ## Forums and threads
 

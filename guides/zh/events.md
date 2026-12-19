@@ -22,4 +22,19 @@
 
 ## 事务边界
 
-写事务同时记录审计和 outbox。事件包括 `schema_version`、`type`、`occurred_at`、`aggregate_type`、`aggregate_id`、`aggregate_revision` 和最小化的 `payload`。内部审计上下文不直接发给成员。后续 [WASM](doc:wasm) 和 [Bot](doc:bots) 各自需要授权和消费位置。
+写事务同时记录审计和 outbox。事件包括 `schema_version`、`type`、`occurred_at`、`aggregate_type`、`aggregate_id`、`aggregate_revision` 和最小化的 `payload`。内部审计上下文不直接发给成员。[WASM](doc:wasm) 和 [Bot](doc:bots) 各自使用独立授权和消费位置。
+
+## 扩展事件版本 1
+
+管理员可从 `GET /api/v1/admin/extensions` 获取当前可订阅的事件和频道实例。事件名称从下表选择，默认不含正文。账号事件只公开成员标识，不提供凭据、地址、设备标识和管理审计内容。
+
+| 类别 | 事件 |
+|---|---|
+| 注册和等级 | `account.registered`、`profile.level_changed` |
+| 装扮 | `cosmetics.granted`、`cosmetics.revoked`、`cosmetics.expired`、`cosmetics.equipped` |
+| 语音 | `voice.joined`、`voice.channel_changed`、`voice.left`、`voice.duration_recorded` |
+| 消息 | `message.sent`、`message.replied`、`message.edited`、`message.withdrawn`、`message.pinned`、`message.unpinned` |
+| 话题与文件 | `topic.created`、`topic.updated`、`file.added`、`file.removed` |
+| 配置 | `config.changed`，`release.changed` 用于分发版本变更 |
+
+频道事件的 `payload` 含 `channel`、`instance` 及可用时的 `member`。通话时长事件按单个频道停留区间提供 `seconds`。频道号复用不能继承旧授权。私聊、已归档和受原生 ACL 保护的频道不提供扩展事件。授权 `read_text` 后，消息正文只在当前仍可见时读取。已撤回和隐藏的内容不会随重放恢复。扩展执行产生的事件不再投递给其他扩展。

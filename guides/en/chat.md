@@ -18,7 +18,7 @@ Type at the bottom of the channel. On desktop, press `Enter` to send or `Shift +
 The room code is `Blue`. ~~Old time cancelled~~
 ```
 
-Choose **编辑** to edit your message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Older cards remain readable. Members cannot send cards from chat. Check the destination before opening an external link.
+Choose **编辑** to edit your message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Members can read notification cards sent by approved bots and plugins. Check the destination before opening an external link.
 
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
@@ -26,9 +26,9 @@ Select text and open **Aa** for bold, italics, strikethrough, quotes and code. U
 
 ## Manage local media storage
 
-Rble keeps avatars, thumbnails and posters separately for each server and account. Opening a picture or video downloads the full chat attachment the first time. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
+Rble keeps avatars, thumbnails and posters separately for each server and account. The first time you open a received picture or video, Rble downloads the full attachment. After you send an attachment, Rble keeps its locally compressed copy once the server confirms the upload or reuse. Opening your own attachment can skip that download. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
 
-There is no fixed disk quota. To see how much space the cache uses or clear it, open the media cache on your device.
+The disk cache can grow as you send or view media, up to the space available on your device. To see how much space the cache uses or clear it, open the media cache on your device.
 
 | Device | Menu |
 |---|---|
