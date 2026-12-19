@@ -34,6 +34,12 @@ Supply animation key and format together with a key distinct from the fallback. 
 
 Arrays use source pixels in top, right, bottom, left order. Preserve corners and stretch only edges and center. Opposing `insets` must sum to less than the matching dimension. Each `padding` value is at most 1024. Colors use a hash followed by six or eight hex digits. An optional `corner` needs its own descriptor.
 
+## Loading and caching
+
+Use the member card's `asset_id` to request `GET /api/v1/assets/{id}` after sign-in. Compare `cosmetic.revision` with the card's `revision` before drawing. The `resources` map contains only confirmed files bound to this item, including extra layers and corners. Older clients can use `static_file`. Personal avatars have no catalog style. Typing an object key grants no read access.
+
+Use a WebP, JPEG or PNG still. Native clients play Animated WebP with dimensions up to 1024 pixels per side, 2 to 36 frames and up to 24 million source pixels in total. Playback uses at most 320 pixels on the longer side and at least 100 ms per frame. Provide a compatible still for other motion formats. Uploaded renditions and downloaded images share the [local media cache](doc:chat).
+
 ## Client fallback
 
-Paint `static_key` first. Freeze animations in game mode, with reduced motion, on decoder failure or on unsupported formats. Suspend submissions and release textures when hidden. Invalidate caches by asset ID and revision. Prepare renditions with the planned [direct upload flow](doc:media). Keep fetching and decoding away from the audio thread.
+Paint `static_key` first. Freeze animations in game mode, with reduced motion, on decoder failure or on unsupported formats. Suspend submissions and release textures when hidden. Invalidate caches by asset ID and revision. Prepare renditions with the [direct upload flow](doc:media). Keep fetching and decoding away from the audio thread.

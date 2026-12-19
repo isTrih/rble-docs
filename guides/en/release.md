@@ -10,6 +10,12 @@ From desktop preview 6 and Android build 7, the build selects `preview`, `beta` 
 
 The envelope contains an unpadded Base64URL `payload` and `signature`. The client verifies the exact payload bytes using a built-in Ed25519 public key, then checks the schema, channel, issue and expiry times, platform and build number. Manifests can be valid for up to 121 days. Clients accept only the fixed HTTPS origin and predetermined filenames. They reject older revisions and changes to an existing build's artifacts.
 
+## How themes and artwork update
+
+After sign-in to the default server, desktop preview 8, Android build 9 and the internal iOS build 14 check a separate signed resource manifest. Colors, built-in font preferences, welcome text and images can update during a call. Community [configuration](doc:config-cloud) takes precedence and members keep their equipped backgrounds. Choosing another server skips this official theme check.
+
+Clients reuse local files with matching digests. A new set takes effect only after every image passes integrity and decoding checks. A failed update keeps the previous valid theme until it expires, then the app returns to built-in defaults. The manifest carries presentation data only. iOS app updates still use TestFlight.
+
 ## Why did my teammate get an update first?
 
 Each platform has a start time and rollout percentage. Your installation picks a random group locally and keeps it across checks. The update service never needs your account or device ID. Once the rollout starts, builds below the minimum get the update regardless of group. A required update can restrict new logins only after the installer has been downloaded and verified. Current calls and drafts are preserved.
@@ -23,7 +29,7 @@ Clients select a `zstd-prefix-v1` patch for the installed build. The dictionary 
 3. Check the result against its own signed size and digest. Desktop installers use different packaging for identical app binaries. The reconstructed APK is byte-identical to the full APK.
 4. Recheck the file and session before installation. A failed check leaves the running build intact.
 
-From desktop preview 6 to 7 the Windows patch is 6,093,947 bytes and the Mac patch is 6,153,541 bytes. The Android build 7 to 8 patch is 2,786,709 bytes. This saves about 68%, 74% and 88% of the respective full downloads. Other versions depend on an exact base match.
+Upgrading from desktop preview 7 to 8 takes 7,149,970 bytes on Windows and 7,018,076 bytes on Mac. The patch from Android build 8 to 9 takes 3,435,587 bytes. That saves about 63%, 71% and 85% of the respective full downloads. Other versions depend on an exact base match.
 
 ## Installation
 

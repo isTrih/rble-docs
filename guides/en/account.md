@@ -10,7 +10,7 @@ Open **个人资料**, change your nickname or bio, then select **保存资料**
 
 Open **装扮** and choose **佩戴** to equip an item or **取下** to remove it. Wear multiple badges and use **上移** or **下移** to reorder them. One title can be shown at a time. You can equip an item again while it remains valid.
 
-If the list is empty, try **刷新** and ask an administrator to check your grants and their expiry. The current preview displays text labels for titles and badges.
+If the list is empty, try **刷新** and ask an administrator to check your grants and their expiry. Preview your items here. You can also switch avatars, frames, chat bubbles, profile backgrounds and interface backgrounds. Game mode keeps the static artwork. Bubbles appear in chat and direct messages. Forum replies retain their numbered layout.
 
 ## Stay signed in and remove devices
 

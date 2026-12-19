@@ -26,11 +26,15 @@ A digitally silent render reference lets the processor bypass AEC3. When remote 
 | Metric | Scope |
 |---|---|
 | UDP RTT | A probe round trip, including both network legs |
+| `udp_io_errors` | Failed or timed-out local UDP socket operations |
+| `udp_rejected` | Incoming datagrams with invalid lengths or failed validation |
 | Local queue drops | Send and receive queues at capacity or past their deadline. Excludes deliberate mutes and room changes |
 | DSP + encode + relay + decode | Processing input through remote decoder output |
 | Signal shift | Codec lookahead and waveform displacement after processing |
 | Simulated duplex | First sample of a tick to the simulated output callback, including period and clock skew effects |
 | Acoustic end to end | Physical source to the remote sound output across the entire path |
+
+With local diagnostics enabled, compare consecutive samples around a stall. Check how the network, queue and playback counters changed, then check the route and audio device. UDP counters reset on reconnect. An individual socket error does not establish an audio loss rate.
 
 Running `paced_opus_relay` on a dedicated loopback instance requires a private test CA, a test invitation and `RBLE_TEST_ROOT`. It creates two temporary members. Verify [UDP](doc:voice) at both ends. Run three eight-second passes on the same connections for raw speech, noise suppression with a silent far end and simultaneous speech. In the last pass the receiver decodes the reverse UDP stream for the render reference, simulating 20 ms of playout buffering and a 60 ms acoustic echo. The measured waveform shift must stay at or below 10 ms with a silent far end and below 20 ms during double talk.
 
