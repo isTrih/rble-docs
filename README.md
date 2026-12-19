@@ -2,6 +2,8 @@
 
 [简体中文](https://istrih.github.io/rble-docs/) · [English](https://istrih.github.io/rble-docs/en/) · [Core](https://github.com/isTrih/rble) · [Docker](https://github.com/isTrih/rble-docker)
 
+[下载客户端](https://istrih.github.io/rble-docs/downloads/) · [第一次通话](https://istrih.github.io/rble-docs/documentation/join/) · [使用指南](https://istrih.github.io/rble-docs/documentation/) · [常见问题](https://istrih.github.io/rble-docs/documentation/using/help/)
+
 Rble 是独立的开源语音与团队通信项目。双语站由 Bun 构建为静态文件。站内导航与全文搜索使用本地索引，按 Ctrl / ⌘ K 打开搜索。指南标识当前可用能力、上游参考与后续计划。
 
 The site generates matching Chinese and English routes. Switching language preserves the current section. Search runs locally. Pages marked as upstream references or plans describe capabilities outside the current release.
@@ -28,6 +30,10 @@ Run `bun run browser` after a build. It starts its own loopback server. Set `CHR
 4. Update the full core commit in [pages.yml](.github/workflows/pages.yml) when a public contract changes. CI uses that revision for repeatable checks. The browser test also blocks unexpected external resource requests.
 
 ## 发布 · Publishing
+
+客户端发布后更新 [下载清单](site/downloads.mjs) 里的固定标签、平台、字节数和 SHA-256，以及两种语言的验证示例和签名状态。所有下载入口使用同一份清单。运行 `bun run verify:downloads` 从 GitHub 和镜像各下载一次，校验长度及文件摘要。镜像只用于公开安装包。
+
+Run `bun run verify:downloads` after publishing a desktop release. It checks both the pinned GitHub assets and the mirror against the reviewed sizes and checksums. This network check is separate from offline site validation.
 
 [GitHub Actions](.github/workflows/pages.yml) checks feature branches and pull requests. Successful pushes to `main` publish only `dist/` through the protected `github-pages` environment. Manual runs default to checks only. Select `main` and enable `publish` to redeploy. Keep `main` in the deployment branch policy of `github-pages`. The historical `master` branch stays unchanged. Neither the core checkout nor test outputs are included in the site artifact.
 

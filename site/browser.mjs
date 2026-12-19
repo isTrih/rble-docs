@@ -4,6 +4,7 @@ import {chromium} from 'playwright-core'
 import AxeBuilder from '@axe-core/playwright'
 import {languages,pages,url,base} from './catalog.mjs'
 import {preview} from './preview.mjs'
+import {clients} from './downloads.mjs'
 
 const server=preview()
 const origin='http://127.0.0.1:'+server.port
@@ -61,10 +62,28 @@ try {
     await set(1440)
     await visit(lang)
     await inspect('home-'+lang)
+    assert.deepEqual(await page.locator('.clients a').evaluateAll(nodes=>nodes.map(a=>a.href)),clients.map(c=>c.mirror))
+    await page.locator('.primary a').first().click()
+    await page.waitForURL(origin+url(lang,'downloads'))
+    await inspect('downloads-'+lang)
+    for(const [i,c] of clients.entries()){
+      const box=page.locator('.package').nth(i)
+      assert.deepEqual(await box.locator('a').evaluateAll(nodes=>nodes.map(a=>a.href)),[c.mirror,c.original])
+      await box.locator('summary').click()
+      await box.locator('button.copy').click()
+      assert.equal(await page.evaluate(()=>window.copied),c.sha256)
+    }
+    await visit(lang,'connect')
+    await inspect('connect-'+lang)
+    await visit(lang)
     await page.keyboard.press('Control+k')
     const q=page.locator('#query')
+    for(const [term,dest] of [[cn?'下载':'download','downloads'],[cn?'按住说话':'push to talk','talk'],[cn?'公共置顶':'shared pins','chat']]){
+      await q.fill(term)
+      await page.waitForFunction(path=>document.querySelector('#results a')?.pathname===path,url(lang,dest))
+    }
     await q.fill(cn?'气泡 九宫格':'nine-slice')
-    await page.locator('#results a').first().waitFor()
+    await page.waitForFunction(path=>document.querySelector('#results a')?.pathname===path,url(lang,'assets'))
     assert.equal(await page.locator('#results a').first().getAttribute('href').then(s=>s.split('#')[0]),url(lang,'assets'))
     await page.keyboard.press('ArrowUp')
     assert.equal(await page.locator('#results .chosen').count(),1)
@@ -95,6 +114,9 @@ try {
     await page.waitForFunction(()=>/没有找到|No matches/.test(document.querySelector('[role=status]').textContent))
     assert.equal(await page.locator('#results img').count(),0)
     await page.keyboard.press('Escape')
+    await visit(lang,'downloads')
+    await page.locator('.package summary').first().click()
+    await inspect('downloads-phone-'+lang)
     await visit(lang,'roles','#s3')
     await inspect('permissions-'+lang)
     await page.locator('.language').click()
@@ -107,9 +129,9 @@ try {
     await page.locator('.local summary').click()
     await page.locator('.local a').first().click()
     await page.waitForURL('**/#s1')
-    for(const w of [320,375,760,768,920,1024,1181,1280]){
+    for(const w of [320,375,376,470,581,760,768,920,921,1024,1181,1280]){
       await set(w)
-      for(const id of ['','latency','managed','roles']){
+      for(const id of ['','downloads','connect','latency','managed','roles']){
         await visit(lang,id)
         await fit()
       }

@@ -9,6 +9,7 @@
     "build": "bun site/build.mjs",
     "check": "bun site/check.mjs",
     "test": "bun run build && bun run check",
+    "verify:downloads": "bun site/verify-downloads.mjs",
     "preview": "bun site/preview.mjs",
     "browser": "bun site/browser.mjs"
   },

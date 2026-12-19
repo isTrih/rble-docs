@@ -53,6 +53,7 @@ code,pre,kbd {font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .wrap {width:min(100% - var(--gutter)*2,1320px);margin-inline:auto}
 .skip {position:fixed;top:8px;left:8px;padding:9px 16px;z-index:6;background:var(--paper);transform:translateY(-180%)}
 .skip:focus {transform:none}
+.sr-only {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 header {position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .top,.brand,.primary,.find,.language,.git,footer .wrap,.actions,.actions a,.text-link,.trail,
 .scope,.attribution,.attribution a,.searchbar,.menu {display:flex;align-items:center}
@@ -74,7 +75,7 @@ footer span {margin-right:auto}
 footer a {color:var(--muted)}
 
 .home .wrap {max-width:1180px}
-.hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding-block:clamp(70px,8vw,126px)}
+.hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding-block:clamp(60px,6.3vw,102px)}
 .intro h1 {font-size:clamp(3.1rem,5.7vw,5.05rem);line-height:1.11}
 .intro h1:lang(zh-Hans) {line-height:1.24;font-size:clamp(2.85rem,5.4vw,4.65rem);white-space:nowrap}
 .intro p,.context p {font-size:1.1rem;color:var(--body);margin-top:22px;text-wrap:pretty}
@@ -85,6 +86,20 @@ footer a {color:var(--muted)}
 .actions .primary-button:hover {background:var(--press);color:var(--paper)}
 .secondary-button {background:var(--soft);color:var(--ink)}
 .secondary-button:hover {background:var(--selected)}
+.clients {display:flex;gap:14px;margin-top:30px;max-width:470px}
+.clients a {flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 19px;
+  background:var(--accent);color:var(--paper);border-radius:12px;line-height:1.5}
+.clients a:hover {text-decoration:none;background:var(--press)}
+.clients a:active {transform:translateY(1px)}
+.clients strong {font-weight:770;font-size:1.1rem;display:block}
+.clients small {display:block;color:inherit;font-weight:540;font-size:.79rem;margin-top:1px;white-space:nowrap}
+.clients svg {width:22px;height:22px}
+.download-meta,.download-meta a,.edition,.edition a,.more {display:flex;align-items:center}
+.download-meta,.signing {font-size:.86rem;color:var(--muted);line-height:1.65}
+.download-meta {margin-top:15px;gap:3px 16px;flex-wrap:wrap}
+.download-meta a,.edition a {gap:5px;font-weight:690}
+.download-meta svg,.edition svg,.package a svg {width:16px;height:16px}
+.signing {display:block;margin-top:4px}
 .sound {position:relative;display:grid;place-items:center}
 .sound svg {width:100%;height:auto;position:absolute;transform:rotate(-7deg);stroke-width:5}
 .sound img {width:min(63%,370px);height:auto;z-index:1;filter:drop-shadow(0 19px 25px #4251cd1f)}
@@ -100,14 +115,17 @@ footer a {color:var(--muted)}
 figure img {width:100%;height:auto;display:block;border-radius:14px;box-shadow:var(--elevated)}
 figcaption a {text-decoration:underline}
 figcaption {margin-top:17px;text-align:center;font-size:.78rem}
-.paths {padding-block:clamp(60px,7vw,105px)}
+.paths {padding-block:clamp(60px,6vw,94px) 0}
 .paths h2 {margin-bottom:32px}
 .paths a {display:grid;grid-template-columns:34px minmax(9rem,1fr) 2.45fr 22px;padding:26px 0;
   align-items:center;gap:20px;border-top:1px solid var(--line);color:var(--ink)}
 .paths h3 {font-size:1.2rem}
 .paths p {color:var(--muted)}
 .paths svg {width:25px;height:25px;color:var(--accent)}
-.paths a:hover svg:last-child {transform:translate(2px,-2px)}
+.paths a:hover svg:last-child {transform:translateX(2px)}
+.more {gap:12px 28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:35px 60px;font-size:.95rem}
+.more strong {margin-right:auto}
+.more a {font-weight:650}
 .missing {min-height:70vh;padding-block:100px}
 .missing h1 {font-size:4rem}
 
@@ -149,6 +167,23 @@ article li {margin-top:8px;padding-left:.2em}
 article li::marker {font-weight:720;color:var(--accent)}
 article a {font-weight:650;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent),transparent 60%)}
 article a:hover {text-decoration-color:currentColor}
+article p:has(.screenshot) {display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,2.2vw,28px);margin-block:26px}
+.screenshot {min-width:0;flex:1;cursor:zoom-in}
+.screenshot:not(:only-child) {max-width:255px}
+.screenshot img {display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.packages {margin-block:23px 24px}
+.edition {justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:.92rem;padding-bottom:12px}
+.edition a {font-size:.88rem}
+.package {border-block:1px solid var(--line);padding:21px 0;line-height:1.55}
+.package+.package {border-top:0}
+.package > strong {font-size:1.15rem;color:var(--ink)}
+.package-meta,.package details {color:var(--muted);font-size:.89rem;margin-top:5px}
+.package .actions {gap:8px 20px;margin-block:15px 11px}
+.package .actions a {padding:8px 0;min-height:42px;font-size:.91rem;gap:6px}
+.package .actions a.primary-button {padding-inline:16px;text-decoration:none;border-radius:9px}
+.package summary {width:fit-content;padding:4px 0}
+.package summary:hover {color:var(--accent)}
+.package details p,.package details .snippet {margin-top:9px}
 article code {background:var(--soft);font-size:.91em;color:var(--accent);padding:.12em .34em;border-radius:4px;overflow-wrap:anywhere}
 .snippet {position:relative;background:var(--code);border-radius:12px;padding:8px 0 0}
 .snippet pre {margin-top:0;padding:6px 20px 18px}
@@ -194,12 +229,21 @@ dialog p {font-size:.85rem;color:var(--muted);padding:14px 20px}
   .local summary:after {content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 auto}
   .local[open] summary:after {transform:rotate(225deg);margin-top:5px}
 }
+@media(max-width:1050px) {
+  .top {gap:16px}
+  .primary {gap:16px}
+  .brand {margin-right:0}
+  .clients {gap:10px}
+  .clients a {padding:12px 14px}
+  .clients small {font-size:.76rem}
+}
 @media(max-width:920px) {
   :root {--gutter:26px;--header:66px}
-  .primary {display:none}
-  .brand {margin-right:0}
-  .find {width:230px}
+  .primary a:nth-child(n+3) {display:none}
+  .find {width:min(24vw,215px)}
   .walk .wrap {gap:28px;grid-template-columns:1fr 1.28fr}
+  .hero {grid-template-columns:1.2fr 1fr;gap:16px}
+  .clients svg {width:18px;height:18px}
   .intro p {font-size:1.02rem}
   .actions {gap:8px}
   .actions a {gap:10px;padding:10px 14px;font-size:.95rem}
@@ -219,16 +263,20 @@ dialog p {font-size:.85rem;color:var(--muted);padding:14px 20px}
   .hero {gap:32px;padding-block:46px 42px}
   .intro h1 {font-size:clamp(2.75rem,11.5vw,3.9rem)}
   .intro h1:lang(zh-Hans) {font-size:clamp(2.05rem,11vw,3.55rem)}
+  .intro {width:100%}
   .intro p {margin-top:18px}
+  .clients {margin-top:23px}
   .actions {margin-top:24px}
   .sound {align-self:center;width:min(96%,410px)}
   .sound img {width:53%}
   .walk .wrap {padding-block:42px}
-  .paths {padding-block:52px}
+  .paths {padding-block:48px 0}
   .paths h2 {margin-bottom:23px}
   .paths a {grid-template-columns:25px 1fr auto;gap:7px 14px;padding-block:18px}
   .paths p {grid-column:2/4;font-size:.94rem}
   .paths a svg:last-child {grid-column:3;grid-row:1}
+  .more {column-gap:18px;padding-block:24px 36px;font-size:.89rem}
+  .more strong {width:100%}
   footer span {width:100%}
   footer .wrap {column-gap:18px}
   .reading {display:block}
@@ -248,8 +296,27 @@ dialog p {font-size:.85rem;color:var(--muted);padding:14px 20px}
   article pre {font-size:.81rem;padding-inline:15px}
   dialog {margin-top:6dvh;max-height:88dvh}
 }
+@media(max-width:580px) {
+  .primary a:nth-child(2) {display:none}
+}
+@media(max-width:470px) {
+  .clients a {display:block;position:relative;padding:12px}
+  .clients svg {position:absolute;right:12px;top:15px}
+  .clients strong {font-size:1rem}
+  .clients small {font-size:.73rem;white-space:normal}
+  .download-meta {gap:4px 10px}
+  .download-meta,.signing {font-size:.8rem}
+  .package .actions {gap:4px 12px}
+}
 @media(max-width:375px) {
   :root {--gutter:16px}
+  .primary {display:none}
+  .clients {gap:8px}
+  .clients a {padding-inline:9px}
+  .clients svg {right:9px;width:16px}
+  .clients small {font-size:.71rem}
+  .package .actions a {font-size:.84rem}
+  .package .actions a.primary-button {padding-inline:10px}
   .actions a {font-size:.88rem;gap:7px;padding:9px 11px}
   .intro h1:lang(zh-Hans) {font-size:10.65vw}
   .top {gap:7px}

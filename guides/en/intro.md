@@ -1,23 +1,22 @@
-# Guide to Rble
+# Rble user guide
 
-Run low-latency voice, accounts and channel messages on a Linux server you control. Picking a channel joins voice. Administrators can also make a room voice-only.
+To talk with your team, you need the Rble app, your community’s server address and an account. Ask the server operator for an invite if you’re new. Existing members can sign in directly.
 
-## Start with a task
+## Make your first call
 
-| Goal | Read first |
-|---|---|
-| Talk with your team | [Join a channel](doc:connect) |
-| Host a community | [Choose a deployment](doc:server) and [managed setup](doc:managed) |
-| Invite members and set permissions | [Accounts](doc:identity), [roles](doc:roles) and [voice ACLs](doc:acl) |
-| Diagnose delays or gaps | [Latency tests](doc:latency) and [troubleshooting](doc:debug) |
-| Build a native client | [Development](doc:developer) and [voice protocol](doc:voice) |
+1. [Download and install](doc:downloads) the Windows or Mac app. Check the server field when you open it.
+2. Select the headphones at the top right of the sign-in window. Record three seconds and listen back. After you [register or sign in](doc:connect), select **加入语音** in the lobby.
+3. Select the microphone to speak. To use a key while gaming, [set up push to talk](doc:talk).
 
-## Know the version
+## During a call
 
-The voice service descends from Mumble 1.5.939 and retains the 1.5 protocol. The Rust identity service, shared core, Slint desktop app and SwiftUI mobile app are development builds. Each operator chooses when to deploy them. This site does not distribute binaries.
+- **Switch channels.** Select a channel name on the left. Your mic and speaker settings follow you. Headings group channels and cannot be joined.
+- **Turn down one person.** Select their name on the right and drag the volume slider. Only your playback changes.
+- **Find the next game time.** Select the pin at the top of the channel to see [shared pins](doc:chat). Hover over a message and select **引用回复** to reply.
+- **Change your nickname or badge.** Use the lower-left controls to [edit your profile](doc:account) and manage cosmetics. You can also sign an old device out from the devices panel.
 
-The original [desktop app](doc:desktop), [game plugins](doc:plugin) and [overlay](doc:overlay) are preserved for reference. Pages marked as planned describe future interfaces. Check the running release before using an endpoint.
+## Get help
 
-## Find an operation
+[Common problems](doc:help) lists fixes by symptom. Press `Ctrl K` or `⌘ K` to search the guide, or tap the magnifier on mobile. Switching languages keeps your place.
 
-Press `Ctrl K` or `⌘ K` to search the current language. On mobile, tap the magnifier or open “Browse guides”. Switching languages preserves the article and section. Each page links to its source and license. Check [sources and versions](doc:source) when builds differ.
+Running a community? See [server setup](doc:server) and [administration](doc:admin). For protocol details, see [development](doc:developer). Upstream references and roadmap pages are marked separately from current features.

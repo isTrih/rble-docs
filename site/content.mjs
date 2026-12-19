@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import MarkdownIt from 'markdown-it'
-import {pages,byId,url,languages} from './catalog.mjs'
+import {pages,byId,url,languages,base} from './catalog.mjs'
 
 export const root = join(import.meta.dir,'..')
 const md = new MarkdownIt({html:false, linkify:false, typographer:false})
@@ -24,7 +24,16 @@ md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
 }
 md.renderer.rules.table_open = () => '<div class="table-scroll"><table>'
 md.renderer.rules.table_close = () => '</table></div>\n'
-md.renderer.rules.image = () => {throw Error('Use a local figure with attribution')}
+// Only publish reviewed, local Slint examples. Markdown cannot request external images.
+export const screenshots = ['desktop.png','login.png','sound-check.png']
+md.renderer.rules.image = (tokens,i) => {
+  const src = tokens[i].attrGet('src')
+  const file = screenshots.find(name=>src==='../../site/assets/'+name)
+  const alt = tokens[i].content.trim()
+  if(!file || !alt) throw Error('Use an approved screenshot with an accessible description')
+  const png = readFileSync(join(root,'site/assets',file))
+  return `<a class="screenshot" href="${base+file}"><img src="${base+file}" alt="${escape(alt)}" width="${png.readUInt32BE(16)}" height="${png.readUInt32BE(20)}" loading="lazy"></a>`
+}
 
 function read(lang,page) {
   const file = `guides/${lang}/${page.id}.md`

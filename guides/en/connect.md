@@ -1,28 +1,31 @@
-# Join a channel
+# Sign in, check sound and join a channel
 
-Ask the operator whether the server runs Rble accounts. Get a single invitation over a private channel. Use headphones for the first call to keep speaker sound out of the microphone.
+[Install Rble](doc:downloads) and confirm the server address with your community. Existing members can sign in directly. New members need an invitation sent privately by their operator.
 
 ## Check sound before sign-in
 
-Select the headphones on the sign-in screen to open **连接与声音**. Select **检测连接** to check account readiness, the voice handshake and a UDP round trip. This works without an account and leaves other devices connected. See [reading the results](doc:debug).
+1. Check **服务器** (server). The default is `chat.trih.top`. For another community, enter a hostname or IP without a scheme, path or port. The certificate must cover that address.
+2. Select the headphones at the top right to open **连接与声音** (connection and sound). Choose **检测连接** to check the account service, voice handshake and UDP round trip. This check does not sign you in or interrupt another device’s call.
+3. Put on headphones and select **录 3 秒并回放**. Allow microphone access, speak normally and listen to the replay. Try again with noise suppression off. The sample stays in local memory and is cleared after playback or cancellation.
 
-Choose **录 3 秒并回放**, allow microphone access and speak for three seconds. Playback starts after recording ends. Try a second take with noise suppression off. The sample stays in local memory and is erased after playback or cancellation. Call preferences stay unchanged.
+![Sign-in screen with headphones at the top right and registration on the right](../../site/assets/login.png) ![Sound check with the connection test at the top and the three-second recording button at the bottom](../../site/assets/sound-check.png)
+
+The test uses your system defaults. You can [select different devices for calls](doc:talk). See [common problems](doc:help) if a connection check fails.
 
 ## Register and sign in
 
-1. Use the test build provided by your operator. Desktop targets Windows 10 22H2 or later on x64 and macOS 26 or later. The initial mobile target is iOS 26.
-2. The default host is `chat.trih.top`. For another server, enter a hostname or IP without a scheme, port or path. The certificate must cover that address.
-3. Choose registration and enter a username, password and invite. Existing members can sign in directly. Disable remembered sign-in on shared devices.
-4. If trust validation fails, check [network settings](doc:network) with the operator. Keep credentials away from unknown hosts.
+Go back with the top-left arrow. Enter your account and password, then choose **登录**. To register, select **注册账号**, enter your username, invite and password, then select **注册并登录**.
+
+Use 3 to 32 characters for the username. Common Chinese characters, English letters, digits and underscores are allowed. Dots and hyphens are allowed after the first character. Use a password of at least 12 characters. Clear **保持登录** on a shared computer. For password recovery, see [accounts and devices](doc:account).
 
 ## Start a call
 
-Connect to join the default room. Select another available channel to move. Section headings only group rooms. A second voice connection on the same account and server ends the previous one.
+Select **加入语音** in the lobby to join the default room. Your microphone starts muted. When ready, select the microphone at the lower left. Your teammates appear on the right.
 
-A cold start mutes the microphone. Enable it and grant system access when prompted, or configure [push to talk](doc:shortcut). Turning off speakers affects local playback only. Both settings survive a move. Select a member to adjust their volume. A value of zero silences them locally.
+Select another channel on the left to move. Your mic and speaker choices stay in place. Section headings only group rooms. Each account can join one voice channel per server. Joining from another device ends the previous voice connection.
 
-On iPhone, disconnecting a wired or Bluetooth headset silences both the microphone and playback. After reconnecting the headset, tap the speaker to listen, then enable the microphone when ready. After a phone call, iOS may allow previously active playback to resume. The microphone stays muted. See the [iOS audio checks](doc:ios).
+## Chat and leave
 
-## Read the room
+In the main channel and rooms with text enabled, you can [send messages, reply and see pins](doc:chat). Voice-only rooms have no message box.
 
-In the main and mixed channels, use [channel messages](doc:messages) for replies, cards and shared pins. Voice-only rooms have no message input. Check your microphone before stepping away. Desktop voice may stay connected with the main window closed. Revoke a lost device in [account sessions](doc:identity).
+Select the red phone **离开语音** to end the call. Closing the main window may leave voice connected in the tray. On a shared computer, also select **退出登录** at the lower left.

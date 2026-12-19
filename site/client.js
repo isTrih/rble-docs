@@ -43,7 +43,11 @@ function search() {
       }
       if(!best||best.score<score) best={score,section,page}
     }
-    if(best) hits.push(best)
+    // Prefer member instructions over upstream and API references on broad searches.
+    if(best) {
+      if(page.group===index[0].group) best.score+=15
+      hits.push(best)
+    }
   }
   statusLine.textContent=hits.length
     ?t('找到 '+hits.length+' 篇文章','Matching articles · '+hits.length)

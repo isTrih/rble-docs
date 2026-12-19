@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {pages,byId,base,canonical,repo,docs,url,groups,snapshot} from './catalog.mjs'
 import {root,escape as esc} from './content.mjs'
+import {clients,release,version} from './downloads.mjs'
 
 const icons = new Map()
 function icon(name) {
@@ -12,7 +13,7 @@ function icon(name) {
   return icons.get(name)
 }
 const names = {book:'book-open',screen:'monitor',settings:'settings-2',game:'gamepad-2',git:'git-branch',code:'code-xml'}
-const branch = process.env.GITHUB_SHA?.match(/^[0-9a-f]{40}$/)?.[0] ?? 'feat/bilingual-rble'
+const branch = process.env.GITHUB_SHA?.match(/^[0-9a-f]{40}$/)?.[0] ?? 'main'
 const attrs = {zh:'zh-Hans',en:'en'}
 
 export function layout(lang,book) {
@@ -28,8 +29,9 @@ export function layout(lang,book) {
     return `<header><div class="top wrap">
       ${logo}
       <nav class="primary" aria-label="${t('主导航','Main')}">
-        ${article('intro',t('文档','Docs'))}
-        ${article('managed',t('部署','Deploy'))}
+        ${article('downloads',t('下载','Download'))}
+        ${article('intro',t('使用指南','User guide'))}
+        ${article('server',t('部署','Deploy'))}
         ${article('developer',t('开发','Develop'))}
       </nav>
       <button class="find" aria-labelledby="find-label find-shortcut" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">${icon('search')}<span id="find-label">${search}</span> <kbd id="find-shortcut">⌘ K</kbd></button>
@@ -39,7 +41,7 @@ export function layout(lang,book) {
   }
   const modal = `<dialog id="search" aria-label="${search}">
     <div class="searchbar">${icon('search')}<input id="query" type="search" autocomplete="off" autofocus
-      aria-label="${search}" placeholder="${t('搜索章节、配置项或命令','Search sections, settings or commands')}" maxlength="100">
+      aria-label="${search}" placeholder="${t('搜索下载、试音、频道或其他问题','Search downloads, audio, channels or other topics')}" maxlength="100">
       <button aria-label="${t('关闭','Close')}">${icon('x')}</button></div>
     <p role="status"></p><div id="results"></div>
   </dialog>`
@@ -106,6 +108,28 @@ ${modal}
         '<a href="'+base+'LICENSE.txt">BSD-3-Clause</a>'}
     </div>`
   }
+  const previewLabel = t(`桌面预览版 ${version}`,`Desktop preview ${version}`)
+  const requirements = client => client.system + ' · ' +
+    (client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
+  function downloadList() {
+    return `<div class="packages">
+      <div class="edition"><strong>${previewLabel}</strong><a href="${release}">${t('版本说明','Release notes')}${icon('arrow-up-right')}</a></div>
+      ${clients.map(client=>{
+        const signed = client.platform==='macos'
+        const status = signed?t('已签名并通过 Apple 公证','Signed and notarized by Apple'):t('未签名','Unsigned')
+        return `<section class="package" aria-label="${client.name}">
+          <strong>${requirements(client)}</strong>
+          <div class="package-meta">${status} · ZIP · ${(client.bytes/1e6).toFixed(1)} MB</div>
+          <div class="actions">
+            <a href="${client.mirror}" class="primary-button" rel="noreferrer" aria-label="${client.name} ${t('镜像下载','mirror download')}">${icon('download')}${t('镜像下载','Mirror download')}</a>
+            <a href="${client.original}" rel="noreferrer" aria-label="${client.name} ${t('GitHub 原始下载','Direct from GitHub')}">${t('GitHub 原始下载','Direct from GitHub')}${icon('arrow-up-right')}</a>
+          </div>
+          <details><summary>${t('查看 SHA-256 校验值','Show SHA-256 checksum')}</summary>
+            <p>${client.file}</p><pre><code>${client.sha256}</code></pre></details>
+        </section>`
+      }).join('')}
+    </div>`
+  }
   function guide(page) {
     const {id,sections,title,html,group} = page
     const i=pages.indexOf(byId[id])
@@ -122,7 +146,7 @@ ${modal}
        <h1>${esc(title)}</h1>
        ${note?`<div class="scope">${icon('info')}<span>${note}</span></div>`:''}
        <details class="local"><summary>${label}</summary>${contents}</details>
-       <article>${html}</article>
+       <article>${id==='downloads'?downloadList():''}${html}</article>
        ${attribution(page)}
        <nav class="adjacent" aria-label="${t('继续阅读','Continue reading')}">${step(pages[i-1],false)}${step(pages[i+1],true)}</nav>
      </main>
@@ -131,34 +155,47 @@ ${modal}
   }
 
   function home() {
-    const description=t('开源的低延迟语音与频道聊天。把账号、权限和数据留在自己的 Linux 服务器上。','Open-source voice and channel chat. Keep accounts, permissions and data on a Linux server you control.')
+    const description=t('Rble 是开源的低延迟团队语音工具。和队友在频道里说话、发消息，把集合时间置顶给所有人。','Rble is open-source voice chat for teams. Join a channel to talk, send messages and pin the next game time for everyone.')
     const map=[
-      ['managed','server',t('搭建服务器','Set up a server'),t('准备证书和持久目录，用 Docker Compose 启动语音与账号服务。','Prepare TLS and persistent storage, then run voice and identity with Docker Compose.')],
-      ['console','shield-check',t('管理社区','Manage your community'),t('创建邀请，配置角色，给队友发放徽章和头衔。','Create invitations, assign roles and grant badges and titles.')],
-      ['developer','code-xml',t('开发客户端','Build a client'),t('从一次登录开始，了解 Rust 内核、Opus 编解码和加密 UDP。','Follow a login through the shared Rust core, Opus codec and encrypted UDP transport.')],
+      ['talk','mic',t('设置语音','Set up voice'),t('设置按住说话的快捷键，减少回声，单独调高队友的音量。','Set a push-to-talk key, reduce echo and adjust a teammate’s volume.')],
+      ['chat','messages-square',t('频道聊天','Chat in a channel'),t('引用回复，用卡片约时间，在频道置顶里找到集合地点。','Reply to a message, share a game card and find shared pins.')],
+      ['account','user-round',t('管理账号','Manage your account'),t('修改昵称、佩戴徽章，或让遗失的设备退出登录。','Change your nickname, wear a badge or sign a lost device out.')],
+      ['help','life-buoy',t('常见问题','Get help'),t('连不上服务器、听不到队友或找不到输入框时，从这里排查。','Troubleshoot connections, silent audio and missing message boxes.')],
     ]
     return shell('',`<main class="home" id="content" tabindex="-1">
       <div class="hero wrap">
-        <div class="intro"><h1>${t('开麦，<br>在自己的频道。','Your server.<br>Your voice.')}</h1>
+        <div class="intro"><h1>${t('开麦，<br>在自己的频道。','Your channel.<br>Your voice.')}</h1>
           <p>${description}</p>
-          <div class="actions">${article('intro',t('开始使用','Get started')+icon('arrow-right'),'primary-button')}
-          ${article('connect',t('加入频道','Join a channel')+icon('headphones'),'secondary-button')}</div>
+          <div class="clients">
+          ${clients.map(client=>`<a href="${client.mirror}" rel="noreferrer">
+            <span><strong>${client.name}</strong> <small>${requirements(client)}</small></span>
+            <span class="sr-only">${t('镜像下载','Mirror download')}</span>${icon('download')}</a>`).join('')}
+          </div>
+          <div class="download-meta">${previewLabel} · ${t('镜像下载','Mirror downloads')}
+            ${article('downloads',t('原始下载与校验','Originals and checksums')+icon('arrow-right'))}</div>
+          <small class="signing">${t('Windows 版未签名，Mac 版已签名并通过 Apple 公证。','Windows is unsigned. The Mac build is signed and notarized.')}</small>
         </div>
         <div class="sound" aria-hidden="true">${wave()}<img src="${base}rble.svg" width="384" height="384" alt=""></div>
       </div>
       <section class="walk"><div class="wrap">
-        <div class="context"><h2>${t('进频道，就能说话','Join once and talk')}</h2>
-          <p>${t('主频道和小队频道都能发消息，也可以设成纯语音。换频道时，闭麦和扬声器设置保持不变。','Chat in the main room or your squad’s channel. Switch off text chat for voice-only rooms. Your mic and speaker settings follow you between rooms.')}</p>
-          <p>${t('首版正在测试 Windows x64、macOS 和 iOS。','First-build targets are Windows x64, macOS and iOS.')}</p>
-          ${article('latency',t('了解语音延迟测试','Explore voice latency tests')+icon('arrow-right'),'text-link')}
+        <div class="context"><h2>${t('第一次进频道','Your first call')}</h2>
+          <p>${t('打开 Rble，点登录窗口右上角的耳机，录 3 秒听听自己的声音。试音只在本机回放。','Open Rble and select the headphones on the sign-in screen. Record three seconds to hear how you sound. The recording stays on your device.')}</p>
+          <p>${t('用邀请码注册，或登录已有账号。进入频道后再开麦，换频道会保留你的麦克风和扬声器设置。','Register with an invite or sign in. Unmute when you’re ready. Your mic and speaker settings stay the same when you switch channels.')}</p>
+          ${article('connect',t('登录并加入语音','Sign in and join voice')+icon('arrow-right'),'text-link')}
         </div>
         <figure><img src="${base}desktop.png" alt="${t('Rble 桌面端的语音频道、公共置顶与消息卡片示例','Rble desktop preview with channels, shared pins and a message card')}" width="${imageWidth}" height="${imageHeight}">
           <figcaption>${t('桌面开发版 · 示例数据','Desktop development build · Example data')} · ${article('license','OpenMoji &amp; Lucide')}</figcaption>
         </figure>
       </div></section>
-      <section class="paths wrap"><h2>${t('跟着指南动手','Start with a guide')}</h2>
-       ${map.map(([id,symbol,name,description])=>article(id,icon(symbol)+`<h3>${name}</h3><p>${description}</p>`+icon('arrow-up-right'))).join('')}
+      <section class="paths wrap"><h2>${t('使用指南','User guide')}</h2>
+       ${map.map(([id,symbol,name,description])=>article(id,icon(symbol)+`<h3>${name}</h3><p>${description}</p>`+icon('arrow-right'))).join('')}
       </section>
+      <nav class="more wrap" aria-label="${t('自建与开发','Self-hosting and development')}">
+        <strong>${t('自建与开发','Self-hosting and development')}</strong>
+        ${article('server',t('部署服务器','Set up a server'))}
+        ${article('admin',t('社区管理','Administration'))}
+        ${article('developer',t('开发与协议','Development'))}
+      </nav>
     </main>`,{title:t('Rble · 自建低延迟语音与频道聊天','Rble · Self-hosted voice and channel chat'),description})
   }
   const missing=()=>shell('',`<main class="missing wrap" id="content"><h1>404</h1>

@@ -1,9 +1,16 @@
 // Each entry maps paired guides/{zh,en}/<id>.md files to a public path.
 // An upstream Markdown path also provides the attribution and original permalink.
 export const groups = [
-  ['开始使用', 'Get started', 'book', [
+  ['使用指南', 'User guide', 'book', [
     ['intro', '_index.md'],
+    ['downloads', 'downloads/'],
     ['connect', 'join/'],
+    ['talk', 'using/voice/'],
+    ['chat', 'using/messages/'],
+    ['account', 'using/account/'],
+    ['help', 'using/help/'],
+  ]],
+  ['服务器部署', 'Server setup', 'server', [
     ['server', 'mumble-server/_index.md'],
     ['managed', 'server/managed/'],
     ['docker', 'server/docker/'],
@@ -26,7 +33,7 @@ export const groups = [
     ['backup', 'administration/backups/'],
     ['debug', 'administration/troubleshooting/'],
   ]],
-  ['开发与协议', 'Client development', 'code', [
+  ['开发与协议', 'Development', 'code', [
     ['developer', 'developer/_index.md'],
     ['native', 'developer/native/'],
     ['slint', 'developer/desktop/'],
@@ -62,7 +69,7 @@ export const groups = [
     ['php-setup', 'mumble-server/scripting/ice/php/setup.md'],
     ['glacier', 'mumble-server/scripting/ice/glacier2.md'],
   ]],
-  ['桌面端参考', 'Desktop reference', 'screen', [
+  ['上游桌面端参考', 'Mumble desktop', 'screen', [
     ['desktop', 'user/_index.md'],
     ['audio', 'user/audio-settings/index.md'],
     ['cert', 'user/certificates/index.md'],
@@ -99,7 +106,7 @@ export const pages = groups.flatMap(([zh, en, icon, entries], section) =>
     const upstream = path.endsWith('.md') ? path : ''
     const route = upstream
       ? 'documentation/' + path.replace(/_?index\.md$/, '').replace(/\.md$/, '/')
-      : 'documentation/' + path
+      : id === 'downloads' ? path : 'documentation/' + path
     const cc = ['ice', 'compile', 'endpoint', 'php', 'php-setup', 'glacier', 'rpc'].includes(id)
     return { id, route, upstream, cc, section, group: { zh, en }, icon, reference: ['terminal', 'screen', 'layers', 'game'].includes(icon), planned: icon === 'route' }
   })

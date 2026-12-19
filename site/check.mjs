@@ -4,6 +4,7 @@ import {join,resolve} from 'node:path'
 import Ajv from 'ajv/dist/2020.js'
 import {pages,base,url,canonical,snapshot,languages} from './catalog.mjs'
 import {content,root} from './content.mjs'
+import {clients,release} from './downloads.mjs'
 
 const read=file=>readFileSync(join(root,file),'utf8')
 const dist=file=>read('dist/'+file)
@@ -50,6 +51,9 @@ const routes=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]))
 assert.equal(routes.size,(pages.length+1)*languages.length)
 const ids=pages.map(p=>p.id).sort()
 assert.equal(new Set(ids).size,ids.length)
+assert.deepEqual(pages.filter(p=>p.section===0).map(p=>p.id),
+  ['intro','downloads','connect','talk','chat','account','help'])
+assert.deepEqual(clients.map(c=>[c.platform,c.arch]),[['windows','x64'],['macos','arm64']])
 for(const lang of languages){
   assert.deepEqual(readdirSync(join(root,'guides',lang)).filter(n=>n.endsWith('.md')).map(n=>n.slice(0,-3)).sort(),ids)
   const data=dist('search-'+lang+'.json')
@@ -63,6 +67,18 @@ for(const lang of languages){
     assert(routes.has(canonical+path),path)
     assert(html.includes('rel="canonical" href="'+canonical+path+'"'),path)
     assert(html.includes('class="language" href="'+url(lang==='en'?'zh':'en',id)+'"'),path)
+    if(!id || id==='downloads'){
+      for(const c of clients){
+        assert.match(c.sha256,/^[0-9a-f]{64}$/)
+        assert.equal(c.mirror,'https://all.hlmirror.com/'+c.original)
+        assert.equal(html.split('href="'+c.mirror+'"').length,2)
+        if(id==='downloads'){
+          assert(html.includes('href="'+c.original+'"') && html.includes('href="'+release+'"'))
+          assert(html.includes('<code>'+c.sha256+'</code>'))
+          assert(books[lang][id].html.includes(c.file),'Update the verification example for '+c.platform)
+        }
+      }
+    }
     if(!id)continue
     const item=books[lang][id]
     const article=read(item.file)

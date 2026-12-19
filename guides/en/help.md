@@ -1,0 +1,35 @@
+# Common problems
+
+First identify where the problem occurs. Is it the download, sign-in, joining voice or the call itself? Keep the error message handy. Never share passwords or codes.
+
+## The download fails or the app will not open
+
+Use the direct GitHub link for the same platform on [download and install](doc:downloads). Check your OS, processor and ZIP checksum. Extract all files on Windows. The Mac build requires Apple silicon. Stop if verification fails or your operating system blocks the app.
+
+## Cannot connect to the server
+
+On the [sign-in screen](doc:connect), check the host. Leave out `https://`, ports and paths. Select the headphones, then **检测连接**.
+
+- **账号服务** (account service) failed. Check the hostname, network and device clock. If the certificate does not match, keep your password private and confirm the address with your operator.
+- **语音握手** (voice handshake) failed. Sign-in and voice use separate connections. Try a different network and tell your operator which check failed.
+- **UDP 往返** (round trip) timed out. Try joining voice. A TLS tunnel can carry the call on restricted networks. Leave UDP preferred unless the issue persists across networks.
+
+## Invalid invite or unexpected sign-out
+
+Check that you entered the server that issued the invitation. An invite may have expired, reached its usage limit or been revoked. Ask the operator for a new one. Existing members can sign in directly. See [password resets and devices](doc:account) if you lost your password.
+
+## Teammates cannot hear me
+
+Make sure your microphone is on. With global push to talk enabled, hold your chosen key while speaking. Check system microphone access for Rble and choose the right input under [audio and display](doc:talk). If the local test is also silent, check your headset’s physical mute switch.
+
+## I cannot hear people or the sound cuts out
+
+Turn on playback and select the right output. If just one person is silent, select their name and check their volume. Try wired headphones or another network for choppy audio. In **音频与显示**, choose **刷新** and note packet loss and device buffer errors.
+
+In the iPhone test build, disconnecting a wired or Bluetooth headset silences both playback and the mic. Reconnect, turn on the speaker first and unmute when ready. After a call interruption, iOS may allow playback to resume. The microphone stays muted.
+
+## Another device disconnects me or I cannot send messages
+
+Each account has one voice connection per server. Joining on your phone ends the call on your computer. On the device in the call, leave the pins list and check whether the channel allows messages. See [channel chat](doc:chat).
+
+If the problem persists, tell your operator the time, operating system, app version and steps that led to the error. Hide addresses, accounts, invites and private messages before sharing a screenshot.

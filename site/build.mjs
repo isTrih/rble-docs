@@ -1,7 +1,7 @@
 import {copyFileSync,mkdirSync,rmSync,writeFileSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import {base,canonical,languages,pages,url} from './catalog.mjs'
-import {content,root} from './content.mjs'
+import {content,root,screenshots} from './content.mjs'
 import {layout} from './layout.mjs'
 
 const books=content()
@@ -37,10 +37,11 @@ write('sitemap.xml','<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http
 write('.nojekyll','')
 const files={
   'site/site.css':'site.css','site/client.js':'client.js','LICENSE':'LICENSE.txt',
-  'site/assets/rble.svg':'rble.svg','site/assets/desktop.png':'desktop.png',
+  'site/assets/rble.svg':'rble.svg',
   'site/assets/README.md':'image-credits.txt','node_modules/lucide-static/LICENSE':'lucide.txt',
   'node_modules/@fontsource-variable/manrope/LICENSE':'manrope.txt',
   'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2':'manrope.woff2'
 }
+for(const file of screenshots) files['site/assets/'+file] = file
 for(const [file,name] of Object.entries(files)) copyFileSync(join(root,file),join(out,name))
 console.log(`Rble · ${all.length} public pages, ${pages.length} bilingual guides, ${pages.filter(p=>p.upstream).length} upstream sources`)
