@@ -44,4 +44,4 @@ If the checksums differ, keep the file closed. Delete the downloaded copy, downl
 
 Choose **退出 Rble** in the tray or menu bar before updating. Extract the new app separately and keep the old copy until you can sign in and join a call. For help, see [common problems](doc:help).
 
-The iPhone app is limited to invited internal TestFlight testers. There is no public invite, Android package or browser client for this preview.
+iPhone uses invitation-only TestFlight. Android 14+ on ARM64 is in private testing. There are no public mobile links or browser client. Testers can read [mobile calls and the lock screen](doc:mobile).

@@ -11,7 +11,7 @@ curl --fail --silent --show-error "$base/readyz"
 curl --fail --silent --show-error "$base/openapi.json" -o openapi.json
 ```
 
-The request body limit is 32 KiB and the HTTP route timeout is 15 seconds. Only submit metadata. The planned [direct upload flow](doc:media) sends file bytes to object storage.
+The request body limit is 32 KiB and the HTTP route timeout is 15 seconds. Only submit metadata. The optional [direct upload flow](doc:media) sends file bytes to object storage.
 
 ## Establish a session
 

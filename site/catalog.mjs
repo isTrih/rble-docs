@@ -6,6 +6,7 @@ export const groups = [
     ['downloads', 'downloads/'],
     ['connect', 'join/'],
     ['talk', 'using/voice/'],
+    ['mobile', 'using/mobile/'],
     ['chat', 'using/messages/'],
     ['account', 'using/account/'],
     ['help', 'using/help/'],
@@ -17,6 +18,7 @@ export const groups = [
     ['linux', 'server/linux/'],
     ['offline', 'server/offline/'],
     ['network', 'server/network/'],
+    ['media', 'roadmap/media/'],
     ['verify', 'server/verify/'],
   ]],
   ['服务端管理', 'Administration', 'settings', [
@@ -38,6 +40,7 @@ export const groups = [
     ['native', 'developer/native/'],
     ['slint', 'developer/desktop/'],
     ['ios', 'developer/ios/'],
+    ['android', 'roadmap/android/'],
     ['api', 'developer/api/'],
     ['control', 'developer/control/'],
     ['voice', 'developer/voice/'],
@@ -50,14 +53,12 @@ export const groups = [
     ['translation', 'developer/translation.md'],
   ]],
   ['后续开发', 'Roadmap', 'route', [
-    ['media', 'roadmap/media/'],
     ['im', 'roadmap/im/'],
     ['config-cloud', 'roadmap/remote-config/'],
     ['release', 'roadmap/releases/'],
     ['wasm', 'roadmap/wasm/'],
     ['bots', 'roadmap/bots/'],
     ['music', 'roadmap/music/'],
-    ['android', 'roadmap/android/'],
   ]],
   ['管理脚本参考', 'Scripting reference', 'terminal', [
     ['scripts', 'mumble-server/scripting/_index.md'],

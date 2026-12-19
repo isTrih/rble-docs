@@ -1,11 +1,28 @@
-# Android 客户端规划
+# Android 14+ 原生端
 
-首版客户端覆盖桌面和 iOS。后续 Android 端最低为 Android 14（API 34），仅构建 arm64-v8a。UI 使用 Kotlin 和 Jetpack Compose，协议与音频复用[共享内核](doc:native)。
+Android 内部构建仅支持 arm64-v8a。Kotlin 与 Jetpack Compose 通过 JNI 调用[共享内核](doc:native)。实际通话和后台使用见[手机指南](doc:mobile)。
 
-## 语音前台服务
+## 构建和检查
 
-由原生层处理麦克风授权、前台服务类型、常驻通知、音频焦点和路由切换。先在可见界面获得所需权限，进入后台前确认服务合规启动。耳机断开、系统收回权限和音频中断都应关闭采集并清空旧队列。
+在 Mac 或 Linux 安装 JDK 21、Bun、稳定 Rust、CMake 和 Android 命令行工具。设置 `JAVA_HOME` 和 `ANDROID_HOME`。审阅并接受适用的 SDK 许可后，从源码根目录执行。
 
-## 资源和更新
+```sh
+rustup target add aarch64-linux-android --toolchain stable
+sdkmanager 'platform-tools' 'platforms;android-37.2' 'build-tools;37.0.0' 'build-tools;36.0.0' 'ndk;29.0.14206865'
+cargo fetch --locked
+cd clients/android
+./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+bun --no-env-file check-apk.ts debug
+```
 
-沿用事件驱动重绘、静态降级与纹理预算。应用图标用预置的 activity-alias，图标库随签名版本扩充。自发版补丁的合成和安装遵守[发布契约](doc:release)。真机覆盖厂商省电策略、蓝牙、通话打断和高负载游戏。
+构建流程核验 JNI 入口、16 KiB 页面对齐、ABI 和最低系统版本。调试与内部测试使用独立包名。正式构建还需生成第三方声明，使用自行保管的发行签名。详见[构建说明](https://github.com/isTrih/rble/tree/feat/android-native/clients/android)。
+
+## 音频与会话
+
+语音在用户主动加入时启动前台服务，按实际需要声明播放与麦克风类型。系统回收权限、音频焦点丢失或耳机断开时保护采集。通话结束释放音频焦点和唤醒锁。麦克风和音频帧不会经 Compose 转发。
+
+短期会话保留在进程内。选择保持登录时，用 Android Keystore 和 AES-GCM 保护一次性续期凭据，绑定服务器名。退出登录后清除。
+
+## 验收范围
+
+用隔离的 ARM64 模拟器验证 Android 14 与 Android 17 的登录、UDP、切频道、引用回复和后台返回。真机另测蓝牙、来电、游戏负载、厂商省电策略和耳到耳延迟。后续安装包升级见[分发设计](doc:release)。

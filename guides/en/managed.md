@@ -7,10 +7,11 @@ Start on a fresh Linux host with Docker Engine, BuildKit, Compose v2.24 or later
 Place the development branches in sibling directories. For a release, check out the tested full commit IDs for both repositories and record the platform image digests.
 
 ```sh
-git clone --branch feat/rust-identity-core --recurse-submodules https://github.com/isTrih/rble.git
-git clone --branch feat/identity-compose https://github.com/isTrih/rble-docker.git
+git clone --branch feat/media-direct --recurse-submodules https://github.com/isTrih/rble.git
+git clone --branch feat/media-storage https://github.com/isTrih/rble-docker.git
 cd rble-docker
-export RBLE_REV=$(git -C ../rble rev-parse HEAD)
+export RBLE_REV=$(sed -n 's/^  RBLE_REV: //p' .github/workflows/managed.yml)
+test "$(git -C ../rble rev-parse HEAD)" = "$RBLE_REV" || exit 1
 export COMPOSE_PROJECT_NAME=rble-managed
 export COMPOSE_FILE=compose.managed.yaml:compose.storage.yaml
 export RBLE_DATA_ROOT=/srv/rble-data
@@ -19,6 +20,8 @@ docker compose build
 ```
 
 This builds `rble-accounts:dev` and `rble-managed:dev` for the host architecture. For another architecture or a restricted network, see [offline installs](doc:offline). Keep using the same shell and directory for the remaining commands.
+
+For avatar and attachment storage, configure [optional S3 uploads](doc:media). They are disabled by default.
 
 ## Prepare persistent storage
 

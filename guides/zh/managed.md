@@ -7,10 +7,11 @@
 把开发分支放在同一个父目录。正式发布时检出经过验证的一对子仓库完整提交，保留提交号和平台镜像摘要。
 
 ```sh
-git clone --branch feat/rust-identity-core --recurse-submodules https://github.com/isTrih/rble.git
-git clone --branch feat/identity-compose https://github.com/isTrih/rble-docker.git
+git clone --branch feat/media-direct --recurse-submodules https://github.com/isTrih/rble.git
+git clone --branch feat/media-storage https://github.com/isTrih/rble-docker.git
 cd rble-docker
-export RBLE_REV=$(git -C ../rble rev-parse HEAD)
+export RBLE_REV=$(sed -n 's/^  RBLE_REV: //p' .github/workflows/managed.yml)
+test "$(git -C ../rble rev-parse HEAD)" = "$RBLE_REV" || exit 1
 export COMPOSE_PROJECT_NAME=rble-managed
 export COMPOSE_FILE=compose.managed.yaml:compose.storage.yaml
 export RBLE_DATA_ROOT=/srv/rble-data
@@ -19,6 +20,8 @@ docker compose build
 ```
 
 示例构建本机架构，生成 `rble-accounts:dev` 和 `rble-managed:dev`。跨架构或受限网络可参考[离线安装](doc:offline)。后面的命令沿用同一个 shell 和目录。
+
+需要头像与附件存储时，再配置[可选 S3 直传](doc:media)。默认关闭。
 
 ## 准备持久化目录
 

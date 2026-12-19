@@ -52,7 +52,7 @@ assert.equal(routes.size,(pages.length+1)*languages.length)
 const ids=pages.map(p=>p.id).sort()
 assert.equal(new Set(ids).size,ids.length)
 assert.deepEqual(pages.filter(p=>p.section===0).map(p=>p.id),
-  ['intro','downloads','connect','talk','chat','account','help'])
+  ['intro','downloads','connect','talk','mobile','chat','account','help'])
 assert.deepEqual(clients.map(c=>[c.platform,c.arch]),[['windows','x64'],['macos','arm64']])
 for(const lang of languages){
   assert.deepEqual(readdirSync(join(root,'guides',lang)).filter(n=>n.endsWith('.md')).map(n=>n.slice(0,-3)).sort(),ids)

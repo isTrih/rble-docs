@@ -2,6 +2,8 @@
 
 To talk with your team, you need the Rble app, your community’s server address and an account. Ask the server operator for an invite if you’re new. Existing members can sign in directly.
 
+Testing on a phone? See [mobile calls and the lock screen](doc:mobile).
+
 ## Make your first call
 
 1. [Download and install](doc:downloads) the Windows or Mac app. Check the server field when you open it.

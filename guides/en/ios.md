@@ -2,6 +2,8 @@
 
 SwiftUI and AVAudioSession use a C ABI to reach the [shared core](doc:native). The app identifier is `com.chaozj.rble`. The iOS target is independent of the retained macOS reference project.
 
+A dedicated WidgetKit extension displays [the call on the Lock Screen and Dynamic Island](doc:mobile). The app owns audio and transport. The extension requires its own signing identifier.
+
 ## Build for Simulator
 
 Install Xcode 26, CMake, Bun and stable Rust on an Apple Silicon Mac. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.

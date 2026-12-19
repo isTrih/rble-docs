@@ -11,7 +11,7 @@ curl --fail --silent --show-error "$base/readyz"
 curl --fail --silent --show-error "$base/openapi.json" -o openapi.json
 ```
 
-服务限制请求体为 32 KiB，HTTP 路由超时 15 秒。只发送元数据，禁止向 API 传媒体内容。后续[直传](doc:media)将由对象存储接收文件。
+服务限制请求体为 32 KiB，HTTP 路由超时 15 秒。只发送元数据，禁止向 API 传媒体内容。开启[直传](doc:media)后，文件由对象存储接收。
 
 ## 建立会话
 

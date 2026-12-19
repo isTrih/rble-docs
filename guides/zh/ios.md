@@ -2,6 +2,8 @@
 
 iOS 使用 SwiftUI 与 AVAudioSession，通过 C ABI 连接[共享内核](doc:native)。应用标识为 `com.chaozj.rble`。工程与保留的 macOS 参考工程分开。
 
+[锁屏与灵动岛](doc:mobile)由独立的 WidgetKit 扩展显示。主应用负责通话和音频生命周期。实时活动扩展需要单独的签名标识。
+
 ## 构建模拟器版本
 
 在 Apple Silicon Mac 上安装 Xcode 26、CMake、Bun 和稳定 Rust 工具链，在 `rble` 根目录执行。工程构建阶段会为选中的平台编译 Rust 静态库。

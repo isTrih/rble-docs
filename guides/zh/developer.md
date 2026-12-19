@@ -11,7 +11,7 @@ Rble 保留 1.5 服务端和协议文件，自研客户端通过共享 Rust 内�
 | `crates/rble-protocol` | 客户端与服务端共用的消息类型 |
 | `crates/rble-core` | 账号请求、WebSocket、语音协议、DSP 和本地缓存 |
 | `clients/desktop` | 原生端共享会话、语音状态投影和系统凭据库 |
-| `clients/slint`、`clients/ios` | [桌面 UI](doc:slint) 和 [iOS UI](doc:ios) |
+| `clients/slint`、`clients/ios`、`clients/android` | [桌面](doc:slint)、[iOS](doc:ios) 和 [Android](doc:android) 原生界面 |
 
 ## 第一次构建
 

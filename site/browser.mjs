@@ -78,7 +78,7 @@ try {
     await visit(lang)
     await page.keyboard.press('Control+k')
     const q=page.locator('#query')
-    for(const [term,dest] of [[cn?'下载':'download','downloads'],[cn?'按住说话':'push to talk','talk'],[cn?'公共置顶':'shared pins','chat']]){
+    for(const [term,dest] of [[cn?'下载':'download','downloads'],[cn?'按住说话':'push to talk','talk'],[cn?'公共置顶':'shared pins','chat'],[cn?'手机上通话':'Calls and the lock screen','mobile']]){
       await q.fill(term)
       await page.waitForFunction(path=>document.querySelector('#results a')?.pathname===path,url(lang,dest))
     }
@@ -131,7 +131,7 @@ try {
     await page.waitForURL('**/#s1')
     for(const w of [320,375,376,470,581,760,768,920,921,1024,1181,1280]){
       await set(w)
-      for(const id of ['','downloads','connect','latency','managed','roles']){
+      for(const id of ['','downloads','connect','mobile','latency','managed','media','roles','android']){
         await visit(lang,id)
         await fit()
       }

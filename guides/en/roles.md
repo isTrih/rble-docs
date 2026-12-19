@@ -29,8 +29,9 @@ Bits start at zero. A single mask is `1 << bit`. Use `BigInt` in JavaScript. Vie
 | 18 | `IP_HISTORY_VIEW` | `262144` | View IP history of other accounts (Owner only) |
 | 19 | `CHANNELS_MANAGE` | `524288` | Manage channels |
 | 20 | `MESSAGES_PIN` | `1048576` | Manage public pins |
+| 21 | `MEDIA_MANAGE` | `2097152` | Review storage and remove media |
 
-Bits 10–12 and 14–17 reserve future capabilities. Bit 18 requires the built-in Owner. Everyone can inspect their own records. `metadata` must be a JSON object of at most 4096 serialized bytes.
+Bits 10, 12 and 14–17 reserve future capabilities. Bit 18 requires the built-in Owner. Everyone can inspect their own records. `metadata` must be a JSON object of at most 4096 serialized bytes.
 
 ## Apply overrides
 

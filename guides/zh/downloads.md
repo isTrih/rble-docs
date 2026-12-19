@@ -44,4 +44,4 @@ shasum -a 256 Rble-0.1.0-macos-arm64.zip
 
 更新前在托盘或菜单栏选择「退出 Rble」。将新版本解压到单独的文件夹，保留旧版，确认新版本能登录和通话后再处理旧文件。需要帮助时查看[常见问题](doc:help)。
 
-iPhone 版目前仅限受邀的 TestFlight 内测，暂无公开邀请。首版没有 Android 安装包或网页版客户端。
+iPhone 版仅向指定测试者开放 TestFlight。Android 14+ 的 ARM64 版正在内部验证。暂无公开手机安装链接或网页版客户端。已获得测试版本的成员请看[手机通话与锁屏](doc:mobile)。

@@ -11,7 +11,7 @@ Rble retains the 1.5 server and protocol files. Independent native apps connect 
 | `crates/rble-protocol` | Message types shared between client and service |
 | `crates/rble-core` | Account requests, WebSocket, voice protocol, DSP and local cache |
 | `clients/desktop` | Shared native sessions, voice state projections and system credential vault |
-| `clients/slint`, `clients/ios` | [Desktop UI](doc:slint) and [iOS UI](doc:ios) |
+| `clients/slint`, `clients/ios`, `clients/android` | Native [desktop](doc:slint), [iOS](doc:ios) and [Android](doc:android) interfaces |
 
 ## First build
 

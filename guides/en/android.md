@@ -1,11 +1,28 @@
-# Android client plans
+# Native Android 14+ client
 
-The first build targets desktop and iOS. A later Android client will require Android 14 (API 34) and arm64-v8a. Kotlin and Jetpack Compose will use the [shared core](doc:native) for protocol and audio.
+Internal Android builds target arm64-v8a. Kotlin and Jetpack Compose call the [shared core](doc:native) over JNI. See [mobile calls](doc:mobile) for in-call controls and background behavior.
 
-## Voice foreground service
+## Build and check
 
-The native layer handles microphone consent, foreground service type, ongoing notifications, audio focus and routes. Obtain required permissions while visible and confirm service startup before backgrounding. On headset loss, permission withdrawal or interruption, stop capture and clear stale queues.
+Install JDK 21, Bun, stable Rust, CMake and Android command-line tools on macOS or Linux. Set `JAVA_HOME` and `ANDROID_HOME`. Review and accept applicable SDK terms before running these commands from the source root.
 
-## Resources and updates
+```sh
+rustup target add aarch64-linux-android --toolchain stable
+sdkmanager 'platform-tools' 'platforms;android-37.2' 'build-tools;37.0.0' 'build-tools;36.0.0' 'ndk;29.0.14206865'
+cargo fetch --locked
+cd clients/android
+./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+bun --no-env-file check-apk.ts debug
+```
 
-Use event-driven rendering, static fallbacks and texture budgets. Switch between packaged activity-alias icons and expand the library with signed releases. Follow the [release contract](doc:release) for self-distributed patch reconstruction and installation. Qualify vendor power management, Bluetooth, call interruptions and heavy game workloads on devices.
+The build checks JNI exports, 16 KiB page alignment, ABI and minimum OS. Debug and internal builds have separate package names. Production builds also require third-party notices and a securely held distribution key. See the [build notes](https://github.com/isTrih/rble/tree/feat/android-native/clients/android).
+
+## Audio and sessions
+
+Explicitly joining starts a foreground service with playback and microphone types as needed. Permission loss, interruptions and headset disconnects guard against unexpected capture. Leaving releases audio focus and the wake lock. Microphone and speaker frames stay outside Compose.
+
+Short-lived sessions live in memory. With remembered sign-in, Android Keystore and AES-GCM protect the rotating renewal credential, binding it to the hostname. Signing out removes it.
+
+## Test coverage
+
+Isolated ARM64 emulators on Android 14 and 17 cover authentication, UDP, switching rooms, quoted replies and background return. Verify Bluetooth, calls, game load, vendor power saving and mouth-to-ear latency on hardware. See [distribution plans](doc:release) for future updates.

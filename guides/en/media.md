@@ -1,28 +1,56 @@
-# S3 uploads, MinIO and CDN
+# Configure S3 uploads, MinIO and CDN
 
-Phase two connects devices directly to object storage. The account service handles authorization, quotas, short-lived signatures and metadata. Keep upload bytes, thumbnails, transcoding, external fetches and media proxies outside application services.
+Managed installations with migration 008 support optional object storage. Uploads are off by default. The identity service issues grants, verifies metadata and manages references. Devices send files directly to storage. The public desktop preview does not include a file picker yet.
 
-## Three-step confirmation
+## Choose storage
 
-1. The client declares purpose, MIME type, length, dimensions, duration, hash and derivative relationships. Check roles, quotas, rate and size limits. Reserve capacity transactionally and assign an unpredictable object key.
-2. Issue a short-lived SigV4 PUT bound to the key, Content-Type, Content-Length and supported checksum. Upload directly with those values. Test conditional writes or version binding to prevent a second PUT from changing a confirmed object.
-3. The client confirms. Use only HeadObject and check ownership, reservation, version, length, type and available checksum. Retries must not charge twice. A multipart ETag is unsuitable as a SHA-256 digest.
+Use an existing S3-compatible service or a separate self-hosted store. Create a dedicated private bucket and use separate identities for the application, storage administration and CDN. Allow the CDN to read published objects only under `media/`. Deny public writes, listing and staging access. Anyone who obtains a public media address may be able to view its contents.
 
-Scope lifecycle cleanup to unconfirmed objects and release expired reservations. Remove confirmed objects from temporary cleanup before publishing references. Test enforcement independently for AWS S3, OSS, COS, R2 and MinIO. Disable providers that cannot enforce required constraints.
+The [RustFS deployment and access policies](https://github.com/isTrih/rble-docker/tree/feat/media-storage/media) include a single-node example. Integration testing used RustFS 1.1.0. For an existing MinIO cluster, use its HTTPS S3 API endpoint for signing. Keep its management console private. Mount persistent storage and configure backups. Prefer separate hosts and bandwidth budgets for storage and voice.
 
-## Self-hosting and access URLs
+Verify conditional SigV4 PUT, checksum-enabled HEAD, conditional CopyObject and DELETE on your chosen version. Support on AWS S3, OSS, COS, R2 and MinIO varies by version and region. Keep uploads disabled if length or checksum enforcement fails.
 
-Run MinIO as a separate Compose service with dedicated storage, ingress, CPU and I/O limits. Create a private bucket and separate signing, confirmation and CDN read permissions. Restrict the management port to a private network. Exercise wrong lengths, expired signatures and repeated confirmations before launch.
+## Enable the managed service
 
-Store relative keys only. `MEDIA_PUBLIC_BASE_URL` determines the origin and scheme, for example `https://media.example.org/community/`. Native clients may read public media over HTTP or HTTPS according to policy. Use HTTPS for grants and uploads. A future web client requires HTTPS throughout. External links are a client responsibility.
+Continue in the [managed deployment](doc:managed) shell and directory, keeping existing settings. Rehearse migration and recovery in isolation. Store the scoped application credentials in two separate 0600 files readable by UID 10001. Configure only paths. Exclude signed query strings from logs.
 
-## Prepare on the device
+| Setting | Meaning |
+| --- | --- |
+| `MEDIA_S3_ENDPOINT` | HTTPS origin reachable by devices and the account service, without paths, credentials or queries |
+| `MEDIA_S3_REGION`, `MEDIA_S3_BUCKET`, `MEDIA_S3_STYLE` | Actual region, dedicated bucket and `path` or `virtual` addressing |
+| `MEDIA_S3_ACCESS_KEY_FILE`, `MEDIA_S3_SECRET_KEY_FILE` | Two absolute paths for the scoped application identity |
+| `MEDIA_PUBLIC_BASE_URL` | Published media base with optional path. Native apps support HTTP and HTTPS. Prefer HTTPS on public networks |
+| `MEDIA_USER_QUOTA_BYTES` | Per-member quota including active reservations, default 2 GiB |
 
-Crop avatars and [cosmetics](doc:assets) and generate static fallbacks. Confirm originals and thumbnails separately. Use a hardware encoder or FFmpeg for MP4 or WebM, then extract a poster. These local commands assume an MP4-compatible input.
+```sh
+export COMPOSE_FILE="${COMPOSE_FILE}:compose.media.yaml"
+docker compose config -q
+```
+
+Grant bit 11 to [roles](doc:roles) that need uploads. Channel overrides are available. Bit 21 controls storage review and takedowns in the console. Native clients need no browser CORS settings. SQLite stores relative keys so the origin and scheme can change independently.
+
+## Upload and confirm
+
+1. Read availability and quota with `GET /api/v1/media`. Submit purpose, MIME, byte count, dimensions, duration and lowercase hexadecimal SHA-256 with `POST /api/v1/media/uploads`. Each account may hold eight pending requests and make twenty requests in sixty seconds.
+2. PUT every part to storage within 180 seconds. Match the signed key, type, length, checksum and `If-None-Match`. Never send account tokens to storage.
+3. Call `POST /api/v1/media/uploads/{id}/confirm` within fifteen minutes of reservation. The service rechecks permissions, verifies HEAD, performs an ETag-conditional in-bucket copy and checks the independent final key before publishing. Retries do not charge twice.
+
+Give `incoming/` a separate one-day lifecycle rule. Staged files and transient copies consume storage. Invalidate CDN caches and review object versions after a takedown.
+
+## Prepare files on the device
+
+| Purpose | Primary file | Companion |
+| --- | --- | --- |
+| Avatar | Static, 4 MiB, longest edge 2048 | Optional same-size animation, 12 MiB |
+| [Cosmetic](doc:assets) | Static, 12 MiB, longest edge 4096 | Optional same-size animation, 32 MiB |
+| Image | 24 MiB, longest edge 8192 | Required thumbnail, 2 MiB, longest edge 2048 |
+| Video | MP4 or WebM, 256 MiB, up to one hour | Required poster, 2 MiB, longest edge 2048 |
+
+Static files support WebP, AVIF, PNG and JPEG. The pixel limit is 40 million. Avatar and cosmetic animations can last up to 120 seconds. Run these commands on the device for MP4-compatible input.
 
 ```sh
 ffmpeg -i input.mp4 -c copy -movflags +faststart ready.mp4
-ffmpeg -ss 1 -i ready.mp4 -frames:v 1 -vf scale=640:-2 poster.webp
+ffmpeg -ss 1 -i ready.mp4 -frames:v 1 -vf "scale='min(640,iw)':-2" poster.webp
 ```
 
-Hash each rendition. Write references to [messages](doc:im) only after confirming all required objects.
+Hash the final bytes. Clients must validate formats and bound decoder memory because the application server never decodes or proxies media. See the [messaging design](doc:im) for channel attachments.
