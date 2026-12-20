@@ -78,6 +78,13 @@ for(const lang of languages){
     assert(html.includes('rel="canonical" href="'+canonical+path+'"'),path)
     assert(html.includes('class="language" href="'+url(lang==='en'?'zh':'en',id)+'"'),path)
     if(!id || id==='downloads'){
+      // Keep existing checksum and update bookmarks stable in both languages.
+      const sections=books[lang].downloads.sections
+      assert.match(sections[4].name,/核对下载文件|Verify your download/)
+      assert.match(sections[5].name,/更新与其他设备|Updates and other devices/)
+      assert.match(sections[6].name,/TestFlight/)
+      assert(html.includes('href="'+(id?'':url(lang,'downloads'))+'#s6"'),path)
+      if(id==='downloads')assert(sections[6].text.includes(lang==='zh'?'本次测试不在法国提供':'This beta is not offered in France'))
       for(const c of clients){
         assert.match(c.sha256,/^[0-9a-f]{64}$/)
         if(c.platform==='android'){

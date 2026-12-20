@@ -34,4 +34,8 @@ Use two distinct test accounts in a quiet, private space. Ask the other listener
 
 ## Distribute test builds
 
-Check the Apple team’s app record, identifier, signing capabilities and build number. Release builds require cargo-about and the locked dependencies. Archive in Xcode, verify privacy declarations and third-party notices, then upload to App Store Connect. Testers can install through TestFlight after processing and assignment to a test group.
+Check the Apple team’s app record, identifier, signing capabilities and build number. Release builds require cargo-about and the locked dependencies. Archive in Xcode, verify privacy declarations and third-party notices, then upload to App Store Connect.
+
+Check internal and external access separately. For external testing, assign an eligible build to the intended group and complete any required Beta App Review. Enter review credentials only in Apple’s dedicated sign-in fields. Explain how the installation invitation differs from a community account in the tester instructions.
+
+Apple lets you create a public link while review is pending. Once the group has an approved build in distribution, open the invitation on a device signed out of App Store Connect. Verify that the page names Rble and lets testers join. See [Apple’s guide to inviting external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/).

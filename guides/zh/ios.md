@@ -34,4 +34,8 @@ xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
 
 ## 分发测试版本
 
-在 Apple 团队下核对 App 记录、标识、签名能力和构建号。Release 构建需要 cargo-about 及锁定的依赖。用 Xcode Archive 归档，验证隐私说明与第三方声明，上传 App Store Connect。只有在处理完成且分配给测试组后，测试者才能通过 TestFlight 安装。
+在 Apple 团队下核对 App 记录、标识、签名能力和构建号。Release 构建需要 cargo-about 及锁定的依赖。用 Xcode Archive 归档，验证隐私说明与第三方声明，上传 App Store Connect。
+
+内部测试与外部测试分别核对。外测需要选择允许外部分发的构建，分配给对应群组并完成 Apple 要求的 Beta 版 App 审核。审核用登录信息仅填入 Apple 的专用字段。测试说明应清楚区分安装邀请与社区账号。
+
+Apple 允许在等待审核时创建公开链接。群组有获批并开始分发的构建后，再从未登录 App Store Connect 的设备打开邀请页，确认显示 Rble 且可以加入。具体步骤见 [Apple 外测指南](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/)。

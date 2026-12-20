@@ -2,9 +2,9 @@
 
 Ask the administrator for an invite and server address. After signing in, check announcements and see who’s talking. Click a channel to [chat or reply to topics](doc:chat). Double-click a voice room to join the call.
 
-Testing on a phone? See [mobile calls and the lock screen](doc:mobile).
+Using a phone? Start with [iPhone and Android installation](doc:downloads), then see [mobile calls and the lock screen](doc:mobile).
 
-## Make your first call
+## Make your first call on desktop
 
 1. [Download and install](doc:downloads) the Windows or Mac app. Check the server field when you open it.
 2. Select the headphones at the top right of the sign-in window. Record three seconds and listen back. After you [register or sign in](doc:connect), select **加入语音** in the lobby.

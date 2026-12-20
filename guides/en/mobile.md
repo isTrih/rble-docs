@@ -1,6 +1,6 @@
 # Calls and the lock screen
 
-Install the signed APK for Android 14+ ARM64 from [downloads](doc:downloads). The iPhone app requires a TestFlight invitation.
+Use the signed APK on Android 14+ ARM64 phones. On iPhone, use a TestFlight invitation with iOS 26 or later. See [downloads](doc:downloads) for both installation guides.
 
 ## Join a channel
 
@@ -12,7 +12,7 @@ Operators can open [Management](doc:admin) from the shield in the channel header
 
 ## Lock your iPhone or switch apps
 
-Starting in iOS 26 preview 0.1.0 build 5, open **语音设置** and enable **锁屏与灵动岛显示通话**. Allow Live Activities in the system settings for Rble. The Lock Screen and expanded Dynamic Island show the channel, headcount and join time. Turn off that display to keep the channel name private while staying in the call.
+Open **语音设置** and enable **锁屏与灵动岛显示通话**. Allow Live Activities in the system settings for Rble. The Lock Screen and expanded Dynamic Island show the channel, headcount and join time. Turn off that display to keep the channel name private while staying in the call.
 
 Open the call bar and select **画中画** (Picture in Picture) when available. Under **语音设置**, turn on **切到后台时使用画中画** to request automatic PiP. iOS controls its availability. Live Activities handle the lock screen and Dynamic Island separately.
 
@@ -33,3 +33,9 @@ If only local connections fail on Android 17 or newer, tap the server name on th
 - If iPhone keeps reconnecting, note how long the app was in the background, any network change and the reconnect counter under **语音设置**. Android has call diagnostics under **我的**. Avoid sharing account details, connection records or screenshots with private data.
 
 See [voice controls](doc:talk) and [troubleshooting](doc:help).
+
+## Report a call problem in TestFlight
+
+If you lose audio after switching apps or locking your iPhone, note how long the silence lasts. Back in Rble, check **通话输出** (call output) and **本次通话重连** (reconnect count) under **语音设置**. Check which device you actually hear sound from, including the speaker, earpiece or headphones.
+
+Open TestFlight, choose Rble and tap **Send Beta Feedback**. Include your iPhone model, iOS version, Rble build and any network or audio device changes. A short description helps. For example, “I was listening on Bluetooth headphones. Audio stopped 30 seconds after I locked the screen and came back when I unlocked it. The reconnect count went from 0 to 1.” Leave out account details, passwords, invite codes and private conversations.

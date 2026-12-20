@@ -8,7 +8,7 @@ Choose **Direct from Rble** or **Download APK** on [download and install](doc:do
 
 ## Cannot connect to the server
 
-On the [sign-in screen](doc:connect), check the host. Leave out `https://`, ports and paths. Select the headphones, then **检测连接**.
+On the [sign-in screen](doc:connect), check the host. Leave out `https://`, ports and paths. On desktop or iPhone, select the headphones, then **检测连接**.
 
 - **账号服务** (account service) failed. Check the hostname, network and device clock. If the certificate does not match, keep your password private and confirm the address with your operator.
 - **语音握手** (voice handshake) failed. Sign-in and voice use separate connections. Try a different network and tell your operator which check failed.
@@ -26,7 +26,7 @@ Make sure your microphone is on. With global push to talk enabled, hold your cho
 
 Turn on playback and select the right output. If just one person is silent, select their name and check their volume. Try wired headphones or another network for choppy audio. In **音频与显示**, choose **刷新** and note packet loss and device buffer errors.
 
-In the iPhone test build, disconnecting a wired or Bluetooth headset silences both playback and the mic. Reconnect, turn on the speaker first and unmute when ready. After a call interruption, iOS may allow playback to resume. The microphone stays muted.
+On iPhone, disconnecting a wired or Bluetooth headset silences both playback and the mic. Reconnect, turn on the speaker first and unmute when ready. After a call interruption, iOS may allow playback to resume. The microphone stays muted. When [sending TestFlight feedback](doc:mobile), mention which device played the audio.
 
 ## Another device disconnects me or I cannot send messages
 

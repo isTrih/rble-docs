@@ -1,6 +1,6 @@
 # Download and install
 
-Choose your platform above to download directly from Rble storage. Windows and Mac also offer a mirror and a GitHub link. If the mirror reports too many requests (HTTP 429), choose **Direct from Rble**. You’ll also need your server address and an account or invitation.
+Use the buttons above for Windows, Mac or Android. Windows and Mac also offer a mirror and a GitHub link. If the mirror reports too many requests (HTTP 429), choose **Direct from Rble**. On iPhone, install through a TestFlight invitation. To join a community, you’ll need its server address and an account or registration code.
 
 Desktop preview 10 and Android build 11 update the password hints. The default server accepts 8 to 128 characters for registration, changes and resets. Existing passwords still work. Older community servers may still require at least 12 characters.
 
@@ -62,4 +62,15 @@ Desktop preview 4 and Android build 5 introduce automatic update checks and back
 
 On desktop preview 3, manually check, download and install once through **关于 Rble**. For earlier desktop versions or Android build 4 and below, install the current version from this page once. Quit an older desktop app from its tray or menu bar before using the installer. For help, see [common problems](doc:help).
 
-iPhone users install through TestFlight. A community account or registration code is still required. Read [privacy and data use](doc:privacy) before joining. Android is available above. There is no browser client. See [mobile calls and the lock screen](doc:mobile).
+There is no browser client. For background calls, lock screen settings and beta feedback, see [mobile calls and the lock screen](doc:mobile).
+
+## Install on iPhone with TestFlight
+
+Use an iPhone running iOS 26 or later. This beta is not offered in France. Read [privacy and data use](doc:privacy) before joining.
+
+1. Install Apple’s [TestFlight](https://testflight.apple.com/) from the App Store. On the same iPhone, open your Rble invitation and tap **View in TestFlight**.
+2. Check that the app is Rble. Tap **Accept** the first time, then **Install**. TestFlight also provides updates.
+3. Open Rble and tap the headphones in the upper left of the sign-in screen. You can [check the connection and test your microphone](doc:connect) before signing in. The interface is in Simplified Chinese.
+4. Sign in with an existing community account or ask the community operator for a registration code. The TestFlight invitation only provides access to the app.
+
+If Apple says the beta isn’t accepting new testers, try the same link again when testing opens. A new community registration code won’t change TestFlight availability.
