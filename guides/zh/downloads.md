@@ -62,4 +62,4 @@ shasum -a 256 Rble-0.1.0-9-macos-arm64.pkg
 
 如果仍在用桌面预览版 3，先到「关于 Rble」手动检查、下载并安装一次。更早的桌面版和 Android 构建 4 及以下请先从本页覆盖安装一次。旧版的桌面安装包需要先从托盘或菜单栏退出 Rble。遇到问题可以查看[常见问题](doc:help)。
 
-iPhone 版仅向指定测试者开放 TestFlight。Android 版可以从本页下载。暂无网页版客户端。通话设置和后台操作请看[手机通话与锁屏](doc:mobile)。
+iPhone 版通过 TestFlight 分发。获得安装资格后，仍需社区账号或邀请码。请先查看[隐私与数据使用](doc:privacy)。Android 版可以从本页下载。暂无网页版客户端。通话设置和后台操作请看[手机通话与锁屏](doc:mobile)。

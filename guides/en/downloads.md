@@ -62,4 +62,4 @@ Desktop preview 4 and Android build 5 introduce automatic update checks and back
 
 On desktop preview 3, manually check, download and install once through **关于 Rble**. For earlier desktop versions or Android build 4 and below, install the current version from this page once. Quit an older desktop app from its tray or menu bar before using the installer. For help, see [common problems](doc:help).
 
-iPhone uses invitation-only TestFlight. Android is available above. There is no browser client. See [mobile calls and the lock screen](doc:mobile).
+iPhone users install through TestFlight. A community account or registration code is still required. Read [privacy and data use](doc:privacy) before joining. Android is available above. There is no browser client. See [mobile calls and the lock screen](doc:mobile).

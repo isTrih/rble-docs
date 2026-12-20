@@ -4,7 +4,7 @@
 
 ## 检查和下载
 
-桌面启动后、Android 进入前台后检查更新。后续约每 6 小时复查，网络故障后约 15 分钟重试。「关于 Rble」也能手动检查。更新不需要社区账号，下载、校验和合成都在语音线程之外执行。iOS 保持内部 TestFlight 分发。
+桌面启动后、Android 进入前台后检查更新。后续约每 6 小时复查，网络故障后约 15 分钟重试。「关于 Rble」也能手动检查。更新不需要社区账号，下载、校验和合成都在语音线程之外执行。iOS 更新通过 TestFlight 分发。
 
 桌面预览版 6 和 Android 构建 7 起，客户端在编译时选择 `preview`、`beta` 或 `stable`。当前公开下载使用 `updates-preview-v3.json`。桌面预览版 4、5 和 Android 构建 5、6 继续读取 `updates-v2.json`，桌面预览版 3 仍用官网的 `desktop-v1.json`。
 

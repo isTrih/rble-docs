@@ -6,7 +6,7 @@ In managed mode each member signs in separately. The login name stays stable whi
 
 [Initialization](doc:managed) writes a one-use `private/first-admin.invite`. Register with it on a trusted native client. Success revokes the bootstrap invitation and attempts to remove the file. Confirm its removal. An ordinary invitation creates a regular member even if used first.
 
-Usernames contain 3 to 32 basic Chinese characters, ASCII letters, digits or underscores. Periods and hyphens are allowed after the first character. ASCII letters are case-insensitive. Passwords require at least 12 characters and at most 128 UTF-16 code units. Credentials use individually salted Argon2id.
+Usernames contain 3 to 32 basic Chinese characters, ASCII letters, digits or underscores. Periods and hyphens are allowed after the first character. ASCII letters are case-insensitive. Registration, password changes and resets require at least 8 characters and at most 128 UTF-16 code units. Passwords cannot consist entirely of whitespace or contain control characters. Credentials use individually salted Argon2id.
 
 ## Invite teammates
 

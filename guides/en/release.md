@@ -4,7 +4,7 @@ For installation steps, see [downloads](doc:downloads). Beginning with desktop p
 
 ## Checks and downloads
 
-Desktop checks shortly after launch. Android checks in the foreground. Clients check again about every six hours and retry after about 15 minutes on failure. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS uses internal TestFlight.
+Desktop checks shortly after launch. Android checks in the foreground. Clients check again about every six hours and retry after about 15 minutes on failure. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
 
 From desktop preview 6 and Android build 7, the build selects `preview`, `beta` or `stable`. Public previews read `updates-preview-v3.json`. Desktop previews 4 and 5 and Android builds 5 and 6 still use `updates-v2.json`. Desktop preview 3 reads `desktop-v1.json` from the website.
 

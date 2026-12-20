@@ -62,7 +62,7 @@ assert.equal(routes.size,(pages.length+1)*languages.length)
 const ids=pages.map(p=>p.id).sort()
 assert.equal(new Set(ids).size,ids.length)
 assert.deepEqual(pages.filter(p=>p.section===0).map(p=>p.id),
-  ['intro','downloads','connect','talk','mobile','chat','im','files','account','help'])
+  ['intro','downloads','connect','talk','mobile','chat','im','files','account','privacy','help'])
 assert.deepEqual(clients.map(c=>[c.platform,c.arch]),[['windows','x64'],['macos','arm64'],['android','arm64']])
 for(const lang of languages){
   assert.deepEqual(readdirSync(join(root,'guides',lang)).filter(n=>n.endsWith('.md')).map(n=>n.slice(0,-3)).sort(),ids)
@@ -147,6 +147,10 @@ const fromCore=name=>readFileSync(join(sibling,name),'utf8')
 if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
   assert.equal(read('site/release-public.txt'),fromCore('crates/rble-protocol/src/release-public.txt'))
   const api=JSON.parse(fromCore('accounts/openapi.json'))
+  for(const [schema,name] of [['Register','password'],['Change','new_password'],['Reset','new_password']]) {
+    const field=api.components.schemas[schema].properties[name]
+    assert.deepEqual([field.minLength,field.maxLength],[8,128],schema)
+  }
   const ajv=new Ajv({strict:false,validateFormats:false})
   for(const [schema,example] of Object.entries(examples)){
     const validate=ajv.compile({components:api.components,$ref:'#/components/schemas/'+schema})

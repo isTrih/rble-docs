@@ -11,6 +11,7 @@ export const groups = [
     ['im', 'roadmap/im/'],
     ['files', 'using/files/'],
     ['account', 'using/account/'],
+    ['privacy', 'using/privacy/'],
     ['help', 'using/help/'],
   ]],
   ['服务器部署', 'Server setup', 'server', [
