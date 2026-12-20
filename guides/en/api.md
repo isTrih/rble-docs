@@ -21,7 +21,7 @@ The request body limit is 32 KiB and the HTTP route timeout is 15 seconds. Only 
 {
   "device_id": "demo-desktop-01",
   "platform": "windows",
-  "app_version": "0.1.0",
+  "app_version": "0.2.0",
   "icon_pack_version": 2
 }
 ```

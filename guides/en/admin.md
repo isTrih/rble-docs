@@ -2,6 +2,8 @@
 
 Select **管理中心** (Management) above the desktop channel list or tap the shield in the channel header on your phone. On iPhone you can also select your avatar. On Android open **我的** (Me). Each account sees the tools its roles allow.
 
+In a compact desktop window, use the shield by the server name. In **成员管理**, verify the member number and select **全服禁麦** to block speaking on all channels and devices. Listening stays available. **解除禁麦** lifts the restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
+
 ## Find the right tool
 
 Starting with desktop preview 11, Windows and Mac open a separate management window. You can stay in a call while you manage members or channels. Closing this window preserves your chat draft. If your desktop client lacks member management, use a phone or [update the app](doc:downloads).

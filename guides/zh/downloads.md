@@ -30,7 +30,7 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 
 支持 Android 10 及以上版本，系统须能运行 64 位 ARM 应用（`arm64-v8a`）。Android 10、11、12、13 请从构建 13 开始安装，和新系统共用一个安装包。即使处理器是 64 位，32 位系统也无法安装。
 
-点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-15-android-arm64.apk` 和上方校验值。
+点击「下载 Android 安装包」，核对文件名 `Rble-0.2.0-16-android-arm64.apk` 和上方校验值。
 
 1. 在下载列表打开 APK。若系统要求安装授权，只给本次使用的浏览器或文件管理器授权，安装后可以撤销。
 2. 认准应用名 Rble，包名为 `com.chaozj.rble`。请勿绕过系统安全检查。登录前可点左上角耳机[检测连接和试音](doc:connect)，点右上角「关于 Rble」查看[隐私说明](doc:privacy)。首次登录需要服务器账号或邀请码。
@@ -43,13 +43,13 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-12-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-13-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS 终端**
 
 ```sh
-shasum -a 256 Rble-0.1.0-12-macos-arm64.pkg
+shasum -a 256 Rble-0.2.0-13-macos-arm64.pkg
 ```
 
 如果校验值不同，请勿打开文件。删除该副本并重新下载。桌面端可改用 GitHub 原始下载。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。
@@ -76,3 +76,7 @@ shasum -a 256 Rble-0.1.0-12-macos-arm64.pkg
 4. 已有社区账号可直接登录。新成员请向社区管理员领取注册邀请码。TestFlight 邀请只用于安装应用。
 
 如果邀请页显示「此 Beta 版本目前不接受任何新测试员」，请等测试开放后再使用原链接。此时无需重新申请社区邀请码。
+
+## 安装 Apple Watch 版
+
+需要 watchOS 26 或更高版本。在 iPhone 的 TestFlight 中选择包含 Apple Watch App 的 0.2.0 构建。若手表没有自动安装，在 iPhone 的 Watch App 中找到 Rble 并点「安装」。在手表上单独登录后，可通过 Wi-Fi 或已开通的蜂窝网络使用[会话和语音](doc:mobile)。手表使用与 iPhone 相同的测试邀请和地区范围。

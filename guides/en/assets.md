@@ -1,6 +1,6 @@
 # Static, animated and nine-slice assets
 
-Every [cosmetic](doc:cosmetics) needs a static image that can render independently. The service validates AssetDescriptor and style fields. Clients choose a rendition they can display.
+Every image-backed [cosmetic](doc:cosmetics) needs a static image that can render independently. Only text titles can omit `asset` or send `null`. When `text_only` is true, render the text with `color` and skip image requests. The service validates AssetDescriptor and style fields. Clients choose a rendition they can display.
 
 ## Descriptor and formats
 

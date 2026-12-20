@@ -2,6 +2,8 @@
 
 Sign in and select a channel once to read the messages you have access to. You can stay in one voice room while posting in another channel. The call bar always shows the actual voice room.
 
+**会话** (Chats) lists channels, direct messages and forums by recent activity. Choose **未读** for unread messages or mentions, **频道** for the administrator’s groups, **私聊** for direct chats or **语音** for rooms you can join or where people are talking. Section headings are for organization only. Search names, voice participants, announcements and the latest excerpts here. Open a chat to find earlier messages.
+
 ## Browse or move
 
 The channel list shows announcements, recent messages, unread counts and voice participants. Open a channel's details to preview its description. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.

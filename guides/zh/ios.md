@@ -9,7 +9,7 @@ iOS 使用 SwiftUI 与 AVAudioSession，通过 C ABI 连接[共享内核](doc:na
 使用 Xcode 27 和 iOS 27 SDK 构建，应用和实时活动扩展仍支持 iOS 26 起的系统。在 Apple Silicon Mac 上安装 CMake、Bun 和稳定 Rust 工具链。若装有多套 Xcode，可在当前终端设置 `DEVELOPER_DIR` 选择 27 版。在 `rble` 根目录执行以下命令，构建阶段会为所选平台编译 Rust 静态库。
 
 ```sh
-rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-watchos aarch64-apple-watchos-sim --toolchain stable
 xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
   -configuration Debug -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
@@ -41,3 +41,9 @@ xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
 内部测试与外部测试分别核对。外测需要选择允许外部分发的构建，分配给对应群组并完成 Apple 要求的 Beta 版 App 审核。审核用登录信息仅填入 Apple 的专用字段。测试说明应清楚区分安装邀请与社区账号。
 
 Apple 允许在等待审核时创建公开链接。群组有获批并开始分发的构建后，再从未登录 App Store Connect 的设备打开邀请页，确认显示 Rble 且可以加入。具体步骤见 [Apple 外测指南](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/)。
+
+## watchOS 26 与独立登录
+
+`RbleWatch` 目标随 `Rble` 构建。应用标识为 `com.chaozj.rble.watchkitapp`。手表使用自己的钥匙串、URLSession 和 Network.framework，语音编解码、抖动缓冲和协议由 `rble-core` 的 `voice-codec` 功能提供。手表用 `platform=watchos` 创建独立设备会话，向 `POST /api/v1/voice/tickets` 提交频道实例 `instance`。收到 `voice_in_use` 时先征求用户确认，再以 `takeover=true` 重试。
+
+归档还需要 `arm64_32` 真机切片。运行 `rustup toolchain install nightly-2026-10-15 --profile minimal --component rust-src`，只为该架构从源码构建标准库。其余目标继续使用稳定工具链。请在配对真机上验证蜂窝接听、蓝牙双向、来电中断与熄屏恢复。

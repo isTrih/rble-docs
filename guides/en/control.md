@@ -4,13 +4,15 @@ Port `64738/TCP` carries Mumble 1.5 control frames. In managed mode the [account
 
 ## Request one admission ticket
 
-After login, send the target server number to `POST /api/v1/voice/tickets`. The current channel service uses instance 1.
+After login, send the server number to `POST /api/v1/voice/tickets`. The `server` field defaults to 1. To join a specific voice room, use its `instance` from the channel list. The example uses a fictional identifier.
 
 ```json
-{ "server": 1 }
+{ "server": 1, "instance": "0123456789abcdef0123456789abcdef" }
 ```
 
 A ticket lasts 30 seconds and is bound to the login session and voice server. Verify the certificate and host, then put the username and ticket into the username and password fields of `Authenticate`. Request a fresh ticket on reconnect. Keep tickets out of storage, URLs and crash reports.
+
+A request for a room returns `409 voice_in_use` when another device is on a call. Ask the member to confirm the handoff before requesting a new ticket for the same room with `takeover=true`. Never set it automatically on reconnect. A failed admission leaves the original call connected. Older clients can omit `instance` to use the default entry point.
 
 ## Frame the handshake
 

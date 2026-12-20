@@ -9,7 +9,7 @@ A dedicated WidgetKit extension displays [the call on the Lock Screen and Dynami
 Use Xcode 27 and the iOS 27 SDK. The app and Live Activity extension still support iOS 26 and later. Install CMake, Bun and stable Rust on an Apple Silicon Mac. If you keep multiple Xcode versions, select Xcode 27 with `DEVELOPER_DIR` in the current shell. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.
 
 ```sh
-rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-watchos aarch64-apple-watchos-sim --toolchain stable
 xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
   -configuration Debug -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
@@ -41,3 +41,9 @@ Check the Apple team’s app record, identifier, signing capabilities and build 
 Check internal and external access separately. For external testing, assign an eligible build to the intended group and complete any required Beta App Review. Enter review credentials only in Apple’s dedicated sign-in fields. Explain how the installation invitation differs from a community account in the tester instructions.
 
 Apple lets you create a public link while review is pending. Once the group has an approved build in distribution, open the invitation on a device signed out of App Store Connect. Verify that the page names Rble and lets testers join. See [Apple’s guide to inviting external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/).
+
+## watchOS 26 and separate sessions
+
+The `Rble` scheme embeds `RbleWatch` with the identifier `com.chaozj.rble.watchkitapp`. It uses its own Keychain, URLSession and Network.framework. The `voice-codec` feature of `rble-core` provides the protocol, codecs and jitter buffer. The watch creates a separate device session with `platform=watchos`, then sends the channel `instance` to `POST /api/v1/voice/tickets`. On `voice_in_use`, ask the user before retrying with `takeover=true`.
+
+Archives require an `arm64_32` slice. Run `rustup toolchain install nightly-2026-10-15 --profile minimal --component rust-src` to build the standard library for that architecture only. Other targets use the stable toolchain. Verify cellular calls, two-way Bluetooth audio, interruptions and wrist-down recovery on real hardware.

@@ -21,6 +21,7 @@ export function layout(lang,book) {
   const other = t('en','zh')
   const href = id=>url(lang,id)
   const iphoneGuide = '#'+book.downloads.sections.find(s=>s.name.includes('TestFlight')).id
+  const watchGuide = '#'+book.downloads.sections.find(s=>s.name.includes('Apple Watch')).id
   const article = (id,text=esc(book[id].title),cls='') =>
     `<a href="${href(id)}"${cls?' class="'+cls+'"':''}>${text}</a>`
   const logo = `<a class="brand" href="${href()}" aria-label="${t('Rble 首页','Rble home')}">
@@ -138,6 +139,11 @@ ${modal}
         <div class="package-meta">${t('通过 TestFlight 邀请安装。本次测试不在法国提供。','A TestFlight invitation is required. This beta is not offered in France.')}</div>
         <div class="actions"><a href="${iphoneGuide}">${t('查看 iPhone 安装步骤','View iPhone installation steps')}${icon('arrow-down')}</a></div>
       </section>
+      <section class="package" aria-label="Apple Watch">
+        <strong>Apple Watch · watchOS 26+</strong>
+        <div class="package-meta">${t('随 iPhone 测试版安装。在手表上登录后，可用 Wi-Fi 或蜂窝网络独立聊天和通话。本次测试不在法国提供。','Included in the iPhone beta. Sign in on the watch to chat and talk over Wi-Fi or cellular without your phone. This beta is not offered in France.')}</div>
+        <div class="actions"><a href="${watchGuide}">${t('查看手表安装步骤','View Apple Watch installation steps')}${icon('arrow-down')}</a></div>
+      </section>
     </div>`
   }
   function guide(page) {
@@ -185,15 +191,16 @@ ${modal}
             <span>${t('备用镜像','Download mirrors')}</span>
             ${clients.filter(c=>c.mirror).map(c=>`<a href="${c.mirror}" rel="noreferrer" aria-label="${c.name} ${t('镜像下载','mirror download')}">${c.name}${icon('download')}</a>`).join('')}
             ${article('downloads',t('所有来源与校验','All sources and checksums')+icon('arrow-right'))}
-            <a href="${href('downloads')}${iphoneGuide}">${t('iPhone 安装指南','iPhone guide')}${icon('arrow-right')}</a></div>
+            <a href="${href('downloads')}${iphoneGuide}">${t('iPhone 安装指南','iPhone guide')}${icon('arrow-right')}</a>
+            <a href="${href('downloads')}${watchGuide}">${t('Apple Watch 安装指南','Apple Watch guide')}${icon('arrow-right')}</a></div>
           <small class="signing">${t('Windows 未签名，Mac 已签名并公证，Android 已签名。','Windows is unsigned. Mac is signed and notarized. Android is signed.')}</small>
         </div>
         <div class="sound" aria-hidden="true">${wave()}<img src="${base}rble.svg" width="384" height="384" alt=""></div>
       </div>
       <section class="walk"><div class="wrap">
-        <div class="context"><h2>${t('第一次进频道','Your first call')}</h2>
+        <div class="context"><h2>${t('从会话开始','Start with a conversation')}</h2>
           <p>${t('在电脑或 iPhone 上打开 Rble，点登录页的耳机，录 3 秒听听自己的声音。试音只在本机回放。','On desktop or iPhone, select the headphones on the sign-in screen. Record three seconds to hear how you sound. The recording stays on your device.')}</p>
-          <p>${t('用邀请码注册，或登录已有账号。单击看聊天，双击加入语音。换语音频道会保留麦克风和扬声器设置。','Register with an invite or sign in. Click to browse, double-click to join voice. Your mic and speaker settings stay the same when you switch rooms.')}</p>
+          <p>${t('登录后，选择「未读」查看错过的消息。桌面端单击打开会话，双击语音频道加入通话。去其他频道发消息时，通话会留在原频道。','After signing in, choose Unread to catch up. On desktop, click to read a chat or double-click a voice channel to join a call. Send a message elsewhere without leaving the call.')}</p>
           ${article('connect',t('登录并加入语音','Sign in and join voice')+icon('arrow-right'),'text-link')}
         </div>
         <figure><img src="${base}desktop.png" alt="${t('Rble 桌面端的频道、通话成员与公共置顶消息','Rble desktop with channels, voice participants and pinned messages')}" width="${imageWidth}" height="${imageHeight}">

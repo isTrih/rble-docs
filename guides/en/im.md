@@ -2,6 +2,8 @@
 
 Type `@` in a [channel message or post](doc:chat) to draw a teammate’s attention. Choose **发起私聊** in the channel list for a one-to-one conversation. Both actions keep your voice channel unchanged.
 
+Allow notifications for Rble in desktop or phone settings. While connected, a mention produces a generic alert without message text. Open it to return to the channel or topic and highlight the message if it is still available. Alerts are silent during calls. This version has no remote push delivery while the app is closed, suspended without a network connection or offline. Check **未读** after reconnecting.
+
 ## Pick a recipient
 
 Use the mention button or type `@`, then filter by nickname or member number. Select a result before sending. Use the number to tell identical names apart. Typing a nickname alone does not select an account.

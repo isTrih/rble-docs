@@ -2,7 +2,7 @@
 
 Ask the administrator for an invite and server address. After signing in, check announcements and see who’s talking. Click a channel to [chat or reply to topics](doc:chat). Double-click a voice room to join the call.
 
-Using a phone? Start with [iPhone and Android installation](doc:downloads), then see [mobile calls and the lock screen](doc:mobile).
+For [iPhone, Apple Watch and Android installation](doc:downloads), start with downloads. Learn about [mobile calls, the lock screen and independent watch sign-in](doc:mobile).
 
 ## Make your first call on desktop
 

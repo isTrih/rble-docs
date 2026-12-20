@@ -6,7 +6,7 @@ During a call, the lower-left microphone controls whether others can hear you. T
 
 Open **音频与显示** (audio and display) at the lower left. Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
 
-If only one teammate is too quiet or too loud, select their name in the right-hand member list and drag the volume slider. `100%` is normal, `0%` silences that person locally and `200%` is the maximum. This setting leaves their microphone untouched.
+If only one teammate is too quiet or too loud, select their name in the right-hand member list and drag the volume slider. The new server balances speech levels for compatible senders. `100%` applies no further change, `0%` silences that person locally and `200%` is the maximum. This setting leaves their microphone untouched.
 
 ## Use global push to talk
 

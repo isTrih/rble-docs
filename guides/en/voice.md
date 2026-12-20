@@ -10,6 +10,10 @@ Use the 1.5 encrypted envelope. Verify the peer, integrity and replay window bef
 
 Each tick is 480 mono samples at 48 kHz. Advance `frame_number` in 10 ms units, so a two-tick packet advances it by 2. End a turn with `is_terminator`. The client caps plaintext media at 1024 bytes and reserves 32 bytes for headers at the Opus send boundary.
 
+## Balance speech levels
+
+New clients report the smoothed attenuation of active speech in the uplink field `Audio.rble_speech_db`. For managed members the server targets −20 dBFS with `clamp(attenuation − 20, −12, 6)` dB of correction. Only values from 1 through 42 qualify. Missing, zero and out-of-range values leave the gain unchanged. The relay adjusts gain metadata and preserves the Opus payload. The listener then applies local volume preferences for each member.
+
 ## Budget the bitrate
 
 | Server bandwidth limit | Packet duration |

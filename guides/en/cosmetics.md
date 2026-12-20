@@ -2,6 +2,8 @@
 
 The catalog defines an item. A grant records who owns it, why and until when. Equipment determines display order. A single item can go to many members for different durations.
 
+For a title such as “🌙 Navigator”, enter text and emoji, choose a text color, save and grant it. Members can equip it without downloading an image. Use the artwork steps below for an animated plate, frame, badge or bubble.
+
 ## Edit the catalog
 
 Catalog editing and item grants require separate [permissions](doc:roles). On desktop, go to **装扮 → 管理装扮**. On mobile, open the catalog in the administration center.

@@ -2,7 +2,7 @@
 
 第一次加入时，请向管理员领取邀请码和服务器地址。登录后，先看看各频道的公告和正在通话的队友。单击频道就能[聊天和回复帖子](doc:chat)，想通话时再双击语音频道。
 
-在手机上使用 Rble？请先看 [iPhone 与 Android 安装步骤](doc:downloads)，再看[手机通话与锁屏](doc:mobile)。
+使用 [iPhone、Apple Watch 或 Android](doc:downloads) 时，可查看[手机通话、锁屏与手表独立登录](doc:mobile)。
 
 ## 在电脑上第一次开麦
 

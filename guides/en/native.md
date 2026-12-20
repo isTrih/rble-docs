@@ -1,6 +1,6 @@
 # Shared Rust core
 
-The four-platform architecture shares protocols, networking and audio processing. Desktop calls Rust directly. iOS uses the same session through a small C ABI and Android uses JNI. The older macOS SwiftUI project and upstream client remain available for reference.
+Desktop, iOS and Android share protocols, networking and audio processing. Desktop calls Rust directly. iOS uses the same session through a small C ABI and Android uses JNI. The older macOS SwiftUI project and upstream client remain available for reference.
 
 ## Platform boundaries
 
@@ -8,10 +8,13 @@ The four-platform architecture shares protocols, networking and audio processing
 |---|---|---|
 | Windows 10 22H2+ x64 | Slint, wgpu DX12 | First desktop release |
 | macOS 26+ | Slint, wgpu Metal | First desktop release |
-| iOS 26+ | SwiftUI | First mobile release |
+| iOS 26+ | SwiftUI | [iPhone beta](doc:downloads) |
+| watchOS 26+ | SwiftUI, CallKit | [Install with iPhone and sign in independently](doc:ios) |
 | Android 10+ arm64-v8a | Kotlin, Compose | [Android APK](doc:downloads) |
 
 `rble-core` uses rustls, Tokio, Opus, CPAL and SQLite. Release apps link independent UI and protocol implementations. Store credentials in the system vault and scope installation identifiers by server. Scope volume preferences by listener account and stable member ID as well.
+
+Apple Watch connects to the community directly through URLSession and uses Network.framework for voice. It reuses the Rust `voice-codec` and voice protocol implementation. The phone does not relay traffic. A handoff requires confirmation and the server checks channel access before transferring the call.
 
 ## Threads and lifecycle
 

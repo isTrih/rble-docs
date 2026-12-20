@@ -2,6 +2,8 @@
 
 Use the signed APK on Android 10 or later with a 64-bit ARM operating system. On iPhone, use a TestFlight invitation with iOS 26 or later. See [downloads](doc:downloads) for both installation guides.
 
+A short tone plays when another person joins your current call. Joining, switching rooms and loading the initial roster are silent. To turn it off, disable **同频道入场提示音** in the phone’s voice settings or **入场提示音** on desktop.
+
 ## Join a channel
 
 Sign in to see rooms, announcements and voice participants. Tap once to browse [messages or topics](doc:chat). Long-press for details. Double-tap a voice room or use the headphones button to move your call with the same mic and speaker settings. **加入语音** (**连接语音** on Android) joins your default voice room. Section headings are for navigation only. Joining from another device ends the previous voice connection for that account.
@@ -57,3 +59,13 @@ See [voice controls](doc:talk) and [troubleshooting](doc:help).
 If you lose audio after switching apps or locking your iPhone, note how long the silence lasts. Back in Rble, check **麦克风** (microphone), **通话设备** (call device) and **本次通话重连** (reconnect count) under **语音设置**. Check which device you actually hear sound from, including the speaker, earpiece or headphones.
 
 Open TestFlight, choose Rble and tap **Send Beta Feedback**. Include your iPhone model, iOS version, Rble build and any network or audio device changes. A short description helps. For example, “I was listening on Bluetooth headphones. Audio stopped 30 seconds after I locked the screen and came back when I unlocked it. The reconnect count went from 0 to 1.” Leave out account details, passwords, invite codes and private conversations.
+
+## Use Apple Watch independently
+
+Install a Rble 0.2.0 beta containing the watch app in TestFlight on iPhone. Check that it is installed on Apple Watch, open Rble on the watch and sign in to the same community. Each device stores its own session. Use Wi-Fi or an active cellular plan on a cellular watch.
+
+1. Open chats to see recent messages, topics and voice participants. Filter unread conversations at the top right. Type or dictate a reply in a chat.
+2. Select **加入语音**. Allow microphone access and unmute to speak. With access denied you can listen only. The call shows participant count, elapsed time and transport.
+3. If the phone is already in a call, confirm **接手通话** to transfer it to the watch. Reading and sending text leave phone audio connected. To change rooms on the watch, end the current call first.
+
+The watch uses the system calling service. Availability varies by device, region and network. If a call fails or audio stops after switching routes, use the phone for voice and include your watch model, OS version, headset and network type in the report.

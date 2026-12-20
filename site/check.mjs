@@ -84,6 +84,9 @@ for(const lang of languages){
       assert.match(sections[5].name,/更新与其他设备|Updates and other devices/)
       assert.match(sections[6].name,/TestFlight/)
       assert(html.includes('href="'+(id?'':url(lang,'downloads'))+'#s6"'),path)
+      assert.match(sections[7].name,/Apple Watch/)
+      assert(html.includes('href="'+(id?'':url(lang,'downloads'))+'#s7"'),path)
+      if(id==='downloads')assert(html.includes('Apple Watch · watchOS 26+'),path)
       if(id==='downloads')assert(sections[6].text.includes(lang==='zh'?'本次测试不在法国提供':'This beta is not offered in France'))
       for(const c of clients){
         assert.match(c.sha256,/^[0-9a-f]{64}$/)

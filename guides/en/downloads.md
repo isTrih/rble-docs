@@ -30,7 +30,7 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 Rble requires Android 10 or later and a system that runs 64-bit ARM apps (`arm64-v8a`). On Android 10–13, install build 13 or newer. All supported phones use the same APK. A 32-bit OS cannot install it, even with a 64-bit processor.
 
-Choose **Download APK**. Match `Rble-0.1.0-15-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK**. Match `Rble-0.2.0-16-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled. Before signing in, use the headphones in the upper left to [test your connection and sound](doc:connect). The information button in the upper right opens **关于 Rble**, including the [privacy guide](doc:privacy).
@@ -43,13 +43,13 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-12-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-13-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.1.0-12-macos-arm64.pkg
+shasum -a 256 Rble-0.2.0-13-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.
@@ -76,3 +76,7 @@ Use an iPhone running iOS 26 or later. This beta is not offered in France. Read 
 4. Sign in with an existing community account or ask the community operator for a registration code. The TestFlight invitation only provides access to the app.
 
 If Apple says the beta isn’t accepting new testers, try the same link again when testing opens. A new community registration code won’t change TestFlight availability.
+
+## Install on Apple Watch
+
+Use watchOS 26 or later. In TestFlight on iPhone select a 0.2.0 build containing the Apple Watch app. If it does not install automatically, open the Watch app on iPhone, find Rble and tap **Install**. Sign in on the watch to use [chats and voice](doc:mobile) over Wi-Fi or an active cellular plan. The watch uses the same invitation and regional scope as the iPhone beta.
