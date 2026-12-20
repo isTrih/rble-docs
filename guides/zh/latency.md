@@ -9,7 +9,7 @@
 ```sh
 cargo test --locked --release -p rble-core --test quality -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency duplex:: -- --ignored --nocapture --test-threads=1
-cargo test --locked --release -p rble-core --test latency bursts::interrupted_playout -- --ignored --nocapture --test-threads=1
+cargo test --locked --release -p rble-core --test latency bursts:: -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency mixing_budget -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 ```
@@ -80,3 +80,15 @@ cargo test --locked --release -p rble-core --lib driver_clocked_relay -- --ignor
 `interrupted_playout` 在同一段合成双讲中模拟单次停顿、连续停顿、采集延迟、路径变慢、丢包和乱序。六种停顿长度覆盖 44 至 104 ms，分别在八个位置开始。五种严格回调周期之外，再测一次稳定的 960 点设备允许短暂等待乱序包的情况，共 1,728 组。
 
 比较 `original`（播放的原始帧）、`skipped`（收到但未播放的原始帧）、`concealed`（每格 10 ms 的补偿）和 `slow`（耗时达到 110 ms 的原始帧）。每组乱序至少保留收到原始帧的 98%，其余至少保留 99.5%。在人工停顿测试中，用 `slow` 比较恢复速度。真实回环测试仍要求所有严格周期下的模拟播放 P99 低于 110 ms。
+
+## 区分迟到、漏收和未播放
+
+[开发分支的乱序测试](https://github.com/isTrih/rble/commit/366b4357ec8fe47fcc123f9ecd4cb354b3153d97)尚未随客户端发布。上面的 `bursts::` 命令还会运行 `two_queued_successors`。停顿后，每 29 包挑一包延迟 26 ms，让后面两个包有机会先到。7 种停顿长度、6 个起点、6 组回调设置共 252 组，包含与 10 ms 语音帧错开的 15 ms 回调。若刚用丢包补偿填过一格，连续的两个后续包还没播放，同一次发言中迟到的 10 ms 纯 CELT 原声仍有机会按序播放。播放器不会为这两个后续包增加等待。
+
+隔离媒体并发测试按空闲、传输、传输、空闲的顺序运行，每轮发 600 帧。依次检查以下指标。
+
+| 报告 | 判读方法 |
+|---|---|
+| `RECEIPTS` | 按序号去重。`in_window` 是窗口内收到的帧。若有缺失，再观察最多 4.5 秒。`after_window` 是这时才收到的帧，`missing` 是仍未收到的帧。迟到帧不能让失败的测试通过。 |
+| `PLAYOUT` | `strict_decoded` 与 `grace_decoded` 分别统计严格按时播放和假设设备已有 2.5 ms 余量时解码的原声帧。`strict` 与 `grace` 记录两者的补声格数。即使收齐，原声也可能错过播放时机。 |
+| `RELAY` | 比较中继所在容器每轮的 IPv4 UDP 收发、缓冲错误和套接字丢包。收发计数包含心跳和探测，不能直接当作语音帧数。零错误也不能排除链路其他位置的丢失。 |

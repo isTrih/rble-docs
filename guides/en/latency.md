@@ -9,7 +9,7 @@ Run release tests from the root of `rble` on an idle host. The first command pro
 ```sh
 cargo test --locked --release -p rble-core --test quality -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency duplex:: -- --ignored --nocapture --test-threads=1
-cargo test --locked --release -p rble-core --test latency bursts::interrupted_playout -- --ignored --nocapture --test-threads=1
+cargo test --locked --release -p rble-core --test latency bursts:: -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency mixing_budget -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 ```
@@ -80,3 +80,15 @@ Packets can arrive in a burst after a stall. When at least 40 ms of extra playou
 `interrupted_playout` exercises a single stall, repeated stalls, a capture delay, a longer path, loss and reordering over the same synthetic double talk. It crosses six stall lengths from 44 to 104 ms with eight start positions. Each case runs on five strict callback clocks and a 960-sample clock with the reorder grace of a stable device, for 1,728 cases.
 
 Compare `original` (decoded originals), `skipped` (received originals that did not play), `concealed` (10 ms compensation ticks) and `slow` (originals taking at least 110 ms). Each reordered case must retain at least 98% of received originals and each other case at least 99.5%. Use `slow` to compare recovery under forced outages. The live loopback test still requires simulated playout P99 below 110 ms on every strict clock.
+
+## Distinguish late delivery, missing packets and missed playout
+
+The [reordering change on the development branch](https://github.com/isTrih/rble/commit/366b4357ec8fe47fcc123f9ecd4cb354b3153d97) has yet to ship in a client. The `bursts::` command above also runs `two_queued_successors`. After a stall, the test delays one packet in every 29 by 26 ms so the next two can arrive first. Seven stall lengths, six starting points and six callback settings give 252 cases, including 15 ms callbacks that fall between 10 ms speech frames. If the mixer has just concealed a gap and both consecutive successors are still queued, it can play the late 10 ms CELT-only original in sequence within the same talkspurt. It adds no wait for this case.
+
+The isolated media test sends 600 frames per phase, first at idle, then twice during transfers and once more at idle. Read the reports in order.
+
+| Report | How to read it |
+|---|---|
+| `RECEIPTS` | Count unique sequence numbers. `in_window` counts arrivals within the trial. If any are missing, observe up to 4.5 seconds longer. `after_window` counts arrivals in that extra time and `missing` counts frames still absent. A late arrival cannot turn a failed trial into a pass. |
+| `PLAYOUT` | Compare originals decoded on strict deadlines (`strict_decoded`) with a replay that assumes 2.5 ms of available device headroom (`grace_decoded`). The corresponding concealment counts are `strict` and `grace`. Even a complete set of packets can miss playout deadlines. |
+| `RELAY` | Compare IPv4 UDP traffic, buffer errors and socket drops in the relay container across phases. Datagram counts include heartbeats and probes. Zero errors here cannot rule out loss elsewhere. |
