@@ -2,7 +2,7 @@
 
 点上方对应系统的按钮，从 Rble 官方存储下载安装包。Windows 和 Mac 也可以选择备用镜像或 GitHub 原始下载。若镜像提示请求过多（HTTP 429），请选择「Rble 直连」。首次加入还需要社区的服务器地址和账号或邀请码。
 
-桌面预览版 9 和 Android 构建 10 改进了短暂停顿后的语音播放。网络恢复后，如果连续收到足够的语音包，客户端会尽早消化积压，减少通话越聊越慢的情况。
+桌面预览版 10 和 Android 构建 11 更新了密码提示。默认服务器允许注册、改密和重置时使用 8 到 128 个字符的密码。原密码继续有效。其他社区的服务器可能仍要求至少 12 个字符。
 
 图片和视频的本机磁盘缓存不设固定上限。即使重启应用，重新登录同一服务器和账号后，已有权限的内容仍能复用本地副本。可以随时[查看用量或清理缓存](doc:chat)。
 
@@ -28,7 +28,7 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 
 ## 安装 Android 版
 
-适用于 Android 14 及以上的 ARM64 手机。点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-10-android-arm64.apk` 和上方校验值。
+适用于 Android 14 及以上的 ARM64 手机。点击「下载 Android 安装包」，核对文件名 `Rble-0.1.0-11-android-arm64.apk` 和上方校验值。
 
 1. 在下载列表打开 APK。若系统要求安装授权，只给本次使用的浏览器或文件管理器授权，安装后可以撤销。
 2. 认准应用名 Rble，包名为 `com.chaozj.rble`。请勿绕过系统安全检查。首次登录需要服务器账号或邀请码。
@@ -41,13 +41,13 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-9-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-10-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS 终端**
 
 ```sh
-shasum -a 256 Rble-0.1.0-9-macos-arm64.pkg
+shasum -a 256 Rble-0.1.0-10-macos-arm64.pkg
 ```
 
 如果校验值不同，请勿打开文件。删除该副本并重新下载。桌面端可改用 GitHub 原始下载。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。

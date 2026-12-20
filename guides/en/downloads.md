@@ -2,7 +2,7 @@
 
 Choose your platform above to download directly from Rble storage. Windows and Mac also offer a mirror and a GitHub link. If the mirror reports too many requests (HTTP 429), choose **Direct from Rble**. You’ll also need your server address and an account or invitation.
 
-Desktop preview 9 and Android build 10 improve voice playback after a brief stall. Once enough consecutive packets arrive, Rble can start reducing the extra delay sooner.
+Desktop preview 10 and Android build 11 update the password hints. The default server accepts 8 to 128 characters for registration, changes and resets. Existing passwords still work. Older community servers may still require at least 12 characters.
 
 The local photo and video cache has no fixed size limit. Even after a restart, you can reuse cached media when you sign back into the same account and server and still have access. You can [check usage or clear the cache](doc:chat).
 
@@ -28,7 +28,7 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 ## Install on Android
 
-Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-10-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-11-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled.
@@ -41,13 +41,13 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-9-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.1.0-10-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.1.0-9-macos-arm64.pkg
+shasum -a 256 Rble-0.1.0-10-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.
