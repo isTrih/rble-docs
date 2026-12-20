@@ -6,7 +6,7 @@ A dedicated WidgetKit extension displays [the call on the Lock Screen and Dynami
 
 ## Build for Simulator
 
-Install Xcode 26, CMake, Bun and stable Rust on an Apple Silicon Mac. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.
+Use Xcode 27 and the iOS 27 SDK. The app and Live Activity extension still support iOS 26 and later. Install CMake, Bun and stable Rust on an Apple Silicon Mac. If you keep multiple Xcode versions, select Xcode 27 with `DEVELOPER_DIR` in the current shell. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.
 
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable

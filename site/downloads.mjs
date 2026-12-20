@@ -79,6 +79,6 @@ assert.equal(apk.file,'Rble-'+android.version+'-'+android.build+'-android-arm64.
 assert.match(apk.sha256,/^[a-f0-9]{64}$/)
 assert(Number.isSafeInteger(apk.size)&&apk.size>1024**2&&apk.size<=160*1024**2)
 export const clients=[...desktop,{
-  platform:'android',name:'Android',system:'Android 14+',arch:'arm64',format:'APK',build:android.build,
+  platform:'android',name:'Android',system:android.build>=13?'Android 10+':'Android 14+',arch:'arm64',format:'APK',build:android.build,
   file:apk.file,original:storage+'android/'+apk.file,bytes:apk.size,sha256:apk.sha256,
 }]

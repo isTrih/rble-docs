@@ -28,7 +28,9 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 ## Install on Android
 
-Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-12-android-arm64.apk` and its checksum to the download above.
+Rble requires Android 10 or later and a system that runs 64-bit ARM apps (`arm64-v8a`). On Android 10–13, install build 13 or newer. All supported phones use the same APK. A 32-bit OS cannot install it, even with a 64-bit processor.
+
+Choose **Download APK**. Match `Rble-0.1.0-13-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled. Before signing in, use the headphones in the upper left to [test your connection and sound](doc:connect). The information button in the upper right opens **关于 Rble**, including the [privacy guide](doc:privacy).

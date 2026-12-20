@@ -12,7 +12,7 @@ Check the server address. The default is `chat.trih.top`. For another community,
 
 ![Sign-in screen with headphones at the top right and registration on the right](../../site/assets/login.png) ![Sound check with the connection test at the top and the three-second recording button at the bottom](../../site/assets/sound-check.png)
 
-The desktop app shown above uses your system defaults for the test. Android shows the output reported by the system when playback starts. Switching apps stops the Android test. On desktop, you can [select different devices for calls](doc:talk). On iPhone, check **通话输出** under **语音设置** during a call. See [common problems](doc:help) if a connection check fails.
+The desktop app shown above uses your system defaults for the test. Android shows the output reported by the system when playback starts. Switching apps stops the Android test. On desktop, you can [select different devices for calls](doc:talk). On iPhone, check the output under **语音设置** during a call. Build 17 adds [device selection](doc:mobile). See [common problems](doc:help) if a connection check fails.
 
 ## Register and sign in
 

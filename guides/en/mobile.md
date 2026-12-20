@@ -1,6 +1,6 @@
 # Calls and the lock screen
 
-Use the signed APK on Android 14+ ARM64 phones. On iPhone, use a TestFlight invitation with iOS 26 or later. See [downloads](doc:downloads) for both installation guides.
+Use the signed APK on Android 10 or later with a 64-bit ARM operating system. On iPhone, use a TestFlight invitation with iOS 26 or later. See [downloads](doc:downloads) for both installation guides.
 
 ## Join a channel
 
@@ -9,6 +9,12 @@ Sign in to see rooms, announcements and voice participants. Tap once to browse [
 The call bar shows the channel, participant count and join time. The mic controls what others hear from you. The speaker controls what you hear from them. Tap a member to adjust just that voice. Switching apps releases push-to-talk.
 
 Operators can open [Management](doc:admin) from the shield in the channel header. Update older test builds first.
+
+## Switch your iPhone speaker or headset
+
+From build 17, expand the call bar and tap **通话设备** (call device) to choose **扬声器** (speaker), **听筒** (earpiece) or a connected headset. Automatic selection prefers a headset. When no headset is connected, change **无耳机时首选** in voice settings, even during a call. The speaker icon only toggles listening.
+
+Check **麦克风** and **通话设备** in voice settings. A Bluetooth headset needs two-way calling support. Selecting its microphone routes playback to it as well. Wait for **正在切换…** to clear and check the devices iOS actually selected. Disconnecting a headset pauses playback and mutes your mic. When it is safe to listen, select a device and unmute separately if needed.
 
 ## Lock your iPhone or switch apps
 
@@ -22,9 +28,13 @@ Leave listening on to hear teammates in the background. You can mute your microp
 
 Tap the device name on the call bar to switch between the speaker, earpiece and connected headsets. A check mark shows the output reported by Android. If the sound comes from a different device, check your connections and compare with the [local sound check](doc:connect) next time you sign in.
 
-On a 64-bit ARM device running Android 14 or newer, allow notifications when you join. The call notification shows the channel, headcount and elapsed time. Use it to mute or leave. Return to the app to turn on the microphone.
+Android 10 and 11 let you switch between the speaker and the earpiece, wired or USB device selected by Android. Bluetooth headsets need voice audio (SCO). Rble prefers a connected headset and otherwise starts on speaker.
+
+On Android 13 or later, allow notifications when you first join voice. The call notification shows the channel, headcount and elapsed time. Use it to mute or leave. Return to the app to turn on the microphone.
 
 On supported devices, open **我的** and enable **通话时自动画中画**. The system window shows only the call summary. Return to Rble for messages.
+
+The app preview is visible by default. On Android 10 through 12L, hiding the preview also blocks screenshots. On Android 13 and later you can hide the preview independently.
 
 If only local connections fail on Android 17 or newer, tap the server name on the sign-in screen and select **允许连接局域网服务器**. The server certificate must match the hostname you enter.
 
@@ -38,6 +48,6 @@ See [voice controls](doc:talk) and [troubleshooting](doc:help).
 
 ## Report a call problem in TestFlight
 
-If you lose audio after switching apps or locking your iPhone, note how long the silence lasts. Back in Rble, check **通话输出** (call output) and **本次通话重连** (reconnect count) under **语音设置**. Check which device you actually hear sound from, including the speaker, earpiece or headphones.
+If you lose audio after switching apps or locking your iPhone, note how long the silence lasts. Back in Rble, check **麦克风** (microphone), **通话设备** (call device) and **本次通话重连** (reconnect count) under **语音设置**. Check which device you actually hear sound from, including the speaker, earpiece or headphones.
 
 Open TestFlight, choose Rble and tap **Send Beta Feedback**. Include your iPhone model, iOS version, Rble build and any network or audio device changes. A short description helps. For example, “I was listening on Bluetooth headphones. Audio stopped 30 seconds after I locked the screen and came back when I unlocked it. The reconnect count went from 0 to 1.” Leave out account details, passwords, invite codes and private conversations.

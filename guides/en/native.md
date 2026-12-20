@@ -9,7 +9,7 @@ The four-platform architecture shares protocols, networking and audio processing
 | Windows 10 22H2+ x64 | Slint, wgpu DX12 | First desktop release |
 | macOS 26+ | Slint, wgpu Metal | First desktop release |
 | iOS 26+ | SwiftUI | First mobile release |
-| Android 14+ arm64-v8a | Kotlin, Compose | [Android APK](doc:downloads) |
+| Android 10+ arm64-v8a | Kotlin, Compose | [Android APK](doc:downloads) |
 
 `rble-core` uses rustls, Tokio, Opus, CPAL and SQLite. Release apps link independent UI and protocol implementations. Store credentials in the system vault and scope installation identifiers by server. Scope volume preferences by listener account and stable member ID as well.
 

@@ -91,6 +91,9 @@ for(const lang of languages){
           assert.equal(c.original,'https://chat.trih.top:64740/rble-media/media/releases/android/'+c.file)
           assert.match(c.file,/^Rble-\d+\.\d+\.\d+-\d+-android-arm64\.apk$/)
           assert(!c.mirror)
+          const minimum=c.build>=13?'10+':'14+'
+          assert(html.includes(id?'Android '+minimum+' · ARM64':minimum+' · ARM64 · APK'),path)
+          if(id)assert.equal(sections[3].id,'s3')
         }else assert.equal(c.mirror,'https://all.hlmirror.com/'+c.original)
         assert.equal(html.split('href="'+(c.mirror??c.original)+'"').length,2)
         if(c.storage)assert.equal(html.split('href="'+c.storage+'"').length,2)

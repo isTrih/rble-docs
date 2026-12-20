@@ -110,11 +110,10 @@ ${modal}
     </div>`
   }
   const previewLabel = t(`桌面预览版 ${build} · ${version}`,`Desktop preview ${build} · ${version}`)
-  const requirements = client => client.platform==='android' ? 'Android 14+ · ARM64' : client.system + ' · ' +
-    (client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
-  const shortRequirements = client => client.platform==='android'
-    ? '14+ · ARM64 · APK'
-    : requirements(client).replace(/^(Windows|macOS) /,'')
+  const requirements = client => client.system + ' · ' +
+    (client.platform==='android' ? 'ARM64' : client.arch==='arm64' ? t('Apple 芯片','Apple silicon') : 'x64')
+  const shortRequirements = client => requirements(client).replace(/^(Windows|macOS|Android) /,'') +
+    (client.platform==='android' ? ' · APK' : '')
   function downloadList() {
     return `<div class="packages">
       <div class="edition"><strong>${t('原生客户端','Native apps')} · ${version}</strong><a href="${release}">${previewLabel}${icon('arrow-up-right')}</a></div>

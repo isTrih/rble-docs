@@ -4,7 +4,7 @@ Windows x64 and macOS share `clients/slint`. Slint 1.18.1 renders the interface,
 
 ## Build locally
 
-In the `rble` repository, use stable Rust 1.92 or later, CMake, Bun and a native C++ toolchain. Use MSVC x64 on Windows and the macOS 26 SDK on Mac. Windows setup requires Unicode NSIS 3. Packaging collects license notices with cargo-about.
+In the `rble` repository, use stable Rust 1.92 or later, CMake, Bun and a native C++ toolchain. Use MSVC x64 on Windows and Xcode 27 with the macOS 27 SDK on Mac. The app and video helper both target macOS 26 or later. Windows setup requires Unicode NSIS 3. Packaging collects license notices with cargo-about.
 
 ```sh
 cargo install cargo-about --version 0.9.3 --features cli --locked

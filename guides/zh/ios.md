@@ -6,7 +6,7 @@ iOS 使用 SwiftUI 与 AVAudioSession，通过 C ABI 连接[共享内核](doc:na
 
 ## 构建模拟器版本
 
-在 Apple Silicon Mac 上安装 Xcode 26、CMake、Bun 和稳定 Rust 工具链，在 `rble` 根目录执行。工程构建阶段会为选中的平台编译 Rust 静态库。
+使用 Xcode 27 和 iOS 27 SDK 构建，应用和实时活动扩展仍支持 iOS 26 起的系统。在 Apple Silicon Mac 上安装 CMake、Bun 和稳定 Rust 工具链。若装有多套 Xcode，可在当前终端设置 `DEVELOPER_DIR` 选择 27 版。在 `rble` 根目录执行以下命令，构建阶段会为所选平台编译 Rust 静态库。
 
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim --toolchain stable
