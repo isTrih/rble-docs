@@ -2,6 +2,12 @@
 
 Each account inherits Member and can hold several other roles. Global grants combine with bitwise OR. Scoped overrides follow priority. API masks are decimal strings.
 
+## Who can change the defaults
+
+Starting at schema 18, new communities use Member mask `"3841"` for voice, viewing channels, sending messages, starting topics and uploading media. Upgrades add bit 11 once while retaining the existing grants and overrides. Disabling uploads survives a restart. Photos, videos and avatars use bit 11. Channel file uploads use bit 23.
+
+Only a holder of the built-in Owner role may edit Member permissions or change overrides targeting Member. Everyone inherits Member. Its name, priority and metadata are fixed. Owner permissions are locked. Role management, a matching mask or a high custom priority cannot substitute for ownership. Clients read `can_edit_permissions` for the current actor. The server checks authority again on write.
+
 ## Read the bit positions
 
 Bits start at zero. A single mask is `1 << bit`. Use `BigInt` in JavaScript. Viewing members and managing invitations together yields `"10"`. Unknown bits are rejected.
@@ -33,7 +39,7 @@ Bits start at zero. A single mask is `1 << bit`. Use `BigInt` in JavaScript. Vie
 | 22 | `STATUS_VIEW` | `4194304` | Inspect service health and presence counts |
 | 23 | `FILES_UPLOAD` | `8388608` | Upload [channel files](doc:files) |
 
-Bit 12 controls role and everyone mentions. Bit 14 controls preview, publication and rollback of [client configuration](doc:config-cloud). Previewing another member also requires bits 1 and 2. Bits 15–17 are reserved. Bit 18 requires the built-in Owner. Everyone can inspect their own records. `metadata` must be a JSON object of at most 4096 serialized bytes.
+Bit 12 controls role and everyone mentions. Bit 14 controls preview, publication and rollback of [client configuration](doc:config-cloud). Previewing another member also requires bits 1 and 2. Bits 15, 16 and 17 govern release publication, WASM plugins and bots respectively. Bit 18 requires the built-in Owner. Everyone can inspect their own records. `metadata` must be a JSON object of at most 4096 serialized bytes.
 
 ## Apply overrides
 

@@ -10,6 +10,10 @@ The channel list shows announcements, recent messages, unread counts and voice p
 
 ## Send, reply and edit
 
+On a phone, swipe a message left and release after the haptic feedback to reply. You can also press and hold for the menu. Tap a quote to highlight the original, then use the return button to resume reading. If the original is unavailable or outside the loaded history, the app explains why it cannot jump there.
+
+While you read earlier messages, new arrivals leave your place intact. The down arrow counts new arrivals. Select it to catch up or press `Ctrl + End` in the desktop composer. Sending a new message takes you to the latest messages once the server confirms it. Editing an earlier message keeps your place.
+
 Type at the bottom of the channel. On desktop, press `Enter` to send or `Shift + Enter` for a new line. Choose **引用回复** in a message menu and check the preview above the composer. Use bold, italics, strikethrough, quotes, code and links.
 
 ```text

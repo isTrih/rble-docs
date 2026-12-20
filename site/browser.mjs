@@ -125,7 +125,8 @@ try {
     await visit(lang,'downloads')
     await page.locator('.package summary').first().click()
     await inspect('downloads-phone-'+lang)
-    for (const [id,asset] of [['admin','manager.png'],['chat','forum.png']]) {
+    for (const [id,asset] of [['admin','manager.png'],['admin','desktop-members.png'],
+      ['admin','desktop-permissions.png'],['chat','forum.png']]) {
       await visit(lang,id)
       const screenshot=page.locator(`a.screenshot[href$="/${asset}"] img`)
       await screenshot.scrollIntoViewIfNeeded()

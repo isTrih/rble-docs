@@ -1,8 +1,12 @@
 # Manage a community
 
-Open the shield in the channel header to reach **管理中心** (Management). On iPhone you can also select your avatar. On Android open **我的** (Me). Each account sees the tools its roles allow.
+Select **管理中心** (Management) above the desktop channel list or tap the shield in the channel header on your phone. On iPhone you can also select your avatar. On Android open **我的** (Me). Each account sees the tools its roles allow.
 
-## Run the community from your phone
+## Find the right tool
+
+Starting with desktop preview 11, Windows and Mac open a separate management window. You can stay in a call while you manage members or channels. Closing this window preserves your chat draft. If your desktop client lacks member management, use a phone or [update the app](doc:downloads).
+
+![Desktop member management with search, account actions and role assignment](../../site/assets/desktop-members.png)
 
 ![Management on an iPhone showing the available tools](../../site/assets/manager.png)
 
@@ -20,6 +24,20 @@ Open the shield in the channel header to reach **管理中心** (Management). On
 | Check presence and changes | **运行状态** shows voice and messaging presence. A dash means the voice heartbeat expired. Inspect changes in **操作审计**. |
 
 Operators without member-list access can enter a member ID. A moderator who only manages messages works from the message or topic menu. Storage credentials stay on the host.
+
+## Issue a one-time password reset code
+
+1. Verify the member’s identity and server privately. Check that they can set a new password within 15 minutes.
+2. Open **管理中心 → 成员管理**. Search by username or ID and verify both on the detail page. Members may share a nickname. Operators with account management but no directory access can use **按成员 ID 管理**.
+3. Choose **重置密码** and confirm. **The old password stops working and all devices sign out immediately.** Give the code only to the member and send them the [reset instructions](doc:account). The member sets their own password.
+
+On desktop, choose **安全复制** within 60 seconds. On a phone, choose **复制** to copy the code. Use **显示** only when you need to read it. Once you dismiss the code it cannot be retrieved. Issuing a replacement invalidates the old code. You cannot reset the current account or a disabled account. If you cannot see the action, check your account management permission and the target’s role priority.
+
+## Let members send photos
+
+As Owner, open **管理中心 → 角色与权限 → 默认成员**, enable **上传媒体** and confirm. This affects existing and future members. Channel file uploads, media moderation and catalog management each have separate permissions. If the photo button is missing in a specific channel, check posting access, [overrides](doc:roles) and storage availability.
+
+![Owner viewing the default permissions with media uploads enabled and file uploads separate](../../site/assets/desktop-permissions.png)
 
 ## Set up operators
 

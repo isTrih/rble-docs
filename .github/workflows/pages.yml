@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: isTrih/rble
-          ref: 881a4de35a8c01e852301e78cf05f4b082f3e0ba
+          ref: a1419af6cc141741fe0e66d9d6d40e4e74bf752e
           path: .test/core
           sparse-checkout: |
             accounts
