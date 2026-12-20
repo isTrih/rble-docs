@@ -21,7 +21,9 @@ Use Simulator for login, channel state, rich text, replies and logout. Bluetooth
 
 Open the [local sound check](doc:connect) before signing in. During capture and playback, try stopping, dismissing the sheet, backgrounding, unplugging a headset and taking a call. Confirm that the check stays stopped on return. Denying microphone permission should still allow the network check. Verify live audio with a second member on a separate device.
 
-The preferred I/O rate and period are 48 kHz and 5 ms. Each route negotiates its actual values. Test first syllables, double talk, unplugging, background use and call interruptions on the earpiece, speaker, wired headset and Bluetooth. Verify device reopening on route or rate changes and check microphone safety after unplugging. Follow the [latency guide](doc:latency) for each route separately.
+In build 18 one RemoteIO unit manages capture and playback. Listening on the phone speaker prefers `playback`. Two-way audio uses `playAndRecord` with the `default` mode. Rust handles echo cancellation and noise suppression. Built-in devices prefer 48 kHz and 5 ms. Use the actual rate and period negotiated by iOS.
+
+For Bluetooth calls, wait for a matching HFP input and output with stable channel counts and sample rate before opening RemoteIO. Simulator tests cover synthetic route changes and missing headsets. Loudspeaker volume, two-way Bluetooth audio and latency require physical devices. Test first syllables, double talk, unplugging, background use and call interruptions on the earpiece, speaker, wired headset and Bluetooth. Verify device reopening on route or rate changes and check microphone safety after unplugging. Follow the [latency guide](doc:latency) for each route separately.
 
 Use two distinct test accounts in a quiet, private space. Ask the other listener to confirm that speech stops during an interruption. Repeat each check both on a steady connection and during a reconnect between Wi-Fi and cellular.
 

@@ -12,9 +12,15 @@ Operators can open [Management](doc:admin) from the shield in the channel header
 
 ## Switch your iPhone speaker or headset
 
-From build 17, expand the call bar and tap **通话设备** (call device) to choose **扬声器** (speaker), **听筒** (earpiece) or a connected headset. Automatic selection prefers a headset. When no headset is connected, change **无耳机时首选** in voice settings, even during a call. The speaker icon only toggles listening.
+Expand the call bar and tap **通话设备** (call device) to choose **扬声器** (speaker), **听筒** (earpiece) or a connected headset. Automatic selection prefers a headset. When no headset is connected, change **无耳机时首选** in voice settings, even during a call. The speaker icon only toggles listening.
 
-Check **麦克风** and **通话设备** in voice settings. A Bluetooth headset needs two-way calling support. Selecting its microphone routes playback to it as well. Wait for **正在切换…** to clear and check the devices iOS actually selected. Disconnecting a headset pauses playback and mutes your mic. When it is safe to listen, select a device and unmute separately if needed.
+From build 18, listening on the phone speaker with the microphone off uses media playback where possible. Turning on the mic switches the phone microphone and speaker together. Use the volume buttons to adjust playback.
+
+For two-way Bluetooth calls, connect a headset that supports calls in iOS. Under **通话设备**, select its name or **蓝牙耳机**, wait for **正在切换…** to clear and unmute. In voice settings, **蓝牙通话 · HFP** means both ports are on the headset. **蓝牙播放 · A2DP** is for listening only.
+
+If neither person hears the other, check that playback and the microphone are on. Hold the talk button if required. Take turns speaking and tap **刷新语音数据**. Check **音频回调** (audio callbacks) and **有声音的回调** (callbacks with a signal). The capture and playback counts show when the phone receives or sends non-silent audio at the device boundary. Both can stay still in a quiet room. If a device stops responding, tap **重新接通音频**.
+
+Disconnecting a headset pauses playback and mutes your mic. When it is safe to listen, select a device and unmute separately if needed.
 
 ## Lock your iPhone or switch apps
 
