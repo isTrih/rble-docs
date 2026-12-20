@@ -12,7 +12,7 @@ The envelope contains an unpadded Base64URL `payload` and `signature`. The clien
 
 ## How themes and artwork update
 
-After sign-in to the default server, desktop preview 8, Android build 9 and the internal iOS build 14 check a separate signed resource manifest. Colors, built-in font preferences, welcome text and images can update during a call. Community [configuration](doc:config-cloud) takes precedence and members keep their equipped backgrounds. Choosing another server skips this official theme check.
+Starting with desktop preview 8, Android build 9 and internal iOS build 14, Rble checks a separate signed resource manifest after you sign in to the default server. Colors, built-in font preferences, welcome text and images can update during a call. Community [configuration](doc:config-cloud) takes precedence and members keep their equipped backgrounds. Choosing another server skips this official theme check.
 
 Clients reuse local files with matching digests. A new set takes effect only after every image passes integrity and decoding checks. A failed update keeps the previous valid theme until it expires, then the app returns to built-in defaults. The manifest carries presentation data only. iOS app updates still use TestFlight.
 

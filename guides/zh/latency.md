@@ -9,6 +9,7 @@
 ```sh
 cargo test --locked --release -p rble-core --test quality -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency duplex:: -- --ignored --nocapture --test-threads=1
+cargo test --locked --release -p rble-core --test latency bursts::interrupted_playout -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency mixing_budget -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 ```
@@ -71,3 +72,11 @@ cargo test --locked --release -p rble-core --lib driver_clocked_relay -- --ignor
 把离线测试信号同时送到参考轨和采集端，在同一台记录设备上采集参考及远端输出。保持安全音量并隔离声学串扰。互相关求两个通道的时间差，先扣除测试设备自身延迟。对每个输入输出组合重复多轮，标明冷启动和连续发言。
 
 有线、蓝牙和外放分别测。加入游戏负载、2% 丢包、乱序、短暂封锁 UDP 再放开，记录首字缺失、卡顿、时延恢复和回声。切换频道、松开 PTT 后确认无旧音串出。发现退化时先比对回调欠载、编解码和路由，再调整缓冲。
+
+## 短暂停顿后的恢复
+
+短暂停顿后，语音包有时会集中抵达。若播放已经额外积压至少 40 ms，且稳定缓冲了 180 ms，播放器会检查接下来的五个包。只有这段发言没有检测到乱序、五包连续、每包 10 ms、增益相同且没有结束标记，才提前尝试一次音高匹配。找到合适的衔接点才会缩短波形，最多缩短 10 ms，并保留至少三包后备。其他情况沿用原来的 600 ms 观察期。起播等待保持原值。
+
+`interrupted_playout` 在同一段合成双讲中模拟单次停顿、连续停顿、采集延迟、路径变慢、丢包和乱序。六种停顿长度覆盖 44 至 104 ms，分别在八个位置开始。五种严格回调周期之外，再测一次稳定的 960 点设备允许短暂等待乱序包的情况，共 1,728 组。
+
+比较 `original`（播放的原始帧）、`skipped`（收到但未播放的原始帧）、`concealed`（每格 10 ms 的补偿）和 `slow`（耗时达到 110 ms 的原始帧）。每组乱序至少保留收到原始帧的 98%，其余至少保留 99.5%。在人工停顿测试中，用 `slow` 比较恢复速度。真实回环测试仍要求所有严格周期下的模拟播放 P99 低于 110 ms。

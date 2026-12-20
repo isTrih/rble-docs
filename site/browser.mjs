@@ -103,8 +103,13 @@ try {
       await inspect(id+'-'+lang)
     }
     await visit(lang,'latency')
-    await page.locator('.toc a').last().click()
-    const other=origin+url(cn?'en':'zh','latency')+'#s3'
+    // Keep the existing device-test bookmark valid as the guide grows.
+    const toc=page.locator('.toc a')
+    assert.equal(await toc.nth(2).textContent(),cn?'真实设备验收':'Qualify physical devices')
+    const section=await toc.last().getAttribute('href')
+    assert.match(section,/^#s[1-9]\d*$/)
+    await toc.last().click()
+    const other=origin+url(cn?'en':'zh','latency')+section
     await page.waitForFunction(href=>document.querySelector('.language').href===href,other)
     await page.locator('.language').focus()
     await page.keyboard.press('Enter')

@@ -9,6 +9,7 @@ Run release tests from the root of `rble` on an idle host. The first command pro
 ```sh
 cargo test --locked --release -p rble-core --test quality -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency duplex:: -- --ignored --nocapture --test-threads=1
+cargo test --locked --release -p rble-core --test latency bursts::interrupted_playout -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency mixing_budget -- --ignored --nocapture --test-threads=1
 cargo test --locked --release -p rble-core --test latency -- --test-threads=1
 ```
@@ -71,3 +72,11 @@ The instrumented `driver_clocked_relay` gives each endpoint a dedicated voice wo
 Feed an offline test signal into a reference track and the sender. Capture the reference and the remote output on the same recorder. Keep levels safe and isolate acoustic leakage. Estimate the offset by cross-correlation and subtract the calibrated fixture delay. Repeat for each route, separating cold starts and continuous speech.
 
 Test wired, Bluetooth and speaker routes separately. Add game load, 2% loss, reordering and a temporary UDP block. Track clipped onsets, stalls, recovery time and echo. Check for stale speech after channel changes and PTT release. Investigate callback underruns, codec time and routing before increasing buffering.
+
+## Recovery after a short stall
+
+Packets can arrive in a burst after a stall. When at least 40 ms of extra playout delay has accumulated and the buffer has been stable for 180 ms, the player checks the next five packets. An early pitch match requires no detected reordering in this talkspurt, consecutive 10 ms packets at the same gain and no end marker. A safe match can shorten the waveform by up to 10 ms while keeping at least three packets in reserve. Otherwise the usual 600 ms observation window applies. Startup timing stays the same.
+
+`interrupted_playout` exercises a single stall, repeated stalls, a capture delay, a longer path, loss and reordering over the same synthetic double talk. It crosses six stall lengths from 44 to 104 ms with eight start positions. Each case runs on five strict callback clocks and a 960-sample clock with the reorder grace of a stable device, for 1,728 cases.
+
+Compare `original` (decoded originals), `skipped` (received originals that did not play), `concealed` (10 ms compensation ticks) and `slow` (originals taking at least 110 ms). Each reordered case must retain at least 98% of received originals and each other case at least 99.5%. Use `slow` to compare recovery under forced outages. The live loopback test still requires simulated playout P99 below 110 ms on every strict clock.
