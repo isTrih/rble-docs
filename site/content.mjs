@@ -13,10 +13,11 @@ md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
   const link = tokens[i]
   const href = link.attrGet('href')
   if (href.startsWith('doc:')) {
-    const id = href.slice(4)
-    if (!Object.hasOwn(byId,id)) throw Error(`${env.file} links to unknown article ${id}`)
-    link.attrSet('href',url(env.lang,id))
-    env.links.add(id)
+    const ref = href.slice(4)
+    const [,id,anchor=''] = /^([a-z0-9-]+)(#s[1-9]\d*)?$/.exec(ref) ?? []
+    if (!id || !Object.hasOwn(byId,id)) throw Error(`${env.file} has an invalid reference ${ref}`)
+    link.attrSet('href',url(env.lang,id)+anchor)
+    env.links.add(ref)
   } else if (!/^https:\/\/[^/]/.test(href)) {
     throw Error(`${env.file} has an unsupported link`)
   }
@@ -26,7 +27,7 @@ md.renderer.rules.table_open = () => '<div class="table-scroll"><table>'
 md.renderer.rules.table_close = () => '</table></div>\n'
 // Only publish reviewed, local client examples. Markdown cannot request external images.
 export const screenshots = ['desktop.png','login.png','sound-check.png','manager.png','forum.png',
-  'desktop-members.png', 'desktop-permissions.png']
+  'desktop-members.png', 'desktop-permissions.png', 'reset.png', 'reset-confirm.png']
 md.renderer.rules.image = (tokens,i) => {
   const src = tokens[i].attrGet('src')
   const file = screenshots.find(name=>src==='../../site/assets/'+name)

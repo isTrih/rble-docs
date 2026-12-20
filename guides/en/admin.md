@@ -29,7 +29,9 @@ Operators without member-list access can enter a member ID. A moderator who only
 
 1. Verify the member’s identity and server privately. Check that they can set a new password within 15 minutes.
 2. Open **管理中心 → 成员管理**. Search by username or ID and verify both on the detail page. Members may share a nickname. Operators with account management but no directory access can use **按成员 ID 管理**.
-3. Choose **重置密码** and confirm. **The old password stops working and all devices sign out immediately.** Give the code only to the member and send them the [reset instructions](doc:account). The member sets their own password.
+3. Choose **重置密码** and confirm. **The old password stops working and all devices sign out immediately.** Give the code only to the member and send them the [reset instructions](doc:account#s4). The member sets their own password.
+
+![Administrator checks the username and member ID before disabling the previous password and sessions](../../site/assets/reset-confirm.png)
 
 On desktop, choose **安全复制** within 60 seconds. On a phone, choose **复制** to copy the code. Use **显示** only when you need to read it. Once you dismiss the code it cannot be retrieved. Issuing a replacement invalidates the old code. You cannot reset the current account or a disabled account. If you cannot see the action, check your account management permission and the target’s role priority.
 

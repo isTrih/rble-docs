@@ -22,11 +22,13 @@ If you lose a device, open **登录设备**, find it and select **移除**. Conf
 
 If you already have a one-time code, start at step 2.
 
-1. Contact a server administrator privately. Give your username or member ID and verify your identity. The [administrator issues the code](doc:admin). Keep your old password private. There is no self-service request button.
+1. Contact a server administrator privately. Give your username or member ID and verify your identity. The [administrator issues the code](doc:admin#s2). Keep your old password private. There is no self-service request button.
 2. On the sign-in screen choose **忘记密码** (Forgot password) or **重置密码** (Reset password) on Android. Check that you selected the server that issued the code.
 3. Enter the code and set a new password of 8–128 characters. Confirm the reset. When you see **已重置密码**, [sign in again](doc:connect) with your existing username and new password.
 
 Issuing a code disables the previous password and signs out all devices immediately. Each code works once within **15 minutes**. Only the latest code works. Ask for a replacement if the code expires, goes missing or becomes public. Keep codes out of tickets, logs and screenshots.
+
+![Desktop recovery form for the original server, one-time code and new password](../../site/assets/reset.png)
 
 ## Who can see my IP address?
 

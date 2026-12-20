@@ -176,7 +176,7 @@ article a:hover {text-decoration-color:currentColor}
 article p:has(.screenshot) {display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,2.2vw,28px);margin-block:26px}
 .screenshot {min-width:0;flex:1;cursor:zoom-in}
 .screenshot:not(:only-child) {max-width:255px}
-.screenshot[href$="/manager.png"] {max-width:320px}
+.screenshot[href$="/manager.png"], .screenshot[href$="/reset.png"] {max-width:320px}
 .screenshot img {display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 .packages {margin-block:23px 24px}
 .edition {justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:.92rem;padding-bottom:12px}

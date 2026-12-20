@@ -126,7 +126,8 @@ try {
     await page.locator('.package summary').first().click()
     await inspect('downloads-phone-'+lang)
     for (const [id,asset] of [['admin','manager.png'],['admin','desktop-members.png'],
-      ['admin','desktop-permissions.png'],['chat','forum.png']]) {
+      ['admin','desktop-permissions.png'],['chat','forum.png'],['account','reset.png'],
+      ['admin','reset-confirm.png']]) {
       await visit(lang,id)
       const screenshot=page.locator(`a.screenshot[href$="/${asset}"] img`)
       await screenshot.scrollIntoViewIfNeeded()
@@ -137,6 +138,10 @@ try {
         img.naturalHeight===Number(img.getAttribute('height')) && !!img.alt),id+' local preview')
       await inspect(id+'-phone-'+lang)
     }
+    await page.locator('article a[href="'+url(lang,'account')+'#s4"]').click()
+    await page.waitForURL(origin+url(lang,'account')+'#s4')
+    await page.locator('article a[href="'+url(lang,'admin')+'#s2"]').click()
+    await page.waitForURL(origin+url(lang,'admin')+'#s2')
     await visit(lang,'roles','#s3')
     await inspect('permissions-'+lang)
     await page.locator('.language').click()

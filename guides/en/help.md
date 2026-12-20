@@ -16,7 +16,7 @@ On the [sign-in screen](doc:connect), check the host. Leave out `https://`, port
 
 ## Invalid invite or unexpected sign-out
 
-Check that you entered the server that issued the invitation. An invite may have expired, reached its usage limit or been revoked. Ask the operator for a new one. Existing members can sign in directly. See [password resets and devices](doc:account) if you lost your password.
+Check that you entered the server that issued the invitation. An invite may have expired, reached its usage limit or been revoked. Ask the operator for a new one. Existing members can sign in directly. See [password resets and devices](doc:account#s4) if you lost your password.
 
 ## Teammates cannot hear me
 

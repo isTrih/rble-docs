@@ -18,7 +18,7 @@ The desktop app shown above uses your system defaults for the test. Android show
 
 Close the sound check if it’s open. Enter your account and password, then choose **登录**. To register, select **注册账号** (**使用邀请码注册** on Android), enter your username, invite and password, then select **注册并登录**.
 
-Use 3 to 32 characters for the username. Common Chinese characters, English letters, digits and underscores are allowed. Dots and hyphens are allowed after the first character. Use 8 to 128 characters for your password. A longer, unique password is best. Clear **保持登录** on a shared computer. For password recovery, see [accounts and devices](doc:account).
+Use 3 to 32 characters for the username. Common Chinese characters, English letters, digits and underscores are allowed. Dots and hyphens are allowed after the first character. Use 8 to 128 characters for your password. A longer, unique password is best. Clear **保持登录** on a shared computer. For password recovery, see [accounts and devices](doc:account#s4).
 
 ## Start a call
 
