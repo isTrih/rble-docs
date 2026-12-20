@@ -10,7 +10,11 @@ The channel list shows announcements, recent messages, unread counts and voice p
 
 ## Send, reply and edit
 
-On a phone, swipe a message left and release after the haptic feedback to reply. You can also press and hold for the menu. Tap a quote to highlight the original, then use the return button to resume reading. If the original is unavailable or outside the loaded history, the app explains why it cannot jump there.
+On a phone, swipe a message left and release after the haptic feedback to reply. You can also press and hold for the menu. Tap a quote to highlight the original. After following several quotes, use the return button to retrace each step. The app tells you when the original has been removed or is out of reach.
+
+On mobile, the keyboard closes after a successful send. A failed send keeps your draft. Switch between channels, direct messages and topics to pick up where you left off. Recent drafts and reading positions last for the current session. Save anything important before signing out.
+
+Tap the magnifying glass or press `Ctrl + F` on Windows or `⌘ + F` on Mac to search messages loaded in this conversation. Load earlier messages to expand the search up to 256 messages. On desktop, use `Enter` and `Shift + Enter` to cycle through matches and `Esc` to close.
 
 While you read earlier messages, new arrivals leave your place intact. The down arrow counts new arrivals. Select it to catch up or press `Ctrl + End` in the desktop composer. Sending a new message takes you to the latest messages once the server confirms it. Editing an earlier message keeps your place.
 
@@ -48,7 +52,7 @@ A text forum lists posts. Select **发布帖子**, add a title, optional tags an
 
 ## Read and manage shared pins
 
-Open **频道置顶** with the pin icon. Anyone who can read the channel sees the same pins. Members with permission can pin and unpin messages. Each room holds up to 12 pinned messages.
+On Windows and Mac, select the pinned preview above the messages to jump to the original. Use the arrow beside it to cycle through pins. Open **频道置顶** with the pin icon to see the whole list. Anyone who can read the channel sees the same pins. Members with permission can pin and unpin messages. Each room holds up to 12 pinned messages.
 
 ![Channel view with an announcement, shared pin and voice participants](../../site/assets/desktop.png)
 
