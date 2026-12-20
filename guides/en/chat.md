@@ -1,12 +1,12 @@
 # Channel chat, topics and shared pins
 
-Sign in and select a channel once to read the messages you have access to. You can stay in one voice room while posting in another channel. The call bar always shows the actual voice room.
+Stay in one voice room while posting in another. Selecting a chat changes what you read. On desktop, the bottom left shows the current call and who is speaking.
 
 **会话** (Chats) lists channels, direct messages and forums by recent activity. Choose **未读** for unread messages or mentions, **频道** for the administrator’s groups, **私聊** for direct chats or **语音** for rooms you can join or where people are talking. Section headings are for organization only. Search names, voice participants, announcements and the latest excerpts here. Open a chat to find earlier messages.
 
 ## Browse or move
 
-The channel list shows announcements, recent messages, unread counts and voice participants. Open a channel's details to preview its description. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
+The list shows recent conversations, snippets and unread counts. On desktop, click the search field for filters. Press `Esc` or the cross to exit search. Open the chat title for announcements, the description and participants. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
 
 ![Reading a forum while talking in a different voice room](../../site/assets/forum.png)
 
@@ -20,7 +20,7 @@ Tap the magnifying glass or press `Ctrl + F` on Windows or `⌘ + F` on Mac to s
 
 While you read earlier messages, new arrivals leave your place intact. The down arrow counts new arrivals. Select it to catch up or press `Ctrl + End` in the desktop composer. Sending a new message takes you to the latest messages once the server confirms it. Editing an earlier message keeps your place.
 
-Type at the bottom of the channel. On desktop, press `Enter` to send or `Shift + Enter` for a new line. Choose **引用回复** in a message menu and check the preview above the composer. Use bold, italics, strikethrough, quotes, code and links.
+On desktop press `Enter` to send or `Shift + Enter` for a new line. Right-click a message and choose **回复** to quote it. Check the preview above the composer.
 
 ```text
 **Game night** starts *at eight*.
@@ -28,11 +28,13 @@ Type at the bottom of the channel. On desktop, press `Enter` to send or `Shift +
 The room code is `Blue`. ~~Old time cancelled~~
 ```
 
-Choose **编辑** to edit your message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Members can read notification cards sent by approved bots and plugins. Check the destination before opening an external link.
+Choose **编辑** to edit a message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Only authorized bots and plugins can send notification cards.
+
+Desktop, mobile and Apple Watch recognize plain `https://`, `http://` and app links. Check the full destination before confirming. The device needs an app that supports the link. Addresses in code remain plain text.
 
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
-Select text and open **Aa** for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). Select a photo or video from the composer, or paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
+Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. You can also paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
 
 ## Manage local media storage
 
@@ -42,9 +44,9 @@ The disk cache can grow as you send or view media, up to the space available on 
 
 | Device | Menu |
 |---|---|
-| Windows and Mac | 音频与显示 → 媒体缓存 → 清理缓存 |
-| iPhone | 设置 → 媒体缓存 |
-| Android | 我的 → 媒体缓存 |
+| Windows and Mac | 主菜单 → 音频与显示 → 媒体缓存 → 清理缓存 |
+| iPhone | 头像 → 我的设置 → 媒体缓存 |
+| Android | 主菜单 → 我的 → 媒体缓存 |
 
 While signed in, you can check and clear your local cache even if your community turns off media storage. Clearing it also removes temporary previews left after an unexpected shutdown. It keeps your saved channel files, server messages and other accounts’ caches intact. An open video can keep playing until you close the viewer.
 
@@ -54,9 +56,9 @@ A text forum lists posts. Select **发布帖子**, add a title, optional tags an
 
 ## Read and manage shared pins
 
-On Windows and Mac, select the pinned preview above the messages to jump to the original. Use the arrow beside it to cycle through pins. Open **频道置顶** with the pin icon to see the whole list. Anyone who can read the channel sees the same pins. Members with permission can pin and unpin messages. Each room holds up to 12 pinned messages.
+On Windows and Mac, select the pinned preview above the messages to jump to the original. Use the arrow beside it to cycle through pins. Select the chat title and choose **频道置顶** for all pins. When a pin is visible, use the megaphone to read the announcement. Anyone who can read the channel sees the same pins. Members with permission can pin and unpin messages. Each room holds up to 12 pinned messages.
 
-![Channel view with an announcement, shared pin and voice participants](../../site/assets/desktop.png)
+![Two-column desktop layout with the shared pin below the title and the active speaker at bottom left](../../site/assets/desktop.png)
 
 ## Find a missing composer
 

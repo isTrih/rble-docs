@@ -22,12 +22,12 @@ Use 3 to 32 characters for the username. Common Chinese characters, English lett
 
 ## Start a call
 
-Select **加入语音** (**连接语音** on Android) to join the default room. Your microphone starts muted. When ready, select the microphone to talk. For the call bar, audio output and background settings, see [mobile calls and the lock screen](doc:mobile).
+To join the default room, select **加入默认语音** at the bottom left on desktop or under your avatar on iPhone. On Android tap the headphones at the top right of the chat list. The microphone starts muted. Tap the mic when you are ready to talk. See [mobile calls and the lock screen](doc:mobile) for devices and background settings.
 
-Select a channel to check messages, announcements and people in voice. Double-click an available voice room to move your call. Your mic and speaker choices stay in place. Section headings only group rooms. Each account can join one voice channel per server. Joining from another device ends the previous voice connection.
+Select a channel for messages and its title for announcements and voice participants. Double-click a voice room to move your call. Your mic and speaker choices stay in place. Section headings group rooms. One account can join one voice room per server. Confirming a handoff ends the previous voice connection.
 
 ## Chat and leave
 
 In the main channel and rooms with text enabled, you can [send messages, reply and see pins](doc:chat). Voice-only rooms have no message box.
 
-Select the red phone **离开语音** to end the call. Closing the main window may leave voice connected in the tray. On a shared computer, also select **退出登录** at the lower left.
+Select the red phone **离开语音** to end the call. Closing the main window may leave voice connected in the tray. On a shared computer, also select **退出登录** from the top-left menu.

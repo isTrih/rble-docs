@@ -1,11 +1,11 @@
 # Server files and channel folders
 
-Open the folder icon in the channel list to find maps, match recordings or configuration files. You can browse accessible folders before joining voice.
+Open the top-left menu of the chat list (your avatar on iPhone). Choose **服务器文件** to find maps, match recordings or configuration files. You can browse accessible folders before joining voice.
 
 ## Find the right folder
 
 - Open **服务器文件** at server level for a list of accessible channels and file counts. Select a folder to open it.
-- The folder button in a channel opens the channel currently in view. If you talk in A and browse B, it opens B.
+- Select the chat title on desktop or Android, or the top-right More menu on iPhone. Choose **频道文件**. If you talk in A while reading B, this opens B’s folder.
 - Use the back arrow for all channels. Private conversations use [message attachments](doc:im) and have no shared folder.
 
 ## Upload and download

@@ -200,11 +200,11 @@ ${modal}
       <section class="walk"><div class="wrap">
         <div class="context"><h2>${t('从会话开始','Start with a conversation')}</h2>
           <p>${t('在电脑或 iPhone 上打开 Rble，点登录页的耳机，录 3 秒听听自己的声音。试音只在本机回放。','On desktop or iPhone, select the headphones on the sign-in screen. Record three seconds to hear how you sound. The recording stays on your device.')}</p>
-          <p>${t('登录后，选择「未读」查看错过的消息。桌面端单击打开会话，双击语音频道加入通话。去其他频道发消息时，通话会留在原频道。','After signing in, choose Unread to catch up. On desktop, click to read a chat or double-click a voice channel to join a call. Send a message elsewhere without leaving the call.')}</p>
+          <p>${t('电脑上点搜索框，选「未读」找错过的消息。单击看聊天，点标题看成员，双击频道加入语音。切到别处发消息，通话仍留在原频道。','On desktop, click Search and choose Unread to catch up. Click a conversation to read it, select its title for members or double-click to join voice. Chat elsewhere without leaving your call.')}</p>
           ${article('connect',t('登录并加入语音','Sign in and join voice')+icon('arrow-right'),'text-link')}
         </div>
-        <figure><img src="${base}desktop.png" alt="${t('Rble 桌面端的频道、通话成员与公共置顶消息','Rble desktop with channels, voice participants and pinned messages')}" width="${imageWidth}" height="${imageHeight}">
-          <figcaption>${t('桌面开发版 · 示例数据','Desktop development build · Example data')} · ${article('license','OpenMoji &amp; Lucide')}</figcaption>
+        <figure><img src="${base}desktop.png" alt="${t('Rble 桌面双栏会话、当前说话人和公共置顶消息','Rble desktop showing two columns, the active speaker and a pinned message')}" width="${imageWidth}" height="${imageHeight}">
+          <figcaption>${t('桌面预览版 · 示例数据','Desktop preview · Example data')} · ${article('license','OpenMoji &amp; Lucide')}</figcaption>
         </figure>
       </div></section>
       <section class="paths wrap"><h2>${t('使用指南','User guide')}</h2>

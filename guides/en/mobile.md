@@ -6,15 +6,15 @@ A short tone plays when another person joins your current call. Joining, switchi
 
 ## Join a channel
 
-Sign in to see rooms, announcements and voice participants. Tap once to browse [messages or topics](doc:chat). Long-press for details. Double-tap a voice room or use the headphones button to move your call with the same mic and speaker settings. **加入语音** (**连接语音** on Android) joins your default voice room. Section headings are for navigation only. Joining from another device ends the previous voice connection for that account.
+Tap a chat for [messages or topics](doc:chat). Tap its title or long-press the list entry to see details. Double-tap a voice room or use its headphones button to join. For the default room, use **加入默认语音** under your avatar on iPhone or the headphones above the chat list on Android. Headings group rooms. Each account can talk on one device at a time. Confirming a handoff ends the previous call.
 
-The call bar shows the channel, participant count and join time. The mic controls what others hear from you. The speaker controls what you hear from them. Tap a member to adjust just that voice. Switching apps releases push-to-talk.
+On iPhone, tap the green waveform next to Back for call controls. Use the top-right microphone to mute or unmute. Joining leaves the conversation and composer in place. Go back to the chat list for the floating call window. On Android use the bottom call bar. Both clients show the room, participant count and join time. The mic controls what others hear from you. The speaker controls what you hear. Switching apps releases push-to-talk.
 
-Operators can open [Management](doc:admin) from the shield in the channel header. Update older test builds first.
+Open the top-left avatar or menu in the chat list and select [Management](doc:admin) if your account has permission.
 
 ## Switch your iPhone speaker or headset
 
-Expand the call bar and tap **通话设备** (call device) to choose **扬声器** (speaker), **听筒** (earpiece) or a connected headset. Automatic selection prefers a headset. When no headset is connected, change **无耳机时首选** in voice settings, even during a call. The speaker icon only toggles listening.
+Tap the green waveform or the floating call window in the chat list. Open **通话设备** (call device) and select **扬声器** (speaker), **听筒** (earpiece) or a connected headset. Automatic selection prefers a headset. When no headset is connected, change **无耳机时首选** in voice settings, even during a call. The speaker icon only toggles listening.
 
 From build 18, listening on the phone speaker with the microphone off uses media playback where possible. Turning on the mic switches the phone microphone and speaker together. Use the volume buttons to adjust playback.
 
@@ -28,7 +28,7 @@ Disconnecting a headset pauses playback and mutes your mic. When it is safe to l
 
 Open **语音设置** and enable **锁屏与灵动岛显示通话**. Allow Live Activities in the system settings for Rble. The Lock Screen and expanded Dynamic Island show the channel, headcount and join time. Turn off that display to keep the channel name private while staying in the call.
 
-Open the call bar and select **画中画** (Picture in Picture) when available. Under **语音设置**, turn on **切到后台时使用画中画** to request automatic PiP. iOS controls its availability. Live Activities handle the lock screen and Dynamic Island separately.
+Open the call controls and select **画中画** (Picture in Picture) when available. Under **语音设置**, turn on **切到后台时使用画中画** to request automatic PiP. iOS controls its availability. Live Activities handle the lock screen and Dynamic Island separately.
 
 Leave listening on to hear teammates in the background. You can mute your microphone. If you turn off both directions, iOS may suspend the app. After a long suspension or network change, Rble tries to return to your previous channel.
 
@@ -40,7 +40,7 @@ Android 10 and 11 let you switch between the speaker and the earpiece, wired or 
 
 On Android 13 or later, allow notifications when you first join voice. The call notification shows the channel, headcount and elapsed time. Use it to mute or leave. Return to the app to turn on the microphone.
 
-On supported devices, open **我的** and enable **通话时自动画中画**. The system window shows only the call summary. Return to Rble for messages.
+On supported devices, open **主菜单 → 我的** and enable **通话时自动画中画**. The system window shows only the call summary. Return to Rble for messages.
 
 The app preview is visible by default. On Android 10 through 12L, hiding the preview also blocks screenshots. On Android 13 and later you can hide the preview independently.
 
@@ -68,4 +68,4 @@ Install a Rble 0.2.0 beta containing the watch app in TestFlight on iPhone. Chec
 2. Select **加入语音**. Allow microphone access and unmute to speak. With access denied you can listen only. The call shows participant count, elapsed time and transport.
 3. If the phone is already in a call, confirm **接手通话** to transfer it to the watch. Reading and sending text leave phone audio connected. To change rooms on the watch, end the current call first.
 
-The watch uses the system calling service. Availability varies by device, region and network. If a call fails or audio stops after switching routes, use the phone for voice and include your watch model, OS version, headset and network type in the report.
+The watch uses the system calling service. Availability varies by device, region and network. If the system declines a call, you can still send and receive messages on the watch. Use the phone for voice and report the error number if shown, watch model, OS version, headset and network type.

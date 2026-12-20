@@ -26,7 +26,7 @@ md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
 md.renderer.rules.table_open = () => '<div class="table-scroll"><table>'
 md.renderer.rules.table_close = () => '</table></div>\n'
 // Only publish reviewed, local client examples. Markdown cannot request external images.
-export const screenshots = ['desktop.png','login.png','sound-check.png','manager.png','forum.png',
+export const screenshots = ['desktop.png','desktop-info.png','login.png','sound-check.png','manager.png','forum.png',
   'desktop-members.png', 'desktop-permissions.png', 'reset.png', 'reset-confirm.png']
 md.renderer.rules.image = (tokens,i) => {
   const src = tokens[i].attrGet('src')

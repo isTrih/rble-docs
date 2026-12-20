@@ -46,4 +46,6 @@ Apple 允许在等待审核时创建公开链接。群组有获批并开始分�
 
 `RbleWatch` 目标随 `Rble` 构建。应用标识为 `com.chaozj.rble.watchkitapp`。手表使用自己的钥匙串、URLSession 和 Network.framework，语音编解码、抖动缓冲和协议由 `rble-core` 的 `voice-codec` 功能提供。手表用 `platform=watchos` 创建独立设备会话，向 `POST /api/v1/voice/tickets` 提交频道实例 `instance`。收到 `voice_in_use` 时先征求用户确认，再以 `takeover=true` 重试。
 
+从构建 22 起，手表使用 LiveCommunicationKit 管理外呼，并在手表应用中声明 `audio` 和 `voip`。等系统接受外呼并激活音频后，才建立音频图和语音连接。若系统拒绝或超时，保留消息浏览和发送功能，通话失败时根据错误提示排查。模拟器不能验证设备所在地区能否使用系统通话服务。
+
 归档还需要 `arm64_32` 真机切片。运行 `rustup toolchain install nightly-2026-10-15 --profile minimal --component rust-src`，只为该架构从源码构建标准库。其余目标继续使用稳定工具链。请在配对真机上验证蜂窝接听、蓝牙双向、来电中断与熄屏恢复。

@@ -6,7 +6,7 @@ Allow notifications for Rble in desktop or phone settings. While connected, a me
 
 ## Pick a recipient
 
-Use the mention button or type `@`, then filter by nickname or member number. Select a result before sending. Use the number to tell identical names apart. Typing a nickname alone does not select an account.
+Open `+` on desktop or `Aa` on mobile to find the mention button. You can also type `@` directly. Filter by nickname or member number. Select a result before sending. Use the number to tell identical names apart. Typing a nickname alone does not select an account.
 
 Results respect channel access. Mentioning a role or everyone requires [group mention permission](doc:roles). People who cannot read the channel do not receive alerts for it.
 

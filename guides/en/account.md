@@ -1,6 +1,6 @@
 # Profile, cosmetics and devices
 
-After signing in, hover over the icons at the lower left of the main window to see their names. Each community manages its own accounts and cosmetics. Check the address before switching servers.
+Open the top-left menu in the desktop chat list and choose **个人资料** (Profile), **装扮** (Cosmetics) or **登录设备** (Devices). On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics. Check the address before switching servers.
 
 ## Change your nickname and bio
 
@@ -16,7 +16,7 @@ If the list is empty, try **刷新** and ask an administrator to check your gran
 
 Enable **保持登录** on a personal computer. Rble will try to restore your session the next time you open the app. Sign in with your credentials again if the session has expired.
 
-If you lose a device, open **登录设备**, find it and select **移除**. Confirm to sign it out and end its voice connection. To sign out here, choose **退出登录** by your own nickname.
+If you lose a device, open **登录设备**, find it and select **移除**. Confirm to sign it out and end its voice connection. To sign out here, choose **退出登录** from the main menu.
 
 ## Reset a forgotten password
 

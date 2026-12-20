@@ -9,7 +9,7 @@ Desktop, iOS and Android share protocols, networking and audio processing. Deskt
 | Windows 10 22H2+ x64 | Slint, wgpu DX12 | First desktop release |
 | macOS 26+ | Slint, wgpu Metal | First desktop release |
 | iOS 26+ | SwiftUI | [iPhone beta](doc:downloads) |
-| watchOS 26+ | SwiftUI, CallKit | [Install with iPhone and sign in independently](doc:ios) |
+| watchOS 26+ | SwiftUI, LiveCommunicationKit | [Install with iPhone and sign in independently](doc:ios) |
 | Android 10+ arm64-v8a | Kotlin, Compose | [Android APK](doc:downloads) |
 
 `rble-core` uses rustls, Tokio, Opus, CPAL and SQLite. Release apps link independent UI and protocol implementations. Store credentials in the system vault and scope installation identifiers by server. Scope volume preferences by listener account and stable member ID as well.

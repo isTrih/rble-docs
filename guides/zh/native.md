@@ -9,7 +9,7 @@
 | Windows 10 22H2+ x64 | Slint、wgpu DX12 | 首版桌面端 |
 | macOS 26+ | Slint、wgpu Metal | 首版桌面端 |
 | iOS 26+ | SwiftUI | [iPhone 测试版](doc:downloads) |
-| watchOS 26+ | SwiftUI、CallKit | [随 iPhone 安装，独立登录](doc:ios) |
+| watchOS 26+ | SwiftUI、LiveCommunicationKit | [随 iPhone 安装，独立登录](doc:ios) |
 | Android 10+ arm64-v8a | Kotlin、Compose | [Android 安装包](doc:downloads) |
 
 `rble-core` 使用 rustls、Tokio、Opus、CPAL 和 SQLite。发布端只编入自己的 UI 和协议实现。凭据写入系统安全存储，安装标识按服务器分离，用户响度偏好再按当前账号和稳定成员 ID 隔离。

@@ -1,8 +1,8 @@
 # Manage a community
 
-Select **管理中心** (Management) above the desktop channel list or tap the shield in the channel header on your phone. On iPhone you can also select your avatar. On Android open **我的** (Me). Each account sees the tools its roles allow.
+Open the top-left menu in the chat list on Windows, Mac or Android. On iPhone, tap your avatar instead. Select **管理中心** (Management). You only see tools your account can use.
 
-In a compact desktop window, use the shield by the server name. In **成员管理**, verify the member number and select **全服禁麦** to block speaking on all channels and devices. Listening stays available. **解除禁麦** lifts the restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
+In **成员管理**, verify the member number and select **全服禁麦** to block speaking on all channels and devices. Listening stays available. **解除禁麦** lifts the restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
 
 ## Find the right tool
 
@@ -18,7 +18,7 @@ Starting with desktop preview 11, Windows and Mac open a separate management win
 | Reset a password, sign someone out, disable or enable an account | Confirm the target on the member page. Deliver the one-time reset code privately. |
 | Invite a member | Open **邀请码**, set a lifetime and use count, then share the invitation privately. You can revoke it early. |
 | Delegate tasks | Create a role in **角色与权限** and assign it on the member page. Use **权限覆写** for individual channel rules. |
-| Set the default voice room, groups and announcements | Open **频道与论坛**. Headings organize the list. Forums only carry text and attachments. |
+| Set the default voice room, groups and announcements | Open **频道与论坛**. Use a single emoji for the channel icon or leave it blank. Headings organize the list. Forums only carry text and attachments. |
 | Grant a badge or title | In **装扮库**, provide a still and optional animation. Grant, expire or revoke it on the member page. |
 | Set a theme or welcome message | Open [Client configuration](doc:config-cloud), add a rule and preview it before publishing. Set an end time or restore an earlier revision. |
 | Announce an update | Open [版本分发](doc:release), preview the signed manifest for a channel and confirm. |
@@ -58,7 +58,7 @@ Online clients refresh when an existing role changes. Assigning or removing a ro
 
 ## Install a plugin or authorize a bot
 
-Account schema 15 adds extension management through the desktop shield, the mobile management center and the browser console. Viewing, editing and revoking require the relevant [permissions](doc:roles). Extra capabilities require their own underlying rights.
+Account schema 15 adds extension management through the desktop management window, the mobile management center and the browser console. Viewing, editing and revoking require the relevant [permissions](doc:roles). Extra capabilities require their own underlying rights.
 
 - Use [Wasm plugins](doc:wasm) for local level rules or moderation. Select a trusted module, check the digest and grants, and test in one channel first. Disable it if it fails.
 - Use [external bots](doc:bots) for match results and notifications. Grant only required channels, events and posting rights. The new credential is available once. Rotate it if lost.

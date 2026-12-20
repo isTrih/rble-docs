@@ -7,15 +7,15 @@ For [iPhone, Apple Watch and Android installation](doc:downloads), start with do
 ## Make your first call on desktop
 
 1. [Download and install](doc:downloads) the Windows or Mac app. Check the server field when you open it.
-2. Select the headphones at the top right of the sign-in window. Record three seconds and listen back. After you [register or sign in](doc:connect), select **加入语音** in the lobby.
+2. Select the headphones on the sign-in screen. Record three seconds and listen back. After you [register or sign in](doc:connect), choose **加入默认语音** at the bottom left or double-click a voice channel.
 3. Select the microphone to speak. To use a key while gaming, [set up push to talk](doc:talk).
 
 ## During a call
 
 - **Switch channels.** Select a channel on the left to browse. Double-click to move voice. Your mic and speaker settings follow you. Headings group channels and cannot be joined.
-- **Turn down one person.** Select their name on the right and drag the volume slider. Only your playback changes.
-- **Find the next game time.** Select the pin at the top of the channel to see [shared pins](doc:chat). Hover over a message and select **引用回复** to reply.
-- **Change your nickname or badge.** Use the lower-left controls to [edit your profile](doc:account) and manage cosmetics. You can also sign an old device out from the devices panel.
+- To **turn down one person**, open the chat title, select a name under **语音成员** and drag the volume slider. Only your playback changes.
+- To **find the next game time**, click the [pinned preview](doc:chat) at the top of the chat. Right-click the original and choose **回复** to reply.
+- To **change your nickname or badge**, use **个人资料** or **装扮** in the top-left menu. Select **登录设备** in the same menu to [sign out an old device](doc:account).
 
 ## Get help
 

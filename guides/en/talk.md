@@ -4,13 +4,15 @@ During a call, the lower-left microphone controls whether others can hear you. T
 
 ## Choose devices and adjust volume
 
-Open **音频与显示** (audio and display) at the lower left. Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
+Open **音频与显示** (audio and display) in the top-left menu. Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
 
-If only one teammate is too quiet or too loud, select their name in the right-hand member list and drag the volume slider. The new server balances speech levels for compatible senders. `100%` applies no further change, `0%` silences that person locally and `200%` is the maximum. This setting leaves their microphone untouched.
+If only one teammate is too quiet or too loud, open the chat title, select their name under **语音成员** and drag the volume slider. The new server balances speech levels for compatible senders. `100%` applies no further change, `0%` silences that person locally and `200%` is the maximum. This setting leaves their microphone untouched.
+
+![Open the chat title for channel details and select a teammate in the voice list](../../site/assets/desktop-info.png)
 
 ## Use global push to talk
 
-1. [Join a channel](doc:connect) by selecting **加入语音** in the lobby.
+1. [Join a channel](doc:connect) by selecting **加入默认语音** or double-clicking a voice channel.
 2. Open **音频与显示** and enable **全局按住说话**. The default key is `F8`.
 3. Return to the channel and unmute. Hold `F8` or the on-screen **按住说话** button while speaking. Release it to stop sending. The global key works while your game has focus.
 
@@ -22,6 +24,6 @@ Enable **背景降噪** for steady noise from fans or air conditioning. If other
 
 ## Game mode and the floating window
 
-Windows detects full-screen games. You can also enable **游戏模式** manually to reduce animated updates. Use **语音悬浮窗** to see who is speaking and switch your mic or speaker from a small window. Closing the floating window keeps the call active.
+Windows detects full-screen games. You can also enable **游戏模式** manually to reduce animated updates. Select the overlapping windows icon on the call bar for a small window showing who is speaking, the mic and speaker controls. Closing it keeps the call active. Use the icon again to reopen it.
 
 Select **显示 Rble** in the system tray or Mac menu bar to restore the main window. To disconnect, select **离开语音** or **退出 Rble**. See [common problems](doc:help) for sound that keeps cutting out.

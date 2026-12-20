@@ -46,4 +46,6 @@ Apple lets you create a public link while review is pending. Once the group has 
 
 The `Rble` scheme embeds `RbleWatch` with the identifier `com.chaozj.rble.watchkitapp`. It uses its own Keychain, URLSession and Network.framework. The `voice-codec` feature of `rble-core` provides the protocol, codecs and jitter buffer. The watch creates a separate device session with `platform=watchos`, then sends the channel `instance` to `POST /api/v1/voice/tickets`. On `voice_in_use`, ask the user before retrying with `takeover=true`.
 
+Starting with build 22, the watch manages outgoing calls with LiveCommunicationKit. The watch app declares both `audio` and `voip`. It creates the audio graph and opens the voice connection once the system accepts the outgoing action and activates audio. A timeout or system refusal leaves messaging available. Simulator results cannot establish availability in a given region.
+
 Archives require an `arm64_32` slice. Run `rustup toolchain install nightly-2026-10-15 --profile minimal --component rust-src` to build the standard library for that architecture only. Other targets use the stable toolchain. Verify cellular calls, two-way Bluetooth audio, interruptions and wrist-down recovery on real hardware.
