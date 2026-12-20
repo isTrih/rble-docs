@@ -4,15 +4,15 @@
 
 ## Check sound before sign-in
 
-Check the server address. The default is `chat.trih.top`. For another community, enter a hostname or IP without a scheme, path or port. The certificate must cover that address. On Android build 11, skip to **Register and sign in**.
+Check the server address. The default is `chat.trih.top`. For another community, enter a hostname or IP without a scheme, path or port. The certificate must cover that address.
 
-1. On the sign-in screen, select the headphones to open **连接与声音** (connection and sound). Look in the upper left on iPhone or the upper right on Windows and Mac.
+1. On the sign-in screen, select the headphones to open **连接与声音** (connection and sound). Look in the upper left on iPhone and Android, or the upper right on Windows and Mac. On Android build 11 or earlier, [update first](doc:downloads).
 2. Choose **检测连接** to check the account service, voice handshake and UDP round trip. This check does not sign you in or interrupt another device’s call.
 3. Put on headphones and select **录 3 秒并回放**. Allow microphone access, speak normally and listen to the replay. Try again with noise suppression off. The sample stays in local memory and is cleared after playback or cancellation.
 
 ![Sign-in screen with headphones at the top right and registration on the right](../../site/assets/login.png) ![Sound check with the connection test at the top and the three-second recording button at the bottom](../../site/assets/sound-check.png)
 
-The screenshots show the desktop app. The test uses your system defaults. On desktop, you can [select different devices for calls](doc:talk). On iPhone, check **通话输出** under **语音设置** during a call. See [common problems](doc:help) if a connection check fails.
+The desktop app shown above uses your system defaults for the test. Android shows the output reported by the system when playback starts. Switching apps stops the Android test. On desktop, you can [select different devices for calls](doc:talk). On iPhone, check **通话输出** under **语音设置** during a call. See [common problems](doc:help) if a connection check fails.
 
 ## Register and sign in
 
@@ -22,7 +22,7 @@ Use 3 to 32 characters for the username. Common Chinese characters, English lett
 
 ## Start a call
 
-Select **加入语音** to join the default room. Your microphone starts muted. When ready, select the microphone to talk. For the call bar, audio output and background settings, see [mobile calls and the lock screen](doc:mobile).
+Select **加入语音** (**连接语音** on Android) to join the default room. Your microphone starts muted. When ready, select the microphone to talk. For the call bar, audio output and background settings, see [mobile calls and the lock screen](doc:mobile).
 
 Select a channel to check messages, announcements and people in voice. Double-click an available voice room to move your call. Your mic and speaker choices stay in place. Section headings only group rooms. Each account can join one voice channel per server. Joining from another device ends the previous voice connection.
 

@@ -4,7 +4,7 @@ Use the signed APK on Android 14+ ARM64 phones. On iPhone, use a TestFlight invi
 
 ## Join a channel
 
-Sign in to see rooms, announcements and voice participants. Tap once to browse [messages or topics](doc:chat). Long-press for details. Double-tap a voice room or use the headphones button to move your call with the same mic and speaker settings. **加入语音** joins your default voice room. Section headings are for navigation only. Joining from another device ends the previous voice connection for that account.
+Sign in to see rooms, announcements and voice participants. Tap once to browse [messages or topics](doc:chat). Long-press for details. Double-tap a voice room or use the headphones button to move your call with the same mic and speaker settings. **加入语音** (**连接语音** on Android) joins your default voice room. Section headings are for navigation only. Joining from another device ends the previous voice connection for that account.
 
 The call bar shows the channel, participant count and join time. The mic controls what others hear from you. The speaker controls what you hear from them. Tap a member to adjust just that voice. Switching apps releases push-to-talk.
 
@@ -19,6 +19,8 @@ Open the call bar and select **画中画** (Picture in Picture) when available. 
 Leave listening on to hear teammates in the background. You can mute your microphone. If you turn off both directions, iOS may suspend the app. After a long suspension or network change, Rble tries to return to your previous channel.
 
 ## Android Picture in Picture and call notifications
+
+Tap the device name on the call bar to switch between the speaker, earpiece and connected headsets. A check mark shows the output reported by Android. If the sound comes from a different device, check your connections and compare with the [local sound check](doc:connect) next time you sign in.
 
 On a 64-bit ARM device running Android 14 or newer, allow notifications when you join. The call notification shows the channel, headcount and elapsed time. Use it to mute or leave. Return to the app to turn on the microphone.
 

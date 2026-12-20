@@ -2,7 +2,7 @@
 
 Use the buttons above for Windows, Mac or Android. Windows and Mac also offer a mirror and a GitHub link. If the mirror reports too many requests (HTTP 429), choose **Direct from Rble**. On iPhone, install through a TestFlight invitation. To join a community, you’ll need its server address and an account or registration code.
 
-Desktop preview 10 and Android build 11 update the password hints. The default server accepts 8 to 128 characters for registration, changes and resets. Existing passwords still work. Older community servers may still require at least 12 characters.
+The default server accepts 8 to 128 characters for registration, changes and resets. Existing passwords still work. Older community servers may still require at least 12 characters.
 
 The local photo and video cache has no fixed size limit. Even after a restart, you can reuse cached media when you sign back into the same account and server and still have access. You can [check usage or clear the cache](doc:chat).
 
@@ -28,10 +28,10 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 ## Install on Android
 
-Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-11-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK** on an ARM64 phone running Android 14 or later. Match `Rble-0.1.0-12-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
-2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled.
+2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled. Before signing in, use the headphones in the upper left to [test your connection and sound](doc:connect). The information button in the upper right opens **关于 Rble**, including the [privacy guide](doc:privacy).
 3. Future versions with the same signature can update this installation in place. The internal test build has its own app ID and data. Sign in again when you switch to the public app.
 
 ## Verify your download
