@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {pages,byId,base,canonical,repo,docs,url,groups,snapshot} from './catalog.mjs'
 import {root,escape as esc} from './content.mjs'
-import {clients,release,version,build} from './downloads.mjs'
+import {clients,release,version,build,testFlight} from './downloads.mjs'
 
 const icons = new Map()
 function icon(name) {
@@ -135,9 +135,11 @@ ${modal}
         </section>`
       }).join('')}
       <section class="package" aria-label="iPhone">
-        <strong>iPhone · iOS 26+</strong>
-        <div class="package-meta">${t('通过 TestFlight 邀请安装。本次测试不在法国提供。','A TestFlight invitation is required. This beta is not offered in France.')}</div>
-        <div class="actions"><a href="${iphoneGuide}">${t('查看 iPhone 安装步骤','View iPhone installation steps')}${icon('arrow-down')}</a></div>
+        <strong>iPhone · TestFlight</strong>
+        <div class="package-meta">${t('请核对可安装的构建号。0.2.0（22）要求 iOS 26，0.2.0（28）起支持 iOS 18。本次测试不在法国提供。','Check the build offered in TestFlight. Version 0.2.0 (22) requires iOS 26. Build 28 and later support iOS 18. This beta is not offered in France.')}</div>
+        <div class="actions">
+          <a href="${testFlight}" class="primary-button" rel="noreferrer">${t('加入 TestFlight 公开测试','Join the TestFlight beta')}${icon('arrow-up-right')}</a>
+          <a href="${iphoneGuide}">${t('查看 iPhone 安装步骤','View iPhone installation steps')}${icon('arrow-down')}</a></div>
       </section>
       <section class="package" aria-label="Apple Watch">
         <strong>Apple Watch · watchOS 26+</strong>

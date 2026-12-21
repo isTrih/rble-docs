@@ -4,7 +4,7 @@ import {join,resolve} from 'node:path'
 import Ajv from 'ajv/dist/2020.js'
 import {pages,base,url,canonical,snapshot,languages} from './catalog.mjs'
 import {content,root} from './content.mjs'
-import {clients,release,tag,version,build} from './downloads.mjs'
+import {clients,release,tag,version,build,testFlight} from './downloads.mjs'
 
 const read=file=>readFileSync(join(root,file),'utf8')
 const dist=file=>read('dist/'+file)
@@ -91,7 +91,13 @@ for(const lang of languages){
       assert(html.includes('href="'+(id?'':url(lang,'downloads'))+'#s6"'),path)
       assert.match(sections[7].name,/Apple Watch/)
       assert(html.includes('href="'+(id?'':url(lang,'downloads'))+'#s7"'),path)
-      if(id==='downloads')assert(html.includes('Apple Watch · watchOS 26+'),path)
+      if(id==='downloads'){
+        assert(html.includes('Apple Watch · watchOS 26+'),path)
+        assert(html.includes('iPhone · TestFlight') && html.includes('iOS 18'),path)
+        assert.match(testFlight,/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/)
+        assert(html.includes('href="'+testFlight+'" class="primary-button" rel="noreferrer"'),path)
+        assert(sections[6].text.includes('iOS 18'),path)
+      }
       if(id==='downloads')assert(sections[6].text.includes(lang==='zh'?'本次测试不在法国提供':'This beta is not offered in France'))
       for(const c of clients){
         assert.match(c.sha256,/^[0-9a-f]{64}$/)

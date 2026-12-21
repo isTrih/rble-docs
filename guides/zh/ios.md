@@ -1,4 +1,4 @@
-# iOS 26 客户端
+# iPhone 客户端
 
 iOS 使用 SwiftUI 与 AVAudioSession，通过 C ABI 连接[共享内核](doc:native)。应用标识为 `com.chaozj.rble`。工程与保留的 macOS 参考工程分开。
 
@@ -6,7 +6,7 @@ iOS 使用 SwiftUI 与 AVAudioSession，通过 C ABI 连接[共享内核](doc:na
 
 ## 构建模拟器版本
 
-使用 Xcode 27 和 iOS 27 SDK 构建，应用和实时活动扩展仍支持 iOS 26 起的系统。在 Apple Silicon Mac 上安装 CMake、Bun 和稳定 Rust 工具链。若装有多套 Xcode，可在当前终端设置 `DEVELOPER_DIR` 选择 27 版。在 `rble` 根目录执行以下命令，构建阶段会为所选平台编译 Rust 静态库。
+使用 Xcode 27 和 iOS 27 SDK 构建，主程序、Rust 音频库和实时活动扩展以 iOS 18.0 为最低版本。手表仍要求 watchOS 26。在 Apple Silicon Mac 上安装 CMake、Bun 和稳定 Rust 工具链。若装有多套 Xcode，可在当前终端设置 `DEVELOPER_DIR` 选择 27 版。在 `rble` 根目录执行以下命令，构建阶段会为所选平台编译 Rust 静态库。
 
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-watchos aarch64-apple-watchos-sim --toolchain stable
@@ -16,6 +16,8 @@ xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
 ```
 
 模拟器可验证登录、频道状态、富文本、引用和退出。不要用模拟器推断蓝牙采集延迟或后台音频稳定性。
+
+iOS 18 通过 AVFoundation 的队列回调逐帧压缩视频，iOS 26 起使用异步读写接口。两条路径共用尺寸、帧率、码率上限及音频和封面处理逻辑。测试时发送一段有声视频，确认画面方向、音轨、封面和时长。
 
 ## 检查真机音频
 
@@ -38,7 +40,7 @@ xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
 
 在 Apple 团队下核对 App 记录、标识、签名能力和构建号。Release 构建需要 cargo-about 及锁定的依赖。用 Xcode Archive 归档，验证隐私说明与第三方声明，上传 App Store Connect。
 
-内部测试与外部测试分别核对。外测需要选择允许外部分发的构建，分配给对应群组并完成 Apple 要求的 Beta 版 App 审核。审核用登录信息仅填入 Apple 的专用字段。测试说明应清楚区分安装邀请与社区账号。
+当前版本固定为 `0.2.0`，发版时同步递增手机、实时活动和手表的构建号。关闭自动改号和「仅限内部测试」。内部测试与外部测试分别核对。外测需要选择允许外部分发的构建，分配给对应群组并完成 Apple 要求的 Beta 版 App 审核。审核用登录信息仅填入 Apple 的专用字段。测试说明应清楚区分安装邀请与社区账号。
 
 Apple 允许在等待审核时创建公开链接。群组有获批并开始分发的构建后，再从未登录 App Store Connect 的设备打开邀请页，确认显示 Rble 且可以加入。具体步骤见 [Apple 外测指南](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/)。
 

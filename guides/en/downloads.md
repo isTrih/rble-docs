@@ -70,9 +70,9 @@ There is no browser client. For background calls, lock screen settings and beta 
 
 ## Install on iPhone with TestFlight
 
-Use an iPhone running iOS 26 or later. This beta is not offered in France. Read [privacy and data use](doc:privacy) before joining.
+Rble 0.2.0 (28) and later run on iOS 18 or newer. If TestFlight still shows build 22, that build requires iOS 26. This beta is not offered in France. Read [privacy and data use](doc:privacy) before joining.
 
-1. Install Apple’s [TestFlight](https://testflight.apple.com/) from the App Store. On the same iPhone, open your Rble invitation and tap **View in TestFlight**.
+1. Install Apple’s [TestFlight](https://testflight.apple.com/) from the App Store. On the same iPhone, tap **Join the TestFlight beta** above, then **View in TestFlight**.
 2. Check that the app is Rble. Tap **Accept** the first time, then **Install**. TestFlight also provides updates.
 3. Open Rble and tap the headphones in the upper left of the sign-in screen. You can [check the connection and test your microphone](doc:connect) before signing in. The interface is in Simplified Chinese.
 4. Sign in with an existing community account or ask the community operator for a registration code. The TestFlight invitation only provides access to the app.
@@ -81,4 +81,4 @@ If Apple says the beta isn’t accepting new testers, try the same link again wh
 
 ## Install on Apple Watch
 
-Use watchOS 26 or later. In TestFlight on iPhone select a 0.2.0 build containing the Apple Watch app. If it does not install automatically, open the Watch app on iPhone, find Rble and tap **Install**. Sign in on the watch to use [chats and voice](doc:mobile) over Wi-Fi or an active cellular plan. The watch uses the same invitation and regional scope as the iPhone beta.
+Use watchOS 26 or later. Pairing or updating to watchOS 26 requires a compatible iPhone with iOS 26 or later. In TestFlight on iPhone select a 0.2.0 build containing the Apple Watch app. If it does not install automatically, open the Watch app on iPhone, find Rble and tap **Install**. Sign in on the watch to use [chats and voice](doc:mobile) over Wi-Fi or an active cellular plan. The watch uses the same invitation and regional scope as the iPhone beta.

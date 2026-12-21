@@ -1,6 +1,6 @@
 # Calls and the lock screen
 
-Use the signed APK on Android 10 or later with a 64-bit ARM operating system. On iPhone, use a TestFlight invitation with iOS 26 or later. See [downloads](doc:downloads) for both installation guides.
+Use the signed APK on Android 10 or later with a 64-bit ARM operating system. On iPhone, use a TestFlight invitation with iOS 18 or later. See [downloads](doc:downloads) for both installation guides.
 
 A short tone plays when another person joins your current call. Joining, switching rooms and loading the initial roster are silent. To turn it off, disable **同频道入场提示音** in the phone’s voice settings or **入场提示音** on desktop.
 

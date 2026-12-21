@@ -70,9 +70,9 @@ shasum -a 256 Rble-0.2.0-16-macos-arm64.pkg
 
 ## 通过 TestFlight 安装 iPhone 版
 
-请使用 iOS 26 或更高版本的 iPhone。本次测试不在法国提供。参加前请阅读[隐私与数据使用](doc:privacy)。
+Rble 0.2.0（28）起支持 iOS 18 或更高版本。若 TestFlight 暂时只显示构建 22，该构建仍需要 iOS 26。本次测试不在法国提供。参加前请阅读[隐私与数据使用](doc:privacy)。
 
-1. 从 App Store 安装 Apple 的 [TestFlight](https://testflight.apple.com/)。用这台 iPhone 打开收到的 Rble 测试邀请，点「在 TestFlight 中查看」。
+1. 从 App Store 安装 Apple 的 [TestFlight](https://testflight.apple.com/)。在这台 iPhone 上点本页上方的「加入 TestFlight 公开测试」，再选「在 TestFlight 中查看」。
 2. 核对应用名 Rble，首次参加时点「接受」，再点「安装」。后续版本可在 TestFlight 中更新。
 3. 打开 Rble，点登录页左上角的耳机。可以先[检测连接和试音](doc:connect)，无需登录。
 4. 已有社区账号可直接登录。新成员请向社区管理员领取注册邀请码。TestFlight 邀请只用于安装应用。
@@ -81,4 +81,4 @@ shasum -a 256 Rble-0.2.0-16-macos-arm64.pkg
 
 ## 安装 Apple Watch 版
 
-需要 watchOS 26 或更高版本。在 iPhone 的 TestFlight 中选择包含 Apple Watch App 的 0.2.0 构建。若手表没有自动安装，在 iPhone 的 Watch App 中找到 Rble 并点「安装」。在手表上单独登录后，可通过 Wi-Fi 或已开通的蜂窝网络使用[会话和语音](doc:mobile)。手表使用与 iPhone 相同的测试邀请和地区范围。
+需要 watchOS 26 或更高版本。首次配对或更新至 watchOS 26 需要兼容的 iPhone 和 iOS 26 或更高版本。在 iPhone 的 TestFlight 中选择包含 Apple Watch App 的 0.2.0 构建。若手表没有自动安装，在 iPhone 的 Watch App 中找到 Rble 并点「安装」。在手表上单独登录后，可通过 Wi-Fi 或已开通的蜂窝网络使用[会话和语音](doc:mobile)。手表使用与 iPhone 相同的测试邀请和地区范围。

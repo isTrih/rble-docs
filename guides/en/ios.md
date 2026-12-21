@@ -1,4 +1,4 @@
-# iOS 26 client
+# iPhone client
 
 SwiftUI and AVAudioSession use a C ABI to reach the [shared core](doc:native). The app identifier is `com.chaozj.rble`. The iOS target is independent of the retained macOS reference project.
 
@@ -6,7 +6,7 @@ A dedicated WidgetKit extension displays [the call on the Lock Screen and Dynami
 
 ## Build for Simulator
 
-Use Xcode 27 and the iOS 27 SDK. The app and Live Activity extension still support iOS 26 and later. Install CMake, Bun and stable Rust on an Apple Silicon Mac. If you keep multiple Xcode versions, select Xcode 27 with `DEVELOPER_DIR` in the current shell. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.
+Use Xcode 27 and the iOS 27 SDK. The app, Rust audio library and Live Activity extension target iOS 18.0. The Watch app requires watchOS 26. Install CMake, Bun and stable Rust on an Apple Silicon Mac. If you keep multiple Xcode versions, select Xcode 27 with `DEVELOPER_DIR` in the current shell. Run these commands at the root of `rble`. An Xcode build phase compiles the Rust static library for the selected platform.
 
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim aarch64-apple-watchos aarch64-apple-watchos-sim --toolchain stable
@@ -16,6 +16,8 @@ xcodebuild -project clients/ios/Rble.xcodeproj -scheme Rble \
 ```
 
 Use Simulator for login, channel state, rich text, replies and logout. Bluetooth capture latency and background audio stability require hardware tests.
+
+On iOS 18, AVFoundation requests video and audio samples on separate queues. iOS 26 and later use asynchronous providers and receivers. Both paths use the same size, frame rate and bitrate limits. Send a clip with sound and verify orientation, audio, poster and duration.
 
 ## Check audio on a device
 
@@ -38,7 +40,7 @@ Use two distinct test accounts in a quiet, private space. Ask the other listener
 
 Check the Apple team’s app record, identifier, signing capabilities and build number. Release builds require cargo-about and the locked dependencies. Archive in Xcode, verify privacy declarations and third-party notices, then upload to App Store Connect.
 
-Check internal and external access separately. For external testing, assign an eligible build to the intended group and complete any required Beta App Review. Enter review credentials only in Apple’s dedicated sign-in fields. Explain how the installation invitation differs from a community account in the tester instructions.
+Keep the current release at `0.2.0` and increment the build number for all three targets together. Disable automatic renumbering and internal-only distribution. Check internal and external access separately. For external testing, assign an eligible build to the intended group and complete any required Beta App Review. Enter review credentials only in Apple’s dedicated sign-in fields. Explain how the installation invitation differs from a community account in the tester instructions.
 
 Apple lets you create a public link while review is pending. Once the group has an approved build in distribution, open the invitation on a device signed out of App Store Connect. Verify that the page names Rble and lets testers join. See [Apple’s guide to inviting external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/).
 

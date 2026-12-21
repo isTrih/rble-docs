@@ -8,7 +8,7 @@
 |---|---|---|
 | Windows 10 22H2+ x64 | Slint、wgpu DX12 | 首版桌面端 |
 | macOS 26+ | Slint、wgpu Metal | 首版桌面端 |
-| iOS 26+ | SwiftUI | [iPhone 测试版](doc:downloads) |
+| iOS 18+ | SwiftUI | [iPhone 测试版](doc:downloads) |
 | watchOS 26+ | SwiftUI、LiveCommunicationKit | [随 iPhone 安装，独立登录](doc:ios) |
 | Android 10+ arm64-v8a | Kotlin、Compose | [Android 安装包](doc:downloads) |
 

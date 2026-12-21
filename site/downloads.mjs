@@ -4,6 +4,7 @@ import {createPublicKey,verify} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {repo} from './catalog.mjs'
 
+export const testFlight='https://testflight.apple.com/join/W538hPEy'
 const read=file=>readFileSync(import.meta.dir+'/'+file,'utf8')
 const trusted=createPublicKey({format:'jwk',key:{kty:'OKP',crv:'Ed25519',x:read('release-public.txt').trim()}})
 function signed(file,schema) {

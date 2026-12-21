@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core'
 import AxeBuilder from '@axe-core/playwright'
 import {languages,pages,url,base} from './catalog.mjs'
 import {preview} from './preview.mjs'
-import {clients} from './downloads.mjs'
+import {clients,testFlight} from './downloads.mjs'
 
 const server=preview()
 const origin='http://127.0.0.1:'+server.port
@@ -68,6 +68,9 @@ try {
     await page.locator('.primary a').first().click()
     await page.waitForURL(origin+url(lang,'downloads'))
     await inspect('downloads-'+lang)
+    const iphone = page.locator('.package[aria-label="iPhone"]')
+    assert.equal(await iphone.locator('a.primary-button').getAttribute('href'),testFlight)
+    assert.equal(await iphone.locator('a[href^="#"]').getAttribute('href'),'#s6')
     for(const [i,c] of clients.entries()){
       const box=page.locator('.package').nth(i)
       assert.equal(await box.locator('.primary-button').getAttribute('href'),c.storage??c.original)
@@ -128,6 +131,10 @@ try {
     await visit(lang,'downloads')
     await page.locator('.package summary').first().click()
     await inspect('downloads-phone-'+lang)
+    const invite = iphone.locator('.primary-button')
+    await invite.scrollIntoViewIfNeeded()
+    const action = await invite.boundingBox()
+    assert(action && action.width > 100 && action.x >= 0 && action.x + action.width <= 390)
     for (const [id,asset] of [['desktop-guide','desktop-settings.png'],['admin','desktop-groups.png'],
       ['desktop-guide','voice-panel.png'],['desktop-guide','update-ready.png'],
       ['chat','pictures.png'],['chat','photo-stack.png'],['cosmetics','studio-bubble.png'],

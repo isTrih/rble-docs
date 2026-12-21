@@ -8,7 +8,7 @@ Desktop, iOS and Android share protocols, networking and audio processing. Deskt
 |---|---|---|
 | Windows 10 22H2+ x64 | Slint, wgpu DX12 | First desktop release |
 | macOS 26+ | Slint, wgpu Metal | First desktop release |
-| iOS 26+ | SwiftUI | [iPhone beta](doc:downloads) |
+| iOS 18+ | SwiftUI | [iPhone beta](doc:downloads) |
 | watchOS 26+ | SwiftUI, LiveCommunicationKit | [Install with iPhone and sign in independently](doc:ios) |
 | Android 10+ arm64-v8a | Kotlin, Compose | [Android APK](doc:downloads) |
 
