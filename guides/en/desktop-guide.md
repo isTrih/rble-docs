@@ -4,7 +4,9 @@ Click a forum to read a post while talking to teammates in another room. The sid
 
 ![Grouped channels and call participants on the left, a shared pin above the chat and separate mic and speaker controls at the bottom left](../../site/assets/desktop.png)
 
-Windows and Mac share three controls at the top left. Hover over any of them to see all three symbols. Red closes the window, yellow minimizes it and green maximizes or restores it. The fixed-size sign-in window disables the green control. The voice overlay has a single red button that hides the overlay and keeps the call connected.
+On Windows, minimize, maximize or restore, and close are at the top right. Mac keeps the red, yellow and green controls at the top left. The sign-in window has a fixed size. Closing the voice overlay keeps the call connected.
+
+Hover over an icon, question mark or underlined term for a short hint with the Rble mascot. Move away to dismiss it. Hover over a member’s avatar to see their profile or a badge to see it enlarged.
 
 ## Find a channel or direct message
 
@@ -13,7 +15,7 @@ Select the Rble icon on the far left to see community channels in the order and 
 | Task | Where to go |
 |---|---|
 | Find a direct conversation | The two speech bubbles show the unread count |
-| Start a direct message | The compose button next to search |
+| Start a direct message | Click the member’s avatar, or enter a name in search and select **查找社区成员** |
 | Catch up on unread messages and mentions | The @ icon on the left |
 | Find voice rooms | Select the search field and choose **语音** |
 | Browse folders for all visible channels | The folder icon opens [server files](doc:files) |
@@ -28,7 +30,7 @@ Select the gear at the lower left or choose **设置** from the avatar menu. In 
 
 Use the back arrow, click the gear again or press Esc to return. Your voice call and message draft stay in place. The shield opens community management.
 
-![Settings navigation and audio devices with call controls still available at the lower left](../../site/assets/desktop-settings.png)
+![Hovering over the question mark beside push to talk reveals how the global shortcut works](../../site/assets/desktop-settings.png)
 
 ## Keep talking while gaming
 

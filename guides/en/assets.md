@@ -35,16 +35,21 @@ Supply animation key and format together with a key distinct from the fallback. 
   },
   "style": {
     "insets": [16, 18, 16, 24],
-    "padding": [12, 16, 12, 20],
+    "text_box": { "x": 40, "y": 24, "size": 32 },
+    "padding": [12, 28, 12, 20],
     "text_color": "#193534",
     "link_color": "#005B61"
   }
 }
 ```
 
-The order is top, right, bottom, left. The 128 × 80 image above has vertical guides at x = 24 and 110 and horizontal guides at y = 16 and 64. Preserve the corners, stretch the top and bottom horizontally, stretch the sides vertically and scale the 86 × 48 center along both axes. When a short message cannot fit the corners, shrink all four at one uniform scale. Keep the source guides fixed and map them to decoded frame pixels before drawing.
+`insets` lists source pixels in top, right, bottom, left order. Opposing insets must sum to less than the matching dimension. The 128 × 80 image above has vertical guides at x = 24 and 110 and horizontal guides at y = 16 and 64. Stretch the top and bottom horizontally, the sides vertically and the 86 × 48 center along both axes. Keep all four corners at the template scale. Even a short message must reserve space for both corners and a stretchable center. Map the source guides to decoded frame pixels before drawing.
 
-`insets` uses source pixels. Opposing insets must sum to less than the matching dimension. Each `padding` value is at most 1024 on the server. Current clients display 0 to 32 logical pixels per side. Multiply image alpha by `render.opacity` and leave transparent areas clear. An optional `corner` ornament needs its own descriptor.
+`text_box` marks the location of one sample character. `x` and `y` specify the top left. `size` is the positive side length of the square. All three values use source pixels. The entire square must fit in the image. Use a uniform scale of `min(16 / size, 128 / width, 96 / height)`. At 0.5 in this example, the space around the square becomes `[12, 28, 12, 20]` logical units. Keep this scale across message lengths and line counts. Text uses the normal chat font size.
+
+Upload right-facing artwork as seen by the sender. For incoming messages, mirror the artwork horizontally and swap the left and right insets and text margins. Keep text upright. Use `text_color` for body text and `link_color` for links. Multiply image alpha by `render.opacity` and leave transparent areas clear. An optional `corner` ornament uses its own descriptor.
+
+When `text_box` is present, the server also saves compatible `padding` capped at 32 per side for older clients. Legacy templates without a text box retain `padding` with a server limit of 1024 per side and a display range of 0 to 32.
 
 ## Loading and caching
 

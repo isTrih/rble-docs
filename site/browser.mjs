@@ -135,7 +135,7 @@ try {
     await invite.scrollIntoViewIfNeeded()
     const action = await invite.boundingBox()
     assert(action && action.width > 100 && action.x >= 0 && action.x + action.width <= 390)
-    for (const [id,asset] of [['desktop-guide','desktop-settings.png'],['admin','desktop-groups.png'],
+    for (const [id,asset] of [['desktop-guide','desktop-settings.png'],['admin','desktop-groups.png'],['admin','voice-actions.png'],
       ['desktop-guide','voice-panel.png'],['desktop-guide','update-ready.png'],
       ['chat','pictures.png'],['chat','photo-stack.png'],['chat','photo-viewer.png'],['cosmetics','studio-bubble.png'],
       ['admin','manager.png'],['admin','desktop-members.png'],

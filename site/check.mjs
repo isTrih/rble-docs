@@ -21,12 +21,13 @@ const checkPrivate=(file,text)=>{
   const unsafe=/(?:BEGIN [A-Z ]*PRIVATE KEY|(?:[?&](?:key|token|secret|signature)=\S+)|(?:gh[pousr]_|github_pat_)[a-z\d_]{16,}|(?:ASIA|AKIA)[0-9A-Z]{16}|Bearer [a-z\d_-]{32,}|rble-v1:[a-z\d_-]{43}|\/Users\/[^/]+\/|\/\.ssh\/|(?:\d{1,3}\.){3}\d{1,3})/gi
   for(const m of text.matchAll(unsafe)) {
     // A documented route template overlaps the case-insensitive Mac home path pattern.
-    if(m[0]==='/users/{id}/' && text.startsWith('/api/v1/admin/users/{id}/voice-move',m.index-'/api/v1/admin'.length))continue
+    if(m[0]==='/users/{id}/' && /^\/api\/v1\/admin\/users\/\{id\}\/voice-(?:move|mute)(?=$|[\s<`.。])/.test(text.slice(m.index-'/api/v1/admin'.length)))continue
     if(!['127.0.0.1','0.0.0.0'].includes(m[0])) throw Error('Review sensitive data in '+file)
   }
 }
 checkPrivate('route','GET /api/v1/admin/users/{id}/voice-move')
-for(const sample of ['/Users/example/file','/users/example/file','/api/v1/admin/users/example/voice-move'])
+checkPrivate('route','PUT /api/v1/admin/users/{id}/voice-mute')
+for(const sample of ['/Users/example/file','/users/example/file','/api/v1/admin/users/example/voice-move','/api/v1/admin/users/example/voice-mute','/api/v1/admin/users/{id}/voice-mute/private'])
   assert.throws(()=>checkPrivate('private path',sample),/Review sensitive data/)
 const collect=(path,html)=>{
   checkPrivate(path,html)
@@ -193,7 +194,18 @@ if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
     assert(!validate({...title,grant_id:1}))
     assert(!validate({...title,background_color:'#123'}))
   }
-  for(const lang of languages)for(const field of ['image_only','text_only','background_color']){
+  const roster=api.components.schemas.Preview.properties.members.items
+  const entry=ajv.compile({components:api.components,...roster})
+  const member={id:1,nickname:'Rble'}
+  const portrait={avatar_asset_id:2,equipment:{}}
+  assert(entry(member))
+  assert(entry({...member,portrait,managed_mute:false}))
+  assert(!entry({...member,managed_mute:0}))
+  assert(!entry({...member,portrait:{...portrait,grant_id:1}}))
+  const box=ajv.compile(api.components.schemas.Style.properties.text_box)
+  assert(box({x:40,y:24,size:32}))
+  assert(!box({x:0,y:0,size:0}))
+  for(const lang of languages)for(const field of ['image_only','text_only','background_color','text_box']){
     assert(books[lang].assets.html.includes('<code>'+field+'</code>'),lang+' '+field)
   }
   for(const methodPath of usedPaths){

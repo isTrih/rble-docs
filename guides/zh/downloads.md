@@ -30,7 +30,7 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 
 支持 Android 10 及以上版本，系统须能运行 64 位 ARM 应用（`arm64-v8a`）。Android 10、11、12、13 请从构建 13 开始安装，和新系统共用一个安装包。即使处理器是 64 位，32 位系统也无法安装。
 
-点击「下载 Android 安装包」，核对文件名 `Rble-0.2.0-20-android-arm64.apk` 和上方校验值。
+点击「下载 Android 安装包」，核对文件名 `Rble-0.2.0-21-android-arm64.apk` 和上方校验值。
 
 1. 在下载列表打开 APK。若系统要求安装授权，只给本次使用的浏览器或文件管理器授权，安装后可以撤销。
 2. 认准应用名 Rble，包名为 `com.chaozj.rble`。请勿绕过系统安全检查。登录前可点左上角耳机[检测连接和试音](doc:connect)，点右上角「关于 Rble」查看[隐私说明](doc:privacy)。首次登录需要服务器账号或邀请码。
@@ -43,13 +43,13 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-17-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-18-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS 终端**
 
 ```sh
-shasum -a 256 Rble-0.2.0-17-macos-arm64.pkg
+shasum -a 256 Rble-0.2.0-18-macos-arm64.pkg
 ```
 
 如果校验值不同，请勿打开文件。删除该副本并重新下载。桌面端可改用 GitHub 原始下载。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。

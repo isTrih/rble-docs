@@ -2,7 +2,9 @@
 
 On Windows and Mac, select the shield on the left to open **管理中心** (Management). On Android, use the top-left menu in the chat list. On iPhone, tap your avatar. You only see tools your account can use.
 
-In **成员管理**, verify the member number and select **全服禁麦** to block speaking on all channels and devices. Listening stays available. **解除禁麦** lifts the restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
+Open the active channel’s voice roster and choose the ellipsis or mute icon beside a participant. On desktop, you can also use the expanded voice overlay. **管理员闭麦** blocks sending voice across channels and devices. Listening stays available. **解除管理员闭麦** lifts that restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
+
+![Voice moderation menu in the floating roster with server mute and room transfer](../../site/assets/voice-actions.png)
 
 ## Find the right tool
 
@@ -31,7 +33,7 @@ Operators without member-list access can enter a member ID. A moderator who only
 
 - In **成员管理**, select members and choose **批量改组** (or **批量管理用户组** on mobile). Add, remove or leave each custom role unchanged. A single operation covers up to 100 people and 16 roles. Members whose roles change will be disconnected and need to sign in again.
 - In **角色与权限**, open a custom role, check the member count and choose **删除用户组**. This removes its permission overrides and cosmetic bindings. The built-in Member and Owner roles cannot be deleted.
-- Open a caller’s member details, select **移动频道** and check the current and destination rooms. Only eligible destinations are shown. If the caller disconnected or switched rooms, refresh before trying again.
+- To move a participant, open their controls in the voice roster and select the destination. Only rooms the participant can enter appear. If they switched rooms or reconnected, reopen the roster and check again.
 - See [group cosmetic grants](doc:cosmetics) for role titles and event badges.
 
 ![Choosing which roles to add, remove or keep for selected members on desktop](../../site/assets/desktop-groups.png)

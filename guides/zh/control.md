@@ -26,6 +26,12 @@
 
 用 `UserState.channel_id` 请求切换。以服务端回执更新当前频道，等待期间停止旧音频。保留独立的闭麦和扬声器偏好。处理拒绝和移除时清空待播放语音及旧频道视图。语音断开后重新读取[频道状态](doc:messages)，避免跨房显示消息。
 
+## 通话成员的头像和管理操作
+
+语音名单可带有 `portrait`，仅包含头像资产引用和已佩戴的头像、头像框。按资产修订复用本地缓存，点击其他成员头像时使用该成员的账号 ID 打开私聊。私聊预览中的 `peer_id` 标识对方。
+
+仅当语音成员带有布尔字段 `managed_mute` 时显示管理菜单，值为 `false` 代表具备管理权限且当前未限制。缺少字段时隐藏入口。不要从角色名或本机闭麦状态推测权限。向 `PUT /api/v1/admin/users/{id}/voice-mute` 提交 `{"muted":true}` 可限制发言，传 `false` 仅解除管理员的限制。服务端每次重新检查权限。
+
 ## 管理员移动通话成员
 
 具有 `USERS_MANAGE` 且能管理目标成员的管理员可调用 `GET /api/v1/admin/users/{id}/voice-move`。显示当前频道和候选目的地。用户确认后，向 `PUT /api/v1/admin/users/{id}/voice-move` 提交本次响应的 `visit` 和选定目的地的 `instance`。内置 Owner 不能被移动。

@@ -17,9 +17,11 @@ Choose **文字** to set separate text and background colors. **纯图片** disp
 
 ![Choosing a violet title with an emoji and previewing it on a member card](../../site/assets/studio-title.png)
 
-Your image forms the whole bubble. Transparent pixels reveal the conversation background. Set opacity to 100% to preserve the original colors. Drag the two horizontal and two vertical lines on the original artwork. The four corners stay fixed. Top and bottom stretch horizontally, the sides stretch vertically and the center grows in both directions. When the lines are close, use the separate white grips. The center keeps at least one source pixel. Switch between short and long messages to check corners, text and links.
+Upload a bubble with the tail pointing right, as you would see your own message. Other people see the artwork mirrored horizontally. Text stays upright. Transparent pixels reveal the conversation background. Set opacity to 100% to preserve the original colors.
 
-To move text away from the border, adjust **文字内边距** (padding). The guides change only **九宫格边距** (slice insets). Both sets use top, right, bottom and left order. On desktop, use the eye icon to enlarge the source image.
+1. Drag **字** to the desired text position. Resize its square with the round handle at the lower right. A larger sample character makes the artwork smaller relative to the text. Chat font size stays the same.
+2. Drag two horizontal and two vertical guides to set the stretch area. Corners stay fixed, the top and bottom stretch horizontally, and the sides stretch vertically. The center expands with the message. Use the separate white grips when lines are close.
+3. Choose **文字色** for body text and **链接色** for links. Compare short and long messages and check the corners and tail. Click the eye icon to enlarge the artwork.
 
 ![Editing nine-slice insets and viewing a chat bubble on desktop](../../site/assets/studio-bubble.png)
 

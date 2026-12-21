@@ -1,6 +1,6 @@
 # Mention a member or start a private chat
 
-Type `@` in a [channel message or post](doc:chat) to draw a teammate’s attention. Choose **发起私聊** in the channel list for a one-to-one conversation. Both actions keep your voice channel unchanged.
+Type `@` in a [channel message or post](doc:chat) to get a teammate’s attention. Select their avatar for a private conversation. Both actions keep you in your current voice channel.
 
 Allow notifications for Rble in desktop or phone settings. While connected, a mention produces a generic alert without message text. Open it to return to the channel or topic and highlight the message if it is still available. Alerts are silent during calls. This version has no remote push delivery while the app is closed, suspended without a network connection or offline. Check **未读** after reconnecting.
 
@@ -16,6 +16,6 @@ The directory shows unread messages and mentions. Open a topic to read its repli
 
 ## Chat with a teammate
 
-Choose **发起私聊** and search for another active member of the same server. No friend request is required. Starting again opens the same conversation. Send text, replies, pictures and videos and see when messages have been read. Uploads still require [media permission](doc:media).
+Select another member’s avatar in a message or a voice roster to start a conversation. On desktop, you can also enter a name in the sidebar and choose **查找社区成员**. No friend request is required. Selecting the same person opens your existing conversation. Send text, replies, pictures and videos and see when messages have been read. Uploads require [media permission](doc:media).
 
 Only the two active participants can read this conversation and its attachments through the service. An administrator role does not add anyone to the conversation. Disabling either account closes access. The server stores messages, and recipients can retain copies they already saved.

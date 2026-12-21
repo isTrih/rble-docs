@@ -53,7 +53,7 @@ Rble reserves space using the image dimensions as soon as a message arrives. On 
 
 ![Two photos side by side and a four-photo stack with navigation arrows](../../site/assets/photo-stack.png)
 
-On Windows and Mac, pictures open in a separate window. You can keep chatting in the main window. Scroll or double-click to zoom, drag to pan, and click the percentage to fit the picture again. Click outside the picture, click the red button or press Esc to close the viewer and stay in the call. If you’re choosing where to forward a picture, the first Esc returns to the picture.
+On Windows and Mac, pictures open in a separate window. You can keep chatting in the main window. Scroll or double-click to zoom, drag to pan, and click the percentage to fit the picture again. Click outside the picture, click the viewer’s close button or press Esc to close the viewer and stay in the call. If you’re choosing where to forward a picture, the first Esc returns to the picture.
 
 ![Separate picture window with a white border, navigation, zoom and forwarding controls](../../site/assets/photo-viewer.png)
 
