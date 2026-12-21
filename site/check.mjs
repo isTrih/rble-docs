@@ -4,7 +4,7 @@ import {join,resolve} from 'node:path'
 import Ajv from 'ajv/dist/2020.js'
 import {pages,base,url,canonical,snapshot,languages} from './catalog.mjs'
 import {content,root} from './content.mjs'
-import {clients,release,tag,version,build,testFlight} from './downloads.mjs'
+import {clients,release,tag,version,build,iosBuild,testFlight} from './downloads.mjs'
 
 const read=file=>readFileSync(join(root,file),'utf8')
 const dist=file=>read('dist/'+file)
@@ -94,6 +94,8 @@ for(const lang of languages){
       if(id==='downloads'){
         assert(html.includes('Apple Watch · watchOS 26+'),path)
         assert(html.includes('iPhone · TestFlight') && html.includes('iOS 18'),path)
+        assert(Number.isSafeInteger(iosBuild) && iosBuild >= 28)
+        assert(html.includes(version+(lang==='zh'?'（'+iosBuild+'）已开放公测':' ('+iosBuild+') is open for testing')),path)
         assert.match(testFlight,/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/)
         assert(html.includes('href="'+testFlight+'" class="primary-button" rel="noreferrer"'),path)
         assert(sections[6].text.includes('iOS 18'),path)

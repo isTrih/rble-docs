@@ -70,7 +70,7 @@ There is no browser client. For background calls, lock screen settings and beta 
 
 ## Install on iPhone with TestFlight
 
-Rble 0.2.0 (28) and later run on iOS 18 or newer. If TestFlight still shows build 22, that build requires iOS 26. This beta is not offered in France. Read [privacy and data use](doc:privacy) before joining.
+The public iPhone beta is open. Build 28 and later support iOS 18 or newer. Install the latest build in TestFlight. This beta is not offered in France. Read [privacy and data use](doc:privacy) before joining.
 
 1. Install Apple’s [TestFlight](https://testflight.apple.com/) from the App Store. On the same iPhone, tap **Join the TestFlight beta** above, then **View in TestFlight**.
 2. Check that the app is Rble. Tap **Accept** the first time, then **Install**. TestFlight also provides updates.

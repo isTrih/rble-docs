@@ -70,7 +70,7 @@ shasum -a 256 Rble-0.2.0-16-macos-arm64.pkg
 
 ## 通过 TestFlight 安装 iPhone 版
 
-Rble 0.2.0（28）起支持 iOS 18 或更高版本。若 TestFlight 暂时只显示构建 22，该构建仍需要 iOS 26。本次测试不在法国提供。参加前请阅读[隐私与数据使用](doc:privacy)。
+iPhone 公开测试已开放。构建 28 起支持 iOS 18 或更高版本，安装时请选择 TestFlight 中的最新构建。本次测试不在法国提供。参加前请阅读[隐私与数据使用](doc:privacy)。
 
 1. 从 App Store 安装 Apple 的 [TestFlight](https://testflight.apple.com/)。在这台 iPhone 上点本页上方的「加入 TestFlight 公开测试」，再选「在 TestFlight 中查看」。
 2. 核对应用名 Rble，首次参加时点「接受」，再点「安装」。后续版本可在 TestFlight 中更新。
