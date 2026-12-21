@@ -25,10 +25,13 @@ While you read earlier messages, new arrivals leave your place intact. The down 
 On desktop press `Enter` to send or `Shift + Enter` for a new line. Right-click a message and choose **回复** to quote it. Check the preview above the composer.
 
 ```text
+# Weekend event
 **Game night** starts *at eight*.
 > Meet in the main room
 The room code is `Blue`. ~~Old time cancelled~~
 ```
+
+Begin a line with `#` followed by a space for a bold heading. A message can contain up to 4,000 characters, 8,192 bytes and 100 lines. If a formatting warning appears, check links, raw HTML and inline image markup. Paste or select pictures as attachments.
 
 Choose **编辑** to edit a message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Only authorized bots and plugins can send notification cards.
 
@@ -36,7 +39,7 @@ Desktop, mobile and Apple Watch recognize plain `https://`, `http://` and app li
 
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
-Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. On mobile, tap the photo icon. Select multiple pictures at once, up to four attachments in total including videos. Remove individual items above the composer before sending. You can also paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
+Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. On mobile, tap the photo icon. Select multiple pictures at once, up to four attachments in total including videos. Remove individual items above the composer before sending. On desktop, paste a screenshot, a picture copied from a browser or local PNG, JPEG and WebP files with `Ctrl + V` or `⌘ + V`. Wait for thumbnails to appear before sending. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
 
 ## Identify devices and preview media
 
@@ -49,6 +52,10 @@ Two pictures on their own appear side by side. Three or four form a stack. Swipe
 Rble reserves space using the image dimensions as soon as a message arrives. On a slow connection, loading the thumbnail keeps the next message in place.
 
 ![Two photos side by side and a four-photo stack with navigation arrows](../../site/assets/photo-stack.png)
+
+On Windows and Mac, pictures open in a separate window. You can keep chatting in the main window. Scroll or double-click to zoom, drag to pan, and click the percentage to fit the picture again. Click outside the picture, click the red button or press Esc to close the viewer and stay in the call. If you’re choosing where to forward a picture, the first Esc returns to the picture.
+
+![Separate picture window with a white border, navigation, zoom and forwarding controls](../../site/assets/photo-viewer.png)
 
 A monitor represents Windows. A monitor with an Apple symbol indicates a Mac. The phone, robot and watch represent iOS, Android and watchOS. Messages keep the sending platform even after edits. The voice roster shows the platform in the call. Older or unknown sources have no icon. Icons do not verify identity or disclose device IDs.
 

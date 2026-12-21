@@ -4,6 +4,8 @@ Click a forum to read a post while talking to teammates in another room. The sid
 
 ![Grouped channels and call participants on the left, a shared pin above the chat and separate mic and speaker controls at the bottom left](../../site/assets/desktop.png)
 
+Windows and Mac share three controls at the top left. Hover over any of them to see all three symbols. Red closes the window, yellow minimizes it and green maximizes or restores it. The fixed-size sign-in window disables the green control. The voice overlay has a single red button that hides the overlay and keeps the call connected.
+
 ## Find a channel or direct message
 
 Select the Rble icon on the far left to see community channels in the order and groups set by your administrator. Group labels are dividers. People in a call appear under the channel. Click a name to see channel details. Hover over the channel for a summary and announcement. Click the chat title to show or hide the full member list. Use the arrow beside a channel to collapse its participants. Rble saves the left and right panel choices for your account on this computer.

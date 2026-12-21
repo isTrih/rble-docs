@@ -24,6 +24,8 @@ For Mac distribution, sign the embedded `RbleMedia` helper first, then sign and 
 
 A portrait login window opens first. The main window, tray and compact floating window share a session. Push to talk defaults to F8. Change the binding if another app owns it. Releasing the key should stop transmission immediately. Check microphone access before testing [shortcuts](doc:shortcut).
 
+Sign-in, chat, management and pictures use the same controls at the top left. Windows 11 uses DWM corner preferences when available. On earlier systems a window region follows monitor scaling. Maximized windows have square corners. The picture window opens on demand and shares downloads, forwarding and access checks with the main session. Browsing an album reuses the window. Closing it releases its rendering surface.
+
 ## Media and updates
 
 Slint renders chat. A supported Bilibili link in the viewport gets a system WebView2 or WKWebView child. The client releases it offscreen, behind a modal, in game mode or when the window hides. Cross-built Windows installers include a verified x64 WebView2 loader. The original link stays available if the runtime is missing.

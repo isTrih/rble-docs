@@ -2,6 +2,16 @@
 
 Every image-backed [cosmetic](doc:cosmetics) needs a static image that can render independently. Only text titles can omit `asset` or send `null`. When `text_only` is true, render the text with `color` and skip image requests. The service validates AssetDescriptor and style fields. Clients choose a rendition they can display.
 
+## Title variants
+
+| Appearance | Catalog fields | Client rendering |
+| --- | --- | --- |
+| Text | Omit `asset` and provide `style.text` | When `text_only` is true, fit the label to its content |
+| Image | Provide `asset` and omit `style.text` | When `image_only` is true, cap the height, preserve aspect ratio and use `label` for accessibility |
+| Text over a plate | Provide both fields | Draw the label over the image |
+
+Use `style.text_color` first and fall back to `style.color`. Set `style.background_color` independently. Use `#RRGGBB` or `#RRGGBBAA`, with opacity in the final byte. Public references provide `color` and `background_color`. Older servers omit the new fields, so clients fall back to the original plate rendering.
+
 ## Descriptor and formats
 
 Object keys have at most 512 bytes. Separate nonempty segments with slashes. Use ASCII letters, digits, dots, hyphens and underscores. Reject single-dot and double-dot segments. Each dimension is 1 to 8192 pixels with at most 16,777,216 pixels in total. Static formats are `webp`, `avif`, `png` and `jpeg`.
@@ -32,7 +42,9 @@ Supply animation key and format together with a key distinct from the fallback. 
 }
 ```
 
-Arrays use source pixels in top, right, bottom, left order. Preserve corners and stretch only edges and center. Opposing `insets` must sum to less than the matching dimension. Each `padding` value is at most 1024. Colors use a hash followed by six or eight hex digits. An optional `corner` needs its own descriptor.
+The order is top, right, bottom, left. The 128 × 80 image above has vertical guides at x = 24 and 110 and horizontal guides at y = 16 and 64. Preserve the corners, stretch the top and bottom horizontally, stretch the sides vertically and scale the 86 × 48 center along both axes. When a short message cannot fit the corners, shrink all four at one uniform scale. Keep the source guides fixed and map them to decoded frame pixels before drawing.
+
+`insets` uses source pixels. Opposing insets must sum to less than the matching dimension. Each `padding` value is at most 1024 on the server. Current clients display 0 to 32 logical pixels per side. Multiply image alpha by `render.opacity` and leave transparent areas clear. An optional `corner` ornament needs its own descriptor.
 
 ## Loading and caching
 
