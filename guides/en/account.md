@@ -1,6 +1,6 @@
 # Profile, cosmetics and devices
 
-On desktop, click your avatar at the bottom left or the community name at the top and choose **个人资料** (Profile), **装扮** (Cosmetics) or **登录设备** (Devices). On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics. Check the address before switching servers.
+Select the gear in the lower left of the desktop app. Under **设置** (Settings), choose **个人资料** (Profile), **我的装扮** (Cosmetics) or **登录设备** (Devices). You can also open settings from your avatar or the community name. On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics.
 
 ## Change your nickname and bio
 
@@ -8,7 +8,7 @@ Open **个人资料**, change your nickname or bio, then select **保存资料**
 
 ## Wear titles and badges
 
-Open **装扮** and choose **佩戴** to equip an item or **取下** to remove it. Wear multiple badges and use **上移** or **下移** to reorder them. One title can be shown at a time. You can equip an item again while it remains valid.
+Choose **佩戴** to wear an item or **取下** to remove it. Wear several titles and badges at once. Reorder each group with **上移** and **下移**. Titles sit next to your name, with badges on the row below. On desktop, hover over an avatar to see the profile or a badge to see its enlarged artwork and name.
 
 On Windows and Mac, select the palette at the lower left, then **组合试穿**. Preview your avatar, title, badges and bubble together. Arrange the badges and select **佩戴这套** to share the result. **取消试穿** restores your previous outfit.
 

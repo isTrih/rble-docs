@@ -53,3 +53,12 @@ For a read-only announcement room, apply `deny="512"` to Member and `allow="512"
 ## Prevent privilege escalation
 
 Delegated roles must rank below the actor and contain only permissions the actor has. Scoped overrides cannot create global administration powers. Removing a denial also requires the corresponding permission. Granting or revoking a role forces a new sign-in for the target. Verify using a second test account in the [console](doc:console).
+
+## Update and delete groups
+
+The API calls a group a role. Administrators with `ROLES_MANAGE` can manage custom roles and members within their authority.
+
+- `POST /api/v1/admin/roles/batch` accepts 1 to 100 distinct user IDs in `users`. Across `add` and `remove`, provide 1 to 16 distinct custom role IDs. A role can appear in only one list. The service checks every target before committing the batch. The response counts changed members in `affected` and the rest in `unchanged`. Only changed members have to sign in again.
+- `DELETE /api/v1/admin/roles/{id}` removes a custom group, memberships, corresponding overrides and cosmetics granted through that binding. It keeps accounts and independent grants. The retired role ID cannot be assigned again.
+
+See [cosmetics](doc:cosmetics) for the difference between binding an item to a group and issuing individual grants.

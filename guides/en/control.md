@@ -25,3 +25,9 @@ Read a two-byte type and four-byte payload length, both in network byte order. D
 ## Switch or revoke a session
 
 Request a move with `UserState.channel_id`. Wait for server confirmation before changing rooms. Stop old audio while waiting and preserve independent microphone and speaker settings. On rejection or removal, invalidate stale playout and room views. Refresh [channel state](doc:messages) upon rejoining to avoid showing messages in the wrong room.
+
+## Move a member in a call
+
+An administrator with `USERS_MANAGE` and authority over the target member can call `GET /api/v1/admin/users/{id}/voice-move`. Display the source room and available destinations. After confirmation, send the returned `visit` and the chosen destination’s `instance` to `PUT /api/v1/admin/users/{id}/voice-move`. The built-in Owner cannot be moved.
+
+The server checks the current call, source room and destination permissions for both participants, then waits for the voice server to confirm. The member keeps the same session and local mute and deafen settings. If the member switches rooms, disconnects, or the move fails or times out, refresh presence and ask the administrator to decide again. Never replay the old request automatically.

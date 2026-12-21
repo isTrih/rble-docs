@@ -2,13 +2,15 @@
 
 Stay in one voice room while posting in another. Selecting a chat changes what you read. On desktop, the bottom left shows the current call and who is speaking.
 
-On mobile, **会话** (Chats) lists channels, direct messages and forums by recent activity. Choose **未读** for unread messages or mentions, **频道** for the administrator’s groups, **私聊** for direct chats or **语音** for rooms you can join or where people are talking. Section headings are for organization only. Search names, voice participants, announcements and the latest excerpts here. Open a chat to find earlier messages.
+On mobile, **会话** (Chats) keeps community channels under their group headings. Use **未读** for unread messages and mentions, **频道** for channels, **私聊** for direct chats or **语音** for rooms you can join or where people are talking. Search names, voice participants, announcements and the latest excerpts here. Open a chat to find earlier messages.
 
 ## Browse or move
 
 The [desktop sidebar](doc:desktop-guide) opens on grouped channels, with participants listed under each active voice room. The speech bubbles open direct messages. The @ icon collects unread messages and mentions. Click the search field for filters. Press `Esc` or the cross to exit search. Open the chat title for announcements, the description and participants. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
 
 ![Reading a forum while talking in a different voice room](../../site/assets/forum.png)
+
+On desktop, hover over a message to see the time. Drag over plain text or a forum reply and press `Ctrl+C` or `⌘C` to copy. For a link or formatted text, right-click and choose **选择文本** (Select text) before dragging. You can also right-click a forum title or summary to copy it.
 
 ## Send, reply and edit
 
@@ -60,7 +62,7 @@ The disk cache can grow as you send or view media, up to the space available on 
 
 | Device | Menu |
 |---|---|
-| Windows and Mac | 主菜单 → 音频与显示 → 媒体缓存 → 清理缓存 |
+| Windows and Mac | 设置 → 音频与显示 → 媒体缓存 → 清理缓存 |
 | iPhone | 头像 → 我的设置 → 媒体缓存 |
 | Android | 主菜单 → 我的 → 媒体缓存 |
 

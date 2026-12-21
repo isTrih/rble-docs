@@ -17,7 +17,7 @@ On Windows and Mac, the [sidebar and floating window](doc:desktop-guide) show wh
 - **Switch channels.** Select a channel on the left to browse. Double-click to move voice. Your mic and speaker settings follow you. Headings group channels and cannot be joined.
 - To **turn down one person**, open the chat title, select a name under **语音成员** and drag the volume slider. Only your playback changes.
 - To **find the next game time**, click the [pinned preview](doc:chat) at the top of the chat. Right-click the original and choose **回复** to reply.
-- To **change your nickname or badge**, click your avatar at the bottom left and choose **个人资料** or **装扮**. Select **登录设备** in the same menu to [sign out an old device](doc:account).
+- To **change your nickname or badge**, click the gear at the bottom left and choose **个人资料** or **我的装扮**. Open **登录设备** to [sign out an old device](doc:account).
 
 ## Get help
 

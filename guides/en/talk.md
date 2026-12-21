@@ -4,7 +4,7 @@ During a call, the lower-left microphone controls whether others can hear you. T
 
 ## Choose devices and adjust volume
 
-On desktop, use the sliders next to your avatar at the bottom left to open **音频与显示** (audio and display). Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
+On desktop, use the gear next to your avatar at the bottom left to open **音频与显示** (audio and display). Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
 
 If only one teammate is too quiet or too loud, open the chat title, select their name under **语音成员** and drag the volume slider. The new server balances speech levels for compatible senders. `100%` applies no further change, `0%` silences that person locally and `200%` is the maximum. This setting leaves their microphone untouched.
 

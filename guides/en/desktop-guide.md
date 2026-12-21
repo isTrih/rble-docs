@@ -20,9 +20,17 @@ Select the Rble icon on the far left to see community channels in the order and 
 
 Search the sidebar for channel names, voice participants, announcements or the latest excerpts. Press Enter to open the first result or Esc to leave search. To find earlier messages in the current conversation, use [chat search](doc:chat).
 
+## Open settings
+
+Select the gear at the lower left or choose **设置** from the avatar menu. In a chat, press `Ctrl+,` on Windows or `⌘,` on Mac. The first page is **音频与显示** (Audio and display). Choose a page on the left to edit your profile, try on cosmetics, review devices and connection history or check for updates under **关于与更新**.
+
+Use the back arrow, click the gear again or press Esc to return. Your voice call and message draft stay in place. The shield opens community management.
+
+![Settings navigation and audio devices with call controls still available at the lower left](../../site/assets/desktop-settings.png)
+
 ## Keep talking while gaming
 
-The call appears at the bottom left. Click its channel or speaker name to return to the voice room. The microphone controls transmission and the speaker controls playback. Use the adjacent sliders icon to enable [global push to talk](doc:talk).
+The call appears at the bottom left. Click its channel or speaker name to return to the voice room. The microphone controls transmission and the speaker controls playback. Use the adjacent gear to enable [global push to talk](doc:talk).
 
 Open the floating window from the call controls. Drag its title to move it. It fades when it loses focus. Expand it to see participants, a count and the time you joined. Scroll inside the roster to see more people. The window stays the same size. If you can read chat in the voice room, the window also shows the latest three message previews. It stays with your call when you read another channel or a private chat. Double-click its title to return to the voice room.
 

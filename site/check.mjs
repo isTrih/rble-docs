@@ -20,9 +20,14 @@ const checkPrivate=(file,text)=>{
   // Never print the matched data.
   const unsafe=/(?:BEGIN [A-Z ]*PRIVATE KEY|(?:[?&](?:key|token|secret|signature)=\S+)|(?:gh[pousr]_|github_pat_)[a-z\d_]{16,}|(?:ASIA|AKIA)[0-9A-Z]{16}|Bearer [a-z\d_-]{32,}|rble-v1:[a-z\d_-]{43}|\/Users\/[^/]+\/|\/\.ssh\/|(?:\d{1,3}\.){3}\d{1,3})/gi
   for(const m of text.matchAll(unsafe)) {
+    // A documented route template overlaps the case-insensitive Mac home path pattern.
+    if(m[0]==='/users/{id}/' && text.startsWith('/api/v1/admin/users/{id}/voice-move',m.index-'/api/v1/admin'.length))continue
     if(!['127.0.0.1','0.0.0.0'].includes(m[0])) throw Error('Review sensitive data in '+file)
   }
 }
+checkPrivate('route','GET /api/v1/admin/users/{id}/voice-move')
+for(const sample of ['/Users/example/file','/users/example/file','/api/v1/admin/users/example/voice-move'])
+  assert.throws(()=>checkPrivate('private path',sample),/Review sensitive data/)
 const collect=(path,html)=>{
   checkPrivate(path,html)
   assert(!byPath.has(path),'Duplicate route '+path)

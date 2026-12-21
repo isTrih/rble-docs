@@ -27,6 +27,15 @@ Starting with desktop preview 11, Windows and Mac open a separate management win
 
 Operators without member-list access can enter a member ID. A moderator who only manages messages works from the message or topic menu. Storage credentials stay on the host.
 
+## Change group membership and move callers
+
+- In **成员管理**, select members and choose **批量改组** (or **批量管理用户组** on mobile). Add, remove or leave each custom role unchanged. A single operation covers up to 100 people and 16 roles. Members whose roles change will be disconnected and need to sign in again.
+- In **角色与权限**, open a custom role, check the member count and choose **删除用户组**. This removes its permission overrides and cosmetic bindings. The built-in Member and Owner roles cannot be deleted.
+- Open a caller’s member details, select **移动频道** and check the current and destination rooms. Only eligible destinations are shown. If the caller disconnected or switched rooms, refresh before trying again.
+- See [group cosmetic grants](doc:cosmetics) for role titles and event badges.
+
+![Choosing which roles to add, remove or keep for selected members on desktop](../../site/assets/desktop-groups.png)
+
 ## Issue a one-time password reset code
 
 1. Verify the member’s identity and server privately. Check that they can set a new password within 15 minutes.

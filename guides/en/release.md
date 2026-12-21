@@ -4,7 +4,7 @@ For installation steps, see [downloads](doc:downloads). Beginning with desktop p
 
 ## Checks and downloads
 
-Desktop preview 15 and later check about 12 seconds after startup and every 30 minutes. Android checks in the foreground about every six hours. A failed check retries after about 15 minutes. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
+Desktop preview 15 and later check about 12 seconds after startup and every 30 minutes. Android checks in the foreground about every six hours. A failed check retries after about 15 minutes. For a manual check on the latest desktop build, click the gear at the bottom left and choose **关于与更新**. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
 
 From desktop preview 6 and Android build 7, the build selects `preview`, `beta` or `stable`. Public previews read `updates-preview-v3.json`. Desktop previews 4 and 5 and Android builds 5 and 6 still use `updates-v2.json`. Desktop preview 3 reads `desktop-v1.json` from the website.
 

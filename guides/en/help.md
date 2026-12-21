@@ -41,3 +41,9 @@ Check your [local media cache](doc:chat), then open a received attachment, close
 Open **本机诊断** in desktop sound and display settings or in mobile settings. Enable recording, reproduce the problem and export the log. Only the latest 1 MiB of runtime state stays on the device. Review the file before deciding whether to share it. You can clear the log at any time.
 
 If the problem persists, tell your operator the time, operating system, app version and steps that led to the error. Hide addresses, accounts, invites and private messages before sharing a screenshot.
+
+## Where are desktop settings?
+
+In preview 16 or later, click the gear at the bottom left or use `Ctrl+,` on Windows or `⌘,` on Mac to open [settings](doc:desktop-guide#s2). Look next to the headset before joining voice, or next to the speaker during a call.
+
+If you see a sliders icon, use it for audio and display. On preview 15, click your avatar and select **关于与更新** to check for updates.

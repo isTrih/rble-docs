@@ -30,7 +30,7 @@ The Mac build is signed with Developer ID and notarized by Apple. Both the insta
 
 Rble requires Android 10 or later and a system that runs 64-bit ARM apps (`arm64-v8a`). On Android 10–13, install build 13 or newer. All supported phones use the same APK. A 32-bit OS cannot install it, even with a 64-bit processor.
 
-Choose **Download APK**. Match `Rble-0.2.0-18-android-arm64.apk` and its checksum to the download above.
+Choose **Download APK**. Match `Rble-0.2.0-19-android-arm64.apk` and its checksum to the download above.
 
 1. Open the APK in Downloads. If asked, allow this browser or file manager to install the app. You can revoke that permission afterwards.
 2. Look for Rble (`com.chaozj.rble`). Keep system security checks enabled. Before signing in, use the headphones in the upper left to [test your connection and sound](doc:connect). The information button in the upper right opens **关于 Rble**, including the [privacy guide](doc:privacy).
@@ -43,20 +43,20 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-15-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-16-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.2.0-15-macos-arm64.pkg
+shasum -a 256 Rble-0.2.0-16-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.
 
 ## Updates and other devices
 
-Desktop preview 4 and Android build 5 introduce automatic update checks and background downloads from Rble storage. Clients prefer a smaller incremental patch when available. You can also select **检查更新** in **关于 Rble**.
+Desktop preview 4 and Android build 5 introduce automatic update checks and background downloads from Rble storage. Clients prefer a smaller incremental patch when available. On the latest desktop build, click the gear at the bottom left, then **关于与更新 → 检查更新**. On preview 15, open **关于与更新** from your avatar menu.
 
 When upgrading from desktop preview 15 or later, choose **立即安装** after verification to leave voice, install the update, reopen Rble and [return to the room](doc:desktop-guide). Checking and downloading leave your call running.
 

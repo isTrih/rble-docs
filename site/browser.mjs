@@ -85,6 +85,9 @@ try {
       await q.fill(term)
       await page.waitForFunction(path=>document.querySelector('#results a')?.pathname===path,url(lang,dest))
     }
+    await q.fill(cn?'统一设置':'open settings')
+    await page.waitForFunction(target=>document.querySelector('#results a')?.getAttribute('href')===target,
+      url(lang,'desktop-guide')+'#s2')
     await q.fill(cn?'气泡 九宫格':'nine-slice')
     await page.waitForFunction(path=>document.querySelector('#results a')?.pathname===path,url(lang,'assets'))
     assert.equal(await page.locator('#results a').first().getAttribute('href').then(s=>s.split('#')[0]),url(lang,'assets'))
@@ -125,7 +128,8 @@ try {
     await visit(lang,'downloads')
     await page.locator('.package summary').first().click()
     await inspect('downloads-phone-'+lang)
-    for (const [id,asset] of [['desktop-guide','voice-panel.png'],['desktop-guide','update-ready.png'],
+    for (const [id,asset] of [['desktop-guide','desktop-settings.png'],['admin','desktop-groups.png'],
+      ['desktop-guide','voice-panel.png'],['desktop-guide','update-ready.png'],
       ['chat','pictures.png'],['chat','photo-stack.png'],['cosmetics','studio-bubble.png'],
       ['admin','manager.png'],['admin','desktop-members.png'],
       ['admin','desktop-permissions.png'],['chat','forum.png'],['account','reset.png'],
