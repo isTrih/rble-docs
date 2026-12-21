@@ -8,6 +8,8 @@ The server uses your account, salted password hash, device ID, platform and vers
 
 The server records connection times and IP addresses for security audits and offline region lookup. You can view your own [connection history](doc:account). In the default community, only the built-in Owner can view another member’s full IP address. The server periodically removes connection records older than 90 days. Separate retention rules apply to server backups.
 
+Members can see the platform that sent a message and the platform currently connected to voice. The community records Windows, Mac, Android, iOS or watchOS. Messages and regular rosters omit device identifiers, OS versions and credentials. Editing preserves the original platform.
+
 ## Voice and lock screen
 
 The microphone is used when you start a local sound check or speak in a call. The sound check records and plays audio in device memory. During a call the voice server relays audio to authorized listeners. It processes join, leave and connection quality information. Other people in a call may make their own recordings.
@@ -19,6 +21,10 @@ Revoke microphone access in system settings at any time. Local network permissio
 The server stores messages, posts, direct messages, read progress and attachment references. Channel content follows channel permissions. Direct messages are displayed within the conversation. The server processes text including direct messages. They are not end-to-end encrypted. Authorized clients upload selected media and files directly to the community’s object storage. Anyone with a public media link may be able to open it outside the app. Following external links can reveal connection information to another service.
 
 Remembered sessions use system-protected storage. You can sign out, revoke devices, [withdraw messages or clear cached media](doc:chat). Clearing local data does not erase the server’s copy. Accounts and content can remain after sign-out. Withdrawal cannot recall other people's copies, backups or publicly available media.
+
+When a supported Bilibili video link enters view on desktop, iPhone or Android, its embedded player contacts a third-party site. Even before playback, Bilibili may receive a network address, player information and the video identifier. Rble sends no community credentials or chat text to the player. Apple Watch does not load the player.
+
+If you choose Install now during a desktop call, the system credential store holds the server, account number, requested build, timestamp, channel identifiers and mute settings. The first sign-in after the installer relaunches the app reads and removes this record. It expires after 15 minutes. Installer arguments contain no credentials.
 
 ## Feedback, reports and data requests
 

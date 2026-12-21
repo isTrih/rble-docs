@@ -125,7 +125,9 @@ try {
     await visit(lang,'downloads')
     await page.locator('.package summary').first().click()
     await inspect('downloads-phone-'+lang)
-    for (const [id,asset] of [['admin','manager.png'],['admin','desktop-members.png'],
+    for (const [id,asset] of [['desktop-guide','voice-panel.png'],['desktop-guide','update-ready.png'],
+      ['chat','pictures.png'],['chat','photo-stack.png'],['cosmetics','studio-bubble.png'],
+      ['admin','manager.png'],['admin','desktop-members.png'],
       ['admin','desktop-permissions.png'],['chat','forum.png'],['account','reset.png'],
       ['admin','reset-confirm.png']]) {
       await visit(lang,id)
@@ -156,7 +158,7 @@ try {
     await page.waitForURL('**/#s1')
     for(const w of [320,375,376,470,581,760,768,920,921,1024,1181,1280]){
       await set(w)
-      for(const id of ['','downloads','connect','mobile','chat','help','files','im','admin','latency','managed','media','roles','android']){
+      for(const id of ['','downloads','connect','desktop-guide','mobile','chat','help','files','im','admin','latency','managed','media','roles','android']){
         await visit(lang,id)
         await fit()
       }

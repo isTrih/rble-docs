@@ -1,6 +1,6 @@
 # Upstream desktop index
 
-The repository retains the Mumble client, overlay and positional audio sources for protocol comparisons and migration. For the first Rble build, see [joining a channel](doc:connect).
+The repository retains the Mumble client, overlay and positional audio sources for protocol comparisons and migration. For Rble on Windows and Mac, see the [desktop sidebar and voice window](doc:desktop-guide) and [joining a channel](doc:connect).
 
 ## Locate old settings
 

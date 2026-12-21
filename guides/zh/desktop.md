@@ -1,6 +1,6 @@
 # 上游桌面端索引
 
-仓库保留 Mumble 客户端、叠加层和位置音频源码，用于协议对照与旧数据迁移。首版 Rble 的实际操作请看[加入频道](doc:connect)。
+仓库保留 Mumble 客户端、叠加层和位置音频源码，用于协议对照与旧数据迁移。现在用 Windows 或 Mac 版 Rble，请看[桌面侧栏与语音悬浮窗](doc:desktop-guide)和[加入频道](doc:connect)。
 
 ## 查找原有设置
 

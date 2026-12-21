@@ -4,6 +4,8 @@ Ask the administrator for an invite and server address. After signing in, check 
 
 For [iPhone, Apple Watch and Android installation](doc:downloads), start with downloads. Learn about [mobile calls, the lock screen and independent watch sign-in](doc:mobile).
 
+On Windows and Mac, the [sidebar and floating window](doc:desktop-guide) show who is speaking while you browse a forum or open a direct message.
+
 ## Make your first call on desktop
 
 1. [Download and install](doc:downloads) the Windows or Mac app. Check the server field when you open it.
@@ -15,7 +17,7 @@ For [iPhone, Apple Watch and Android installation](doc:downloads), start with do
 - **Switch channels.** Select a channel on the left to browse. Double-click to move voice. Your mic and speaker settings follow you. Headings group channels and cannot be joined.
 - To **turn down one person**, open the chat title, select a name under **语音成员** and drag the volume slider. Only your playback changes.
 - To **find the next game time**, click the [pinned preview](doc:chat) at the top of the chat. Right-click the original and choose **回复** to reply.
-- To **change your nickname or badge**, use **个人资料** or **装扮** in the top-left menu. Select **登录设备** in the same menu to [sign out an old device](doc:account).
+- To **change your nickname or badge**, click your avatar at the bottom left and choose **个人资料** or **装扮**. Select **登录设备** in the same menu to [sign out an old device](doc:account).
 
 ## Get help
 

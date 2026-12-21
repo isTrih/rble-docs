@@ -4,7 +4,7 @@ During a call, the lower-left microphone controls whether others can hear you. T
 
 ## Choose devices and adjust volume
 
-Open **音频与显示** (audio and display) in the top-left menu. Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
+On desktop, use the sliders next to your avatar at the bottom left to open **音频与显示** (audio and display). Select your microphone under **麦克风** and output under **扬声器**. If a device error appears after switching headsets, choose the right device and select **重新连接设备**.
 
 If only one teammate is too quiet or too loud, open the chat title, select their name under **语音成员** and drag the volume slider. The new server balances speech levels for compatible senders. `100%` applies no further change, `0%` silences that person locally and `200%` is the maximum. This setting leaves their microphone untouched.
 
@@ -24,6 +24,6 @@ Enable **背景降噪** for steady noise from fans or air conditioning. If other
 
 ## Game mode and the floating window
 
-Windows detects full-screen games. You can also enable **游戏模式** manually to reduce animated updates. Select the overlapping windows icon on the call bar for a small window showing who is speaking, the mic and speaker controls. Closing it keeps the call active. Use the icon again to reopen it.
+Windows detects full-screen games. You can also enable **游戏模式** manually to reduce animated updates. Use the window icon on the call bar to open the [floating voice window](doc:desktop-guide). Expand it for members and recent messages from the call’s own channel. It fades when it loses focus. Closing it keeps the call active. Use the icon again to reopen it.
 
 Select **显示 Rble** in the system tray or Mac menu bar to restore the main window. To disconnect, select **离开语音** or **退出 Rble**. See [common problems](doc:help) for sound that keeps cutting out.

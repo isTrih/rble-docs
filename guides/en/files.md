@@ -1,6 +1,6 @@
 # Server files and channel folders
 
-Open the top-left menu of the chat list (your avatar on iPhone). Choose **服务器文件** to find maps, match recordings or configuration files. You can browse accessible folders before joining voice.
+On desktop, click the folder icon on the far left. On a phone, open the top-left menu of the chat list (your avatar on iPhone) and choose **服务器文件**. Here you can find maps, match recordings or configuration files. You can browse accessible folders before joining voice.
 
 ## Find the right folder
 

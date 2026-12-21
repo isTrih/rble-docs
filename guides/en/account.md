@@ -1,6 +1,6 @@
 # Profile, cosmetics and devices
 
-Open the top-left menu in the desktop chat list and choose **个人资料** (Profile), **装扮** (Cosmetics) or **登录设备** (Devices). On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics. Check the address before switching servers.
+On desktop, click your avatar at the bottom left or the community name at the top and choose **个人资料** (Profile), **装扮** (Cosmetics) or **登录设备** (Devices). On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics. Check the address before switching servers.
 
 ## Change your nickname and bio
 
@@ -9,6 +9,8 @@ Open **个人资料**, change your nickname or bio, then select **保存资料**
 ## Wear titles and badges
 
 Open **装扮** and choose **佩戴** to equip an item or **取下** to remove it. Wear multiple badges and use **上移** or **下移** to reorder them. One title can be shown at a time. You can equip an item again while it remains valid.
+
+On Windows and Mac, select the palette at the lower left, then **组合试穿**. Preview your avatar, title, badges and bubble together. Arrange the badges and select **佩戴这套** to share the result. **取消试穿** restores your previous outfit.
 
 If the list is empty, try **刷新** and ask an administrator to check your grants and their expiry. Preview your items here. You can also switch avatars, frames, chat bubbles, profile backgrounds and interface backgrounds. Game mode keeps the static artwork. Bubbles appear in chat and direct messages. Forum replies retain their numbered layout.
 

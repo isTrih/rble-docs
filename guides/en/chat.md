@@ -2,11 +2,11 @@
 
 Stay in one voice room while posting in another. Selecting a chat changes what you read. On desktop, the bottom left shows the current call and who is speaking.
 
-**会话** (Chats) lists channels, direct messages and forums by recent activity. Choose **未读** for unread messages or mentions, **频道** for the administrator’s groups, **私聊** for direct chats or **语音** for rooms you can join or where people are talking. Section headings are for organization only. Search names, voice participants, announcements and the latest excerpts here. Open a chat to find earlier messages.
+On mobile, **会话** (Chats) lists channels, direct messages and forums by recent activity. Choose **未读** for unread messages or mentions, **频道** for the administrator’s groups, **私聊** for direct chats or **语音** for rooms you can join or where people are talking. Section headings are for organization only. Search names, voice participants, announcements and the latest excerpts here. Open a chat to find earlier messages.
 
 ## Browse or move
 
-The list shows recent conversations, snippets and unread counts. On desktop, click the search field for filters. Press `Esc` or the cross to exit search. Open the chat title for announcements, the description and participants. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
+The [desktop sidebar](doc:desktop-guide) opens on grouped channels, with participants listed under each active voice room. The speech bubbles open direct messages. The @ icon collects unread messages and mentions. Click the search field for filters. Press `Esc` or the cross to exit search. Open the chat title for announcements, the description and participants. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
 
 ![Reading a forum while talking in a different voice room](../../site/assets/forum.png)
 
@@ -34,11 +34,27 @@ Desktop, mobile and Apple Watch recognize plain `https://`, `http://` and app li
 
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
-Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. You can also paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
+Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. On mobile, tap the photo icon. Select multiple pictures at once, up to four attachments in total including videos. Remove individual items above the composer before sending. You can also paste a clipboard image with `Ctrl + V` or `⌘ + V` on desktop. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
+
+## Identify devices and preview media
+
+The author and title appear above the bubble. Your messages align to the right with the same avatars and cosmetics as everyone else. A single image with no caption uses the thumbnail alone. Open it to zoom or pan, then tap outside the picture to close it.
+
+![Proportional image previews with names and platform icons outside the bubble](../../site/assets/pictures.png)
+
+Two pictures on their own appear side by side. Three or four form a stack. Swipe sideways or use the arrows to browse, then open the front picture for a larger view. On desktop you can also use the left and right arrow keys in the viewer. Forwarding sends the current picture only. Videos open separately.
+
+Rble reserves space using the image dimensions as soon as a message arrives. On a slow connection, loading the thumbnail keeps the next message in place.
+
+![Two photos side by side and a four-photo stack with navigation arrows](../../site/assets/photo-stack.png)
+
+A monitor represents Windows. A monitor with an Apple symbol indicates a Mac. The phone, robot and watch represent iOS, Android and watchOS. Messages keep the sending platform even after edits. The voice roster shows the platform in the call. Older or unknown sources have no icon. Icons do not verify identity or disclose device IDs.
+
+Long links wrap while copying preserves the URL. Desktop, iPhone and Android load the official Bilibili player for supported BV video links in the message. Loading contacts Bilibili. Playback starts paused. Apple Watch keeps the original link. See [privacy and data use](doc:privacy).
 
 ## Manage local media storage
 
-Rble keeps avatars, thumbnails and posters separately for each server and account. Rble downloads a received picture or video in full only when you open it. If several views in the app request the same item at once, they share one download. After you send an attachment, Rble keeps its locally compressed copy once the server confirms the upload or reuse. Opening your own attachment can skip that download. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
+Desktop and phone apps keep avatars, thumbnails and posters separately for each server and account. Rble downloads a received picture or video in full only when you open it. If several views in the app request the same item at once, they share one download. After you send an attachment, Rble keeps its locally compressed copy once the server confirms the upload or reuse. Opening your own attachment can skip that download. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
 
 The disk cache can grow as you send or view media, up to the space available on your device. Themes and cosmetics reuse matching images. Rble can rebuild their previews from a cached original. Clearing your local cache has no effect on server storage. To see how much space the cache uses or clear it, open the media cache on your device.
 

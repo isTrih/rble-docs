@@ -5,6 +5,7 @@ export const groups = [
     ['intro', '_index.md'],
     ['downloads', 'downloads/'],
     ['connect', 'join/'],
+    ['desktop-guide', 'using/desktop/'],
     ['talk', 'using/voice/'],
     ['mobile', 'using/mobile/'],
     ['chat', 'using/messages/'],

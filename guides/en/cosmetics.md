@@ -6,12 +6,20 @@ For a title such as “🌙 Navigator”, enter text and emoji, choose a text co
 
 ## Edit the catalog
 
-Catalog editing and item grants require separate [permissions](doc:roles). On desktop, go to **装扮 → 管理装扮**. On mobile, open the catalog in the administration center.
+Catalog editing and item grants require separate [permissions](doc:roles). On desktop, click the shield and choose **管理中心 → 装扮管理**. On mobile, open the catalog in the administration center.
 
 1. Add an item, choose a type and enter a name. Titles also need display text. The type stays fixed after saving.
 2. Select **选择图片** and pick a PNG, JPEG or WebP. The client processes the image locally and uploads it directly to object storage. Animated WebP generates a still automatically. Repeating the same upload can reuse an existing object.
-3. Check the preview, dimensions and active status. For advanced styling, expand the manual fields and see the [asset descriptor](doc:assets).
+3. Use the desktop sliders to adjust scale, opacity and position. The preview on the right updates as you work. Expand **高级设置** for other fields and see the [asset descriptor](doc:assets).
 4. Save the item before granting it. Deactivating an item immediately unequips it for everyone.
+
+For a title, pick a swatch or enter a hex color. Select **使用图片底板** if you want artwork behind the text. Check contrast on the preview card.
+
+![Choosing a violet title with an emoji and previewing it on a member card](../../site/assets/studio-title.png)
+
+For a chat bubble, the nine-slice insets protect the corners when the bubble stretches. Padding sets the space around the text. Both sets use top, right, bottom and left order. Use the eye icon to inspect the artwork and guides. Toggle between short and long messages with the chat icon to check the corners and link color. For an avatar frame, add and reorder layers.
+
+![Editing nine-slice insets and viewing a chat bubble on desktop](../../site/assets/studio-bubble.png)
 
 | Type | Main style fields |
 |---|---|

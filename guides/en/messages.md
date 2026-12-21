@@ -10,6 +10,14 @@ Subscribe to [events](doc:events) and update by channel instance and message ID.
 
 On `voice_required`, wait for admission on this device. On `channel_changed`, fetch the directory again and evict the previous instance. Never automatically resend an old draft to another channel.
 
+## Image geometry and photo stacks
+
+At [direct upload](doc:media), send the primary image dimensions after orientation correction and compression. On send or edit, each image in `body.attachments` still carries only `kind` and `upload_id`. When reading history, deltas, pins or a topic opener, look for the optional read-only `content.image_sizes` array. A 1920 by 1080 image can have an entry such as `{"upload_id":42,"width":1920,"height":1080}`.
+
+Match by `upload_id`, compute `width / height` and reserve space before requesting the thumbnail. Use a stable placeholder if the entry is missing or either dimension falls outside 1–8192. Replace only the image on decode. Existing messages require no rewrite. Omit this field from edits.
+
+A message can have up to four attachments. Display two photos on their own side by side. Group three or more uploaded photos into a fixed-size stack in attachment order. Keep videos and external links separate. Use the selected upload ID for viewing, navigation and forwarding.
+
 ## Send and reply
 
 Send this shape to `POST /api/v1/channels/{channel}/messages`. Generate a new random `nonce` of 16 to 64 letters, digits, hyphens or underscores. Retry with the same nonce to get the same ID for that author and channel. Each author may send up to 60 messages per minute.

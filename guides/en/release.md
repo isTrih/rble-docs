@@ -4,7 +4,7 @@ For installation steps, see [downloads](doc:downloads). Beginning with desktop p
 
 ## Checks and downloads
 
-Desktop checks shortly after launch. Android checks in the foreground. Clients check again about every six hours and retry after about 15 minutes on failure. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
+Desktop preview 15 and later check about 12 seconds after startup and every 30 minutes. Android checks in the foreground about every six hours. A failed check retries after about 15 minutes. About also offers a manual check. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
 
 From desktop preview 6 and Android build 7, the build selects `preview`, `beta` or `stable`. Public previews read `updates-preview-v3.json`. Desktop previews 4 and 5 and Android builds 5 and 6 still use `updates-v2.json`. Desktop preview 3 reads `desktop-v1.json` from the website.
 
@@ -33,10 +33,12 @@ Upgrading from desktop preview 7 to 8 takes 7,149,970 bytes on Windows and 7,018
 
 ## Installation
 
+From desktop preview 15, only an explicit **立即安装** can interrupt a call. After rechecking the package and voice state, the client stores one short-lived return record in the operating system credential store. Relaunch arguments contain only a flag. The new process checks the server, account, target build, room instance and permissions. It leaves calls on other devices alone. See [updating during a call](doc:desktop-guide).
+
 | Platform | Behavior |
 |---|---|
 | Windows x64 | When voice is idle, drafts are resolved and transfers are finished, the installer waits for the old process to exit, replaces the app silently and relaunches it. The preview EXE has no Windows code signature. |
-| macOS 26+ on Apple silicon | Choose **退出并安装** to open the system installer. The app and both PKG variants are signed, notarized and verified individually. |
+| macOS 26+ on Apple silicon | Choose **立即安装** to open the system installer. The app and both PKG variants are signed, notarized and verified individually. |
 | [Android](doc:android) ARM64 | Rble verifies the package name, increasing build number and signing certificate. Only an explicit choice opens system permissions or the package installer. |
 | iOS | Install full builds using TestFlight. |
 

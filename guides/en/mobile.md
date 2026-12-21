@@ -4,6 +4,8 @@ Use the signed APK on Android 10 or later with a 64-bit ARM operating system. On
 
 A short tone plays when another person joins your current call. Joining, switching rooms and loading the initial roster are silent. To turn it off, disable **同频道入场提示音** in the phone’s voice settings or **入场提示音** on desktop.
 
+An icon by a message identifies the sending platform. The voice list shows the platform handling the call. [See the icons and image previews](doc:chat).
+
 ## Join a channel
 
 Tap a chat for [messages or topics](doc:chat). Tap its title or long-press the list entry to see details. Double-tap a voice room or use its headphones button to join. For the default room, use **加入默认语音** under your avatar on iPhone or the headphones above the chat list on Android. Headings group rooms. Each account can talk on one device at a time. Confirming a handoff ends the previous call.
@@ -62,10 +64,14 @@ Open TestFlight, choose Rble and tap **Send Beta Feedback**. Include your iPhone
 
 ## Use Apple Watch independently
 
+watchOS can display its own call screen or status indicator. Rble supplies “Rble · channel name” as the title. Use the mic and leave buttons inside Rble. When reporting audio gaps, mention your network and whether a Bluetooth headset was connected.
+
 Install a Rble 0.2.0 beta containing the watch app in TestFlight on iPhone. Check that it is installed on Apple Watch, open Rble on the watch and sign in to the same community. Each device stores its own session. Use Wi-Fi or an active cellular plan on a cellular watch.
 
 1. Open chats to see recent messages, topics and voice participants. Filter unread conversations at the top right. Type or dictate a reply in a chat.
 2. Select **加入语音**. Allow microphone access and unmute to speak. With access denied you can listen only. The call shows participant count, elapsed time and transport.
 3. If the phone is already in a call, confirm **接手通话** to transfer it to the watch. Reading and sending text leave phone audio connected. To change rooms on the watch, end the current call first.
+
+Starting with build 26, tap a picture in a message to see its thumbnail. Use the arrows to browse a stack. During calls the watch uses only thumbnails already cached for this account. It loads new ones after the call. Use a phone or computer to zoom the full image, play video or forward a picture.
 
 The watch uses the system calling service. Availability varies by device, region and network. If the system declines a call, you can still send and receive messages on the watch. Use the phone for voice and report the error number if shown, watch model, OS version, headset and network type.

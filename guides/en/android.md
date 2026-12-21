@@ -25,6 +25,8 @@ Joining voice starts a media playback foreground service. Android 11 and later a
 
 Short-lived sessions live in memory. With remembered sign-in, Android Keystore and AES-GCM protect the rotating renewal credential, binding it to the hostname. Signing out removes it.
 
+Build 18 prefers low-latency AAudio through Oboe at 48 kHz, requests 10 ms capture callbacks and fills the actual playback buffer size. It can fall back to CPAL. For interrupted audio, note who heard the gaps and check device underruns and network loss in local diagnostics.
+
 ## Test coverage
 
 Isolated ARM64 emulators on Android 10, 11, 14 and 17 cover pre-login checks, denied microphone access, interrupted playback, registration, UDP, switching rooms, quoted replies and background return. Verify Bluetooth, calls, game load, vendor power saving and mouth-to-ear latency on hardware. See [distribution plans](doc:release) for future updates.

@@ -24,6 +24,12 @@ For Mac distribution, sign the embedded `RbleMedia` helper first, then sign and 
 
 A portrait login window opens first. The main window, tray and compact floating window share a session. Push to talk defaults to F8. Change the binding if another app owns it. Releasing the key should stop transmission immediately. Check microphone access before testing [shortcuts](doc:shortcut).
 
+## Media and updates
+
+Slint renders chat. A supported Bilibili link in the viewport gets a system WebView2 or WKWebView child. The client releases it offscreen, behind a modal, in game mode or when the window hides. Cross-built Windows installers include a verified x64 WebView2 loader. The original link stays available if the runtime is missing.
+
+Downloads, patching and verification run independently of voice. See [update verification and installation](doc:release). Exercise active drafts, lost access, a call change during verification and a same-account relaunch in the local preview environment.
+
 ## Test during a game
 
 Put the channel on the second screen and a full-screen game on the primary screen. Try automatic detection and manual game mode. Verify that the speaking indicator repaints on transitions. Measure GPU submissions and memory as you minimize and restore the window. Run the [voice latency tests](doc:latency) as well. Preview screenshots cannot measure game frame times or driver overhead.

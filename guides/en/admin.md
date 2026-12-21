@@ -1,6 +1,6 @@
 # Manage a community
 
-Open the top-left menu in the chat list on Windows, Mac or Android. On iPhone, tap your avatar instead. Select **管理中心** (Management). You only see tools your account can use.
+On Windows and Mac, select the shield on the left to open **管理中心** (Management). On Android, use the top-left menu in the chat list. On iPhone, tap your avatar. You only see tools your account can use.
 
 In **成员管理**, verify the member number and select **全服禁麦** to block speaking on all channels and devices. Listening stays available. **解除禁麦** lifts the restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
 

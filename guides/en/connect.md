@@ -30,4 +30,4 @@ Select a channel for messages and its title for announcements and voice particip
 
 In the main channel and rooms with text enabled, you can [send messages, reply and see pins](doc:chat). Voice-only rooms have no message box.
 
-Select the red phone **离开语音** to end the call. Closing the main window may leave voice connected in the tray. On a shared computer, also select **退出登录** from the top-left menu.
+Select the red phone **离开语音** to end the call. Closing the main window may leave voice connected in the tray. On a shared computer, also select **退出登录** from your avatar at the bottom left.
