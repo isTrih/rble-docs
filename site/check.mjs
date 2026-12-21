@@ -182,6 +182,20 @@ if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
     const validate=ajv.compile({components:api.components,$ref:'#/components/schemas/'+schema})
     if(!validate(example))throw Error(schema+' '+ajv.errorsText(validate.errors))
   }
+  // Chat and member cards expose the same public title fields. Private
+  // equipment adds ownership details that must not leak into either.
+  const {MemberCards,Message}=api.components.schemas
+  const title={id:1,asset_id:1,revision:1,label:'Rble'}
+  for(const equipment of [Message.properties.equipment,MemberCards.properties.members.items.properties.equipment]){
+    const validate=ajv.compile(equipment.properties.title.items)
+    assert(validate({...title,image_only:true}))
+    assert(validate({...title,text_only:true,color:'#274267',background_color:'#EDF5FFCC'}))
+    assert(!validate({...title,grant_id:1}))
+    assert(!validate({...title,background_color:'#123'}))
+  }
+  for(const lang of languages)for(const field of ['image_only','text_only','background_color']){
+    assert(books[lang].assets.html.includes('<code>'+field+'</code>'),lang+' '+field)
+  }
   for(const methodPath of usedPaths){
     const [method,route]=methodPath.split(' ')
     assert(api.paths[route]?.[method],methodPath)
