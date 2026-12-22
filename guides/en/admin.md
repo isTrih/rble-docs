@@ -2,9 +2,9 @@
 
 On Windows and Mac, select the shield on the left to open **管理中心** (Management). On Android, use the top-left menu in the chat list. On iPhone, tap your avatar. You only see tools your account can use.
 
-Open the active channel’s voice roster and choose the ellipsis or mute icon beside a participant. On desktop, you can also use the expanded voice overlay. **管理员闭麦** blocks sending voice across channels and devices. Listening stays available. **解除管理员闭麦** lifts that restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
+In the active voice roster, select the microphone beside a participant to toggle server mute. Use the separate move arrow to pick another voice channel. On desktop, you can also use the expanded voice overlay. **管理员闭麦** blocks sending voice across channels and devices. Listening stays available. **解除管理员闭麦** lifts that restriction. Personal mute, OS permissions and channel rules still apply. This requires user management permission and higher role priority. You cannot mute yourself or the Owner.
 
-![Voice moderation menu in the floating roster with server mute and room transfer](../../site/assets/voice-actions.png)
+![Choosing the destination channel after selecting the move arrow in the floating roster](../../site/assets/voice-actions.png)
 
 ## Find the right tool
 
@@ -20,7 +20,7 @@ Starting with desktop preview 11, Windows and Mac open a separate management win
 | Reset a password, sign someone out, disable or enable an account | Confirm the target on the member page. Deliver the one-time reset code privately. |
 | Invite a member | Open **邀请码**, set a lifetime and use count, then share the invitation privately. You can revoke it early. |
 | Delegate tasks | Create a role in **角色与权限** and assign it on the member page. Use **权限覆写** for individual channel rules. |
-| Set the default voice room, groups and announcements | Open **频道与论坛**. Use a single emoji for the channel icon or leave it blank. Headings organize the list. Forums only carry text and attachments. |
+| Set the default voice room, groups and announcements | Open **频道与论坛**. Select **上传频道头像** for a picture and optionally choose a fallback emoji. Headings organize the list. Forums only carry text and attachments. |
 | Grant a badge or title | In **装扮库**, provide a still and optional animation. Grant, expire or revoke it on the member page. |
 | Set a theme or welcome message | Open [Client configuration](doc:config-cloud), add a rule and preview it before publishing. Set an end time or restore an earlier revision. |
 | Announce an update | Open [版本分发](doc:release), preview the signed manifest for a channel and confirm. |

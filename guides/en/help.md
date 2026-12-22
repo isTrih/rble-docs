@@ -20,11 +20,11 @@ Check that you entered the server that issued the invitation. An invite may have
 
 ## Teammates cannot hear me
 
-Make sure your microphone is on. With global push to talk enabled, hold your chosen key while speaking. Check system microphone access for Rble and choose the right input under [audio and display](doc:talk). If the local test is also silent, check your headset’s physical mute switch.
+Make sure your microphone is on. With global push to talk enabled, hold your chosen key while speaking. Check system microphone access for Rble and choose the right input under [voice and audio](doc:talk). If the local test is also silent, check your headset’s physical mute switch.
 
 ## I cannot hear people or the sound cuts out
 
-Turn on playback and select the right output. If just one person is silent, select their name and check their volume. Try wired headphones or another network for choppy audio. In **音频与显示**, choose **刷新** and note packet loss and device buffer errors.
+Turn on playback and select the right output. If just one person is silent, select their name and check their volume. Try wired headphones or another network for choppy audio. Under **缓存与诊断**, check packet loss, concealed audio and device buffer errors.
 
 On iPhone, disconnecting a wired or Bluetooth headset silences both playback and the mic. Reconnect, turn on the speaker first and unmute when ready. After a call interruption, iOS may allow playback to resume. The microphone stays muted. When [sending TestFlight feedback](doc:mobile), mention which device played the audio.
 
@@ -38,12 +38,12 @@ Check your [local media cache](doc:chat), then open a received attachment, close
 
 ## Export local diagnostics
 
-Open **本机诊断** in desktop sound and display settings or in mobile settings. Enable recording, reproduce the problem and export the log. Only the latest 1 MiB of runtime state stays on the device. Review the file before deciding whether to share it. You can clear the log at any time.
+Open **本机诊断** under **缓存与诊断** on desktop or in mobile settings. Enable recording, reproduce the problem and export the log. Only the latest 1 MiB of runtime state stays on the device. Review the file before deciding whether to share it. You can clear the log at any time.
 
 If the problem persists, tell your operator the time, operating system, app version and steps that led to the error. Hide addresses, accounts, invites and private messages before sharing a screenshot.
 
 ## Where are desktop settings?
 
-In preview 16 or later, click the gear at the bottom left or use `Ctrl+,` on Windows or `⌘,` on Mac to open [settings](doc:desktop-guide#s2). Look next to the headset before joining voice, or next to the speaker during a call.
+In preview 19 choose **设置** from your top-left avatar or use `Ctrl+,` on Windows or `⌘,` on Mac to open [settings](doc:desktop-guide#s2). In previews 16–18, look for the gear at the bottom left.
 
 If you see a sliders icon, use it for audio and display. On preview 15, click your avatar and select **关于与更新** to check for updates.

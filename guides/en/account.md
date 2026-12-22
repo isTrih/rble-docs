@@ -1,10 +1,22 @@
 # Profile, cosmetics and devices
 
-Select the gear in the lower left of the desktop app. Under **设置** (Settings), choose **个人资料** (Profile), **我的装扮** (Cosmetics) or **登录设备** (Devices). You can also open settings from your avatar or the community name. On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics.
+Select your avatar in the upper left of the desktop app. Under **设置** (Settings), choose **个人资料** (Profile), **我的装扮** (Cosmetics) or **登录设备** (Devices). On iPhone tap your avatar and choose **我的设置**. On Android open the top-left menu and tap **我的**. Each community has its own accounts and cosmetics.
 
 ## Change your nickname and bio
 
-Open **个人资料**, change your nickname or bio, then select **保存资料**. Keep using your original username to sign in. The top of this page shows your level and experience.
+Open **个人资料**, change your nickname or bio, then select **保存资料**. The top of this page shows your level and experience.
+
+Sign in with the account name shown after `@` on your profile. Leave out the `@` when typing it. Nicknames can change independently.
+
+Under **资料卡封面** choose **更换封面** and pick a landscape picture. Your personal cover stays in place when you remove a cosmetic frame. The frame surrounds the entire card.
+
+Click a teammate’s avatar to see their profile. The card shows their away status, titles, up to three badges and available client information. For example, `win-0.2.0(19)` means Windows preview 19. Choose **消息** to open a direct conversation.
+
+![Profile with a personal cover, away marker, direct message button and app version](../../site/assets/member-card.png)
+
+Select the extra badge count to open a separate badge page. The back arrow returns to the profile.
+
+![Dedicated badge page with icons and names in display order](../../site/assets/member-badges.png)
 
 ## Wear titles and badges
 
@@ -12,7 +24,7 @@ Choose **佩戴** to wear an item or **取下** to remove it. Wear several title
 
 On Windows and Mac, select the palette at the lower left, then **组合试穿**. Preview your avatar, title, badges and bubble together. Arrange the badges and select **佩戴这套** to share the result. **取消试穿** restores your previous outfit.
 
-If the list is empty, try **刷新** and ask an administrator to check your grants and their expiry. Preview your items here. You can also switch avatars, frames, chat bubbles, profile backgrounds and interface backgrounds. Game mode keeps the static artwork. Bubbles appear in chat and direct messages. Forum replies retain their numbered layout.
+If the list is empty, try **刷新** and ask an administrator to check your grants and their expiry. Preview your items here. You can also switch avatars, frames, chat bubbles, profile frames and interface backgrounds. Game mode keeps the static artwork. Bubbles appear in chat and direct messages. Forum replies retain their numbered layout.
 
 ## Stay signed in and remove devices
 

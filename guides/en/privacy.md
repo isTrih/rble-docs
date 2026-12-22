@@ -8,7 +8,9 @@ The server uses your account, salted password hash, device ID, platform and vers
 
 The server records connection times and IP addresses for security audits and offline region lookup. You can view your own [connection history](doc:account). In the default community, only the built-in Owner can view another member’s full IP address. The server periodically removes connection records older than 90 days. Separate retention rules apply to server backups.
 
-Members can see the platform that sent a message and the platform currently connected to voice. The community records Windows, Mac, Android, iOS or watchOS. Messages and regular rosters omit device identifiers, OS versions and credentials. Editing preserves the original platform.
+Members can see the platform that sent a message and the platform currently connected to voice. The community records Windows, Mac, Android, iOS or watchOS. Profiles can show your away status, cover, platform and app version including the build number. They omit device identifiers, OS versions and credentials. Editing preserves the original platform.
+
+Selecting an external link sends it directly to the system. Browsing or downloading online fonts on desktop can share your network address with ZeoSeven or the font provider.
 
 ## Voice and lock screen
 

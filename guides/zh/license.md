@@ -10,4 +10,6 @@
 
 ## 字体、图标和截图
 
-网站拉丁文字使用 Manrope，按 SIL Open Font License 1.1 分发。图标来自 [Lucide](https://lucide.dev/)。截图由 Rble 桌面预览渲染，人物和会话均为合成示例。表情来自 [OpenMoji](https://openmoji.org/)，版权所有者为 OpenMoji 贡献者，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。表情作品的改编应署名、注明变更并遵循相同许可。
+网站拉丁文字使用 Manrope，按 SIL Open Font License 1.1 分发。图标来自 [Lucide](https://lucide.dev/)。截图由 Rble 桌面预览渲染，人物和会话均为合成示例。桌面截图使用 [Nowar Rounded](https://github.com/nowar-fonts/Nowar-Rounded)（SIL OFL 1.1）与 Toss Team 提供的 [Toss Face](https://toss.im/tossface/copyright) 表情。
+
+旧版截图的表情来自 [OpenMoji](https://openmoji.org/)，版权所有者为 OpenMoji 贡献者，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。表情作品的改编应署名、注明变更并遵循相同许可。

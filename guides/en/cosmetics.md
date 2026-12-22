@@ -20,18 +20,25 @@ Choose **文字** to set separate text and background colors. **纯图片** disp
 Upload a bubble with the tail pointing right, as you would see your own message. Other people see the artwork mirrored horizontally. Text stays upright. Transparent pixels reveal the conversation background. Set opacity to 100% to preserve the original colors.
 
 1. Drag **字** to the desired text position. Resize its square with the round handle at the lower right. A larger sample character makes the artwork smaller relative to the text. Chat font size stays the same.
-2. Drag two horizontal and two vertical guides to set the stretch area. Corners stay fixed, the top and bottom stretch horizontally, and the sides stretch vertically. The center expands with the message. Use the separate white grips when lines are close.
+2. Drag two horizontal and two vertical guides to set the stretch area. By default corners stay fixed, the top and bottom stretch horizontally, and the sides stretch vertically. The center expands with the message. Use the separate white grips when lines are close.
 3. Choose **文字色** for body text and **链接色** for links. Compare short and long messages and check the corners and tail. Click the eye icon to enlarge the artwork.
 
 ![Editing nine-slice insets and viewing a chat bubble on desktop](../../site/assets/studio-bubble.png)
 
 | Type | Main style fields |
 |---|---|
-| Avatar, profile and UI backgrounds | Static base, optional animation and render settings |
+| Avatar and UI backgrounds | Static base, optional animation and render settings |
+| Profile frame | Full-card overlay, outset, text color and optional fixed regions |
 | Badge | Icon, description and sort order |
 | Title | Standalone image, text with independent colors, or text over a plate |
 | Avatar frame | Up to four extra layers, scale and offset |
 | Chat bubble | Nine-slice insets, padding, text and link colors, optional corner |
+
+Bubbles and profile frames have independent toggles for four corners and a section on each edge. For a crown at the top, turn on **上边** and drag both handles to bracket the crown. When the card grows, the pattern on either side stretches and the crown keeps its proportions.
+
+For **资料卡边框**, leave the middle transparent so the avatar, name and controls stay visible. Adjust the outset to let artwork extend beyond the whole card. Choose a readable text color. Members can replace their personal cover without changing the frame.
+
+![Full profile frame with a crown and corner ornaments extending beyond the card](../../site/assets/profile-frame.png)
 
 ## Grant items to a group
 

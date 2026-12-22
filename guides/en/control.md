@@ -28,7 +28,7 @@ Request a move with `UserState.channel_id`. Wait for server confirmation before 
 
 ## Avatars and moderation in the roster
 
-An optional `portrait` contains only the avatar reference and equipped avatar and frame. Reuse cached artwork by revision. Open a private conversation with the account ID when the user selects another member’s avatar. Direct message previews identify the other member with `peer_id`.
+An optional `portrait` contains only the avatar reference and equipped avatar and frame. Reuse cached artwork by revision. Open a profile when the user selects a member’s avatar. Use the account ID to start a private conversation when they choose **消息**. Direct message previews identify the other member with `peer_id`.
 
 Show moderation controls only when the roster entry carries a boolean `managed_mute`. A value of `false` means the member can be moderated and has no server mute. Hide these controls when the field is absent. Role names and local microphone state do not establish permission. Send `{"muted":true}` to `PUT /api/v1/admin/users/{id}/voice-mute` to restrict speaking. Sending `false` only lifts the moderator restriction. The server rechecks permission on every request.
 

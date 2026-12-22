@@ -4,7 +4,7 @@ For installation steps, see [downloads](doc:downloads). Beginning with desktop p
 
 ## Checks and downloads
 
-Desktop preview 15 and later check about 12 seconds after startup and every 30 minutes. Android checks in the foreground about every six hours. A failed check retries after about 15 minutes. For a manual check on the latest desktop build, click the gear at the bottom left and choose **关于与更新**. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
+Desktop preview 15 and later check about 12 seconds after startup and every 30 minutes. Android checks in the foreground about every six hours. A failed check retries after about 15 minutes. For a manual check on the latest desktop build, click your top-left avatar and choose **关于与更新**. No community account is required. Network I/O, verification and patching run outside the voice executor. iOS updates come through TestFlight.
 
 From desktop preview 6 and Android build 7, the build selects `preview`, `beta` or `stable`. Public previews read `updates-preview-v3.json`. Desktop previews 4 and 5 and Android builds 5 and 6 still use `updates-v2.json`. Desktop preview 3 reads `desktop-v1.json` from the website.
 
@@ -18,7 +18,7 @@ Clients reuse local files with matching digests. A new set takes effect only aft
 
 ## Why did my teammate get an update first?
 
-Each platform has a start time and rollout percentage. Your installation picks a random group locally and keeps it across checks. The update service never needs your account or device ID. Once the rollout starts, builds below the minimum get the update regardless of group. A required update can restrict new logins only after the installer has been downloaded and verified. Current calls and drafts are preserved.
+Windows, Mac and Android can ship independently. Each platform has its own build number, start time and rollout percentage. Your installation picks a random group locally and keeps it across checks. The update service never needs your account or device ID. Once the rollout starts, builds below the minimum get the update regardless of group. A required update can restrict new logins only after the installer has been downloaded and verified. Current calls and drafts are preserved.
 
 ## Incremental installers
 

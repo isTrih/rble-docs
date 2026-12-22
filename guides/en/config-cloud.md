@@ -10,7 +10,7 @@ Classic, Mint and Sunset ship with the app. If the requested preset needs a newe
 
 ## Publish an event theme
 
-1. Open **客户端云控** from mobile management, the settings icon in the desktop sidebar or the [web console](doc:console). Confirm the server and your [publish permission](doc:roles).
+1. Open **客户端云控** from mobile management, the shield in the desktop sidebar or the [web console](doc:console). Confirm the server and your [publish permission](doc:roles).
 2. Add a rule with a stable ID such as `league`. For a first trial, target your account or device. Pick a welcome message, accent color and icon, then save to the draft.
 3. Preview locally or choose a device. Check the matching rules and the merged result. Previewing another member requires both member lookup and account management. Other members still see the current theme.
 4. For a scheduled event, select local start and end times on mobile or in the console. Simulate dates on both sides of the window. Check the audience and rollout percentage, then publish and confirm.

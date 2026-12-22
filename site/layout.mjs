@@ -206,7 +206,7 @@ ${modal}
           ${article('connect',t('登录并加入语音','Sign in and join voice')+icon('arrow-right'),'text-link')}
         </div>
         <figure><img src="${base}desktop.png" alt="${t('Rble 桌面双栏会话、当前说话人和公共置顶消息','Rble desktop showing two columns, the active speaker and a pinned message')}" width="${imageWidth}" height="${imageHeight}">
-          <figcaption>${t('桌面预览版 · 示例数据','Desktop preview · Example data')} · ${article('license','OpenMoji &amp; Lucide')}</figcaption>
+          <figcaption>${t('桌面预览版 · 示例数据','Desktop preview · Example data')} · ${article('license','Toss Face &amp; Lucide')}</figcaption>
         </figure>
       </div></section>
       <section class="paths wrap"><h2>${t('使用指南','User guide')}</h2>

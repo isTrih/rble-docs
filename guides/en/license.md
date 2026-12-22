@@ -10,4 +10,6 @@ Voice and container repositories retain their respective upstream licenses. Pack
 
 ## Fonts, icons and screenshots
 
-Manrope supplies Latin text under SIL Open Font License 1.1. Icons come from [Lucide](https://lucide.dev/). The Rble desktop preview renders synthetic people and messages. Emoji by [OpenMoji](https://openmoji.org/) are copyright OpenMoji contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the artwork, indicate changes and share adaptations under the same license.
+Manrope supplies Latin text under SIL Open Font License 1.1. Icons come from [Lucide](https://lucide.dev/). The Rble desktop preview renders synthetic people and messages. Current screenshots use [Nowar Rounded](https://github.com/nowar-fonts/Nowar-Rounded) under SIL OFL 1.1 and [Toss Face](https://toss.im/tossface/copyright) emoji by Toss Team.
+
+In older screenshots, emoji by [OpenMoji](https://openmoji.org/) are copyright OpenMoji contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the artwork, indicate changes and share adaptations under the same license.

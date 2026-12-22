@@ -10,7 +10,9 @@ Add section titles, order them and put each channel in at most one section. A la
 
 ## Edit the profile
 
-Use a nickname of up to 48 characters, an optional emoji, a 512-character announcement and a 1024-character description. Clear the nickname to restore the native name. Authorized participants can send [messages](doc:messages) in the main and mixed rooms. Voice-only mode hides the composer and rejects writes on the server.
+Allow up to 48 characters for the nickname, 512 for the announcement and 1024 for the description. In **频道与论坛**, choose a channel, select **上传频道头像** or **更换头像**, pick a picture and save. Select **恢复图标** and save to restore the optional fallback emoji. Clear the nickname to restore the native name. Authorized participants can send [messages](doc:messages) in the main and mixed rooms. Voice-only mode hides the composer and rejects writes on the server.
+
+Changing the image requires `CHANNELS_MANAGE`. Request a `channel_icon` upload with the channel instance in `channel`. Use a square still up to 2048 pixels per side and 4 MiB. After confirmation, submit the operator’s `upload_id` for this channel as `icon_upload_id` with the profile and current revision. Omit it to keep the current image or send `0` to remove it. Listings and details include the reference. Reads enforce channel visibility.
 
 The default destination still respects [voice ACLs](doc:acl). The client gates transmission until the move is confirmed and preserves mic and speaker preferences. Test the default with a regular account.
 

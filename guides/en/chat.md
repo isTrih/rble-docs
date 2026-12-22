@@ -6,7 +6,7 @@ On mobile, **会话** (Chats) keeps community channels under their group heading
 
 ## Browse or move
 
-The [desktop sidebar](doc:desktop-guide) opens on grouped channels, with participants listed under each active voice room. The speech bubbles open direct messages. The @ icon collects unread messages and mentions. Click the search field for filters. Press `Esc` or the cross to exit search. Open the chat title for announcements, the description and participants. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
+The [desktop sidebar](doc:desktop-guide) opens on grouped channels, with participants listed under each active voice room. Direct conversations appear below channels in **消息**. The @ icon collects unread messages and mentions. Click the search field for filters. Press `Esc` or the cross to exit search. Open the chat title for announcements, the description and participants. Double-click a voice room or use its headphones button to [join voice](doc:connect). Moving keeps your mic and speaker choices.
 
 ![Reading a forum while talking in a different voice room](../../site/assets/forum.png)
 
@@ -18,7 +18,7 @@ On a phone, swipe a message left and release after the haptic feedback to reply.
 
 On mobile, the keyboard closes after a successful send. A failed send keeps your draft. Switch between channels, direct messages and topics to pick up where you left off. Recent drafts and reading positions last for the current session. Save anything important before signing out.
 
-Tap the magnifying glass or press `Ctrl + F` on Windows or `⌘ + F` on Mac to search messages loaded in this conversation. Load earlier messages to expand the search up to 256 messages. On desktop, use `Enter` and `Shift + Enter` to cycle through matches and `Esc` to close.
+Tap the magnifying glass or press `Ctrl + F` on Windows or `⌘ + F` on Mac to search messages loaded in this conversation. Scroll to the top on desktop to load earlier messages automatically. Search covers up to 256 loaded messages. On desktop, use `Enter` and `Shift + Enter` to cycle through matches and `Esc` to close.
 
 While you read earlier messages, new arrivals leave your place intact. The down arrow counts new arrivals. Select it to catch up or press `Ctrl + End` in the desktop composer. Sending a new message takes you to the latest messages once the server confirms it. Editing an earlier message keeps your place.
 
@@ -35,7 +35,15 @@ Begin a line with `#` followed by a space for a bold heading. A message can cont
 
 Choose **编辑** to edit a message or **撤回** to withdraw it. Withdrawal clears its pin and quoted preview. Only authorized bots and plugins can send notification cards.
 
-Desktop, mobile and Apple Watch recognize plain `https://`, `http://` and app links. Check the full destination before confirming. The device needs an app that supports the link. Addresses in code remain plain text.
+Desktop, mobile and Apple Watch recognize plain `https://`, `http://` and app links. Check the source first. Selecting a link hands it directly to the system. The device needs an app that supports the link. Addresses in code remain plain text.
+
+On desktop, right-click a blue link and choose **复制链接**. If there are several links, pick the one you want. Choose **选择文本** to copy the surrounding text too.
+
+![Right-click menu for copying a link or selecting text](../../site/assets/link-menu.png)
+
+Recognized NetEase UU Remote invitations appear as cards on desktop and phones. Copy the ID or code separately, or select **发起远程协助**. Everyone who receives the original invitation can use its code even though it is masked on the card. Share it privately with someone you trust and verify their identity first.
+
+![Remote assistance example with a fictional device number and a masked code](../../site/assets/remote-assist.png)
 
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
@@ -69,7 +77,7 @@ The disk cache can grow as you send or view media, up to the space available on 
 
 | Device | Menu |
 |---|---|
-| Windows and Mac | 设置 → 音频与显示 → 媒体缓存 → 清理缓存 |
+| Windows and Mac | 设置 → 缓存与诊断 → 媒体缓存 → 清理缓存 |
 | iPhone | 头像 → 我的设置 → 媒体缓存 |
 | Android | 主菜单 → 我的 → 媒体缓存 |
 
