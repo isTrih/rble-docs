@@ -44,6 +44,6 @@ If the problem persists, tell your operator the time, operating system, app vers
 
 ## Where are desktop settings?
 
-In preview 19 choose **设置** from your top-left avatar or use `Ctrl+,` on Windows or `⌘,` on Mac to open [settings](doc:desktop-guide#s2). In previews 16–18, look for the gear at the bottom left.
+In preview 19 and later, choose **设置** from your top-left avatar or use `Ctrl+,` on Windows or `⌘,` on Mac to open [settings](doc:desktop-guide#s2). In previews 16–18, look for the gear at the bottom left.
 
 If you see a sliders icon, use it for audio and display. On preview 15, click your avatar and select **关于与更新** to check for updates.

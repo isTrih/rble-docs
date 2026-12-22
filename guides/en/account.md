@@ -10,7 +10,7 @@ Sign in with the account name shown after `@` on your profile. Leave out the `@`
 
 Under **资料卡封面** choose **更换封面** and pick a landscape picture. Your personal cover stays in place when you remove a cosmetic frame. The frame surrounds the entire card.
 
-Click a teammate’s avatar to see their profile. The card shows their away status, titles, up to three badges and available client information. For example, `win-0.2.0(19)` means Windows preview 19. Choose **消息** to open a direct conversation.
+Click a teammate’s avatar to see their profile. The card shows their away status, titles, up to three badges and available client information. For example, `win-0.2.0(20)` means Windows preview 20. Choose **消息** to open a direct conversation.
 
 ![Profile with a personal cover, away marker, direct message button and app version](../../site/assets/member-card.png)
 

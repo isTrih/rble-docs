@@ -22,9 +22,13 @@ If the key is already taken, choose a different combination. On a Mac, you may n
 
 ## Reduce noise and echo
 
-When a low rumble follows someone’s voice, ask the speaker to turn on **麦克风低频过滤**. It attenuates frequencies below 105 Hz even during speech. **收听时过滤低频** applies a local filter to all voices you hear. Turn it off if deeper voices sound thin.
+**If others hear a buzz from your mic**, enable **背景降噪** (background noise suppression) on the device sending the audio. It detects steady 50 Hz hum and higher harmonics alongside fan and air conditioner noise. This is available from desktop preview 20, iPhone build 34 and Android build 23. Apple Watch build 34 automatically filters outgoing hum.
 
-Enable **背景降噪** for steady noise from fans or air conditioning. If others hear themselves, use headphones or lower your speaker volume and check **消除回声**. The pre-login test has its own suppression switch and does not change your call settings.
+For desk vibrations or wind, also enable **麦克风低频过滤** (mic low cut). It attenuates sounds below 105 Hz and also checks for electrical hum. With both options enabled, the hum filter runs once. If your voice sounds thin, try leaving only background noise suppression on.
+
+**If you hear a buzz from someone else**, enable **收听时过滤低频** on desktop or **收听时过滤低频和嗡声** on your phone. This local playback filter affects all the voices you hear. It leaves everyone else’s audio unchanged.
+
+If others hear themselves, use headphones or lower your speaker volume and check **消除回声**. The pre-login test has its own suppression switch and does not change your call settings.
 
 ## Game mode and the floating window
 
