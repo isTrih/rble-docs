@@ -45,6 +45,16 @@ Recognized NetEase UU Remote invitations appear as cards on desktop and phones. 
 
 ![Remote assistance example with a fictional device number and a masked code](../../site/assets/remote-assist.png)
 
+**Invite someone to a table**
+
+Room cards require desktop preview 21, Android build 24, or iPhone and Apple Watch build 35 or later.
+
+Copy the invitation from the DEND lobby into a channel, direct message or forum post. The card shows the game, host and occupied seats. Choose **加入房间** on a green card to join. A full table or a game in progress has a purple **观战** button for spectators. Select the code at the top right on desktop or phone to copy it.
+
+![Example invitations showing one free seat for Mahjong and a Gomoku game open to spectators](../../site/assets/table-invites.png)
+
+A preview never takes a seat. If you include a note, the original text stays above the card. Only the first invitation in a message gets a card. Select **打开原链接** if the table is private, closed or unavailable. The card refreshes periodically. The game page shows the current availability.
+
 To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
 
 Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. On mobile, tap the photo icon. Select multiple pictures at once, up to four attachments in total including videos. Remove individual items above the composer before sending. On desktop, paste a screenshot, a picture copied from a browser or local PNG, JPEG and WebP files with `Ctrl + V` or `⌘ + V`. Wait for thumbnails to appear before sending. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.

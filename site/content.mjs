@@ -28,7 +28,7 @@ md.renderer.rules.table_close = () => '</table></div>\n'
 // Only publish reviewed, local client examples. Markdown cannot request external images.
 export const screenshots = ['desktop.png','desktop-info.png','desktop-settings.png','desktop-groups.png','login.png','sound-check.png','manager.png','forum.png',
   'desktop-fonts.png', 'desktop-folded.png', 'desktop-menu.png', 'member-card.png', 'member-badges.png',
-  'profile-frame.png', 'link-menu.png', 'remote-assist.png',
+  'profile-frame.png', 'link-menu.png', 'remote-assist.png', 'table-invites.png',
   'desktop-members.png', 'desktop-permissions.png', 'reset.png', 'reset-confirm.png',
   'voice-panel.png', 'voice-actions.png', 'studio-bubble.png', 'studio-title.png', 'pictures.png', 'photo-stack.png', 'photo-viewer.png', 'update-ready.png']
 md.renderer.rules.image = (tokens,i) => {

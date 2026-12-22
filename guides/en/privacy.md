@@ -24,6 +24,8 @@ The server stores messages, posts, direct messages, read progress and attachment
 
 Remembered sessions use system-protected storage. You can sign out, revoke devices, [withdraw messages or clear cached media](doc:chat). Clearing local data does not erase the server’s copy. Accounts and content can remain after sign-out. Withdrawal cannot recall other people's copies, backups or publicly available media.
 
+When a DEND invitation is visible, the device requests the published lobby and spectator lists directly over unencrypted HTTP. The lobby can see your network address. Other parties on the network path may read or modify the public lists. Preview requests omit the room code, message text and Rble credentials. The client matches the code locally and keeps preview data in memory. Selecting the action opens a page that includes the room code. Check the invitation source before proceeding.
+
 When a supported Bilibili video link enters view on desktop, iPhone or Android, its embedded player contacts a third-party site. Even before playback, Bilibili may receive a network address, player information and the video identifier. Rble sends no community credentials or chat text to the player. Apple Watch does not load the player.
 
 If you choose Install now during a desktop call, the system credential store holds the server, account number, requested build, timestamp, channel identifiers and mute settings. The first sign-in after the installer relaunches the app reads and removes this record. It expires after 15 minutes. Installer arguments contain no credentials.
