@@ -2,6 +2,8 @@
 
 Use the buttons above for Windows, Mac or Android. Windows and Mac also offer a mirror and a GitHub link. If the mirror reports too many requests (HTTP 429), choose **Direct from Rble**. On iPhone, install through a TestFlight invitation. To join a community, you’ll need its server address and an account or registration code.
 
+Desktop preview 25 keeps the white window frame at the same width. Different shades of blue-gray distinguish the navigation bar, channel list and chat. Rble uses system corners where available on Windows 11. Windows 10 uses a softer edge, though some scaling levels may still show slight jaggedness.
+
 The default server accepts 8 to 128 characters for registration, changes and resets. Existing passwords still work. Older community servers may still require at least 12 characters.
 
 The local photo and video cache has no fixed size limit. Even after a restart, you can reuse cached media when you sign back into the same account and server and still have access. You can [check usage or clear the cache](doc:chat).
@@ -43,13 +45,13 @@ Expand **Show SHA-256 checksum** for your system above. Open PowerShell or Termi
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-24-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-25-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 Rble-0.2.0-24-macos-arm64.pkg
+shasum -a 256 Rble-0.2.0-25-macos-arm64.pkg
 ```
 
 If the checksums differ, keep the file closed. Delete that copy and download again. On desktop, try the original on GitHub. A matching checksum confirms that the bytes match. Your operating system checks the publisher’s signature separately.
@@ -58,7 +60,7 @@ If the checksums differ, keep the file closed. Delete that copy and download aga
 
 Desktop preview 4 and Android build 5 introduce automatic update checks and background downloads from Rble storage. Clients prefer a smaller incremental patch when available. On desktop preview 19 and later, open your top-left avatar and select **关于与更新 → 检查更新**. In previews 16–18 start with the gear at the bottom left. On preview 15 use the avatar menu.
 
-The Windows patch from 23 to 24 is about 9.3 MiB. Rble uses the installed executable to rebuild the new version. You can delete the old installer. If the executable does not match or patch verification fails, Rble downloads the full installer automatically. Leave patch installation to the app.
+The Windows patch from 24 to 25 is about 9.1 MiB. Rble uses the installed executable to rebuild the new version. You can delete the old installer. If the executable does not match or patch verification fails, Rble downloads the full installer automatically. Leave patch installation to the app.
 
 When upgrading from desktop preview 15 or later, choose **立即安装** after verification to leave voice, install the update, reopen Rble and [return to the room](doc:desktop-guide). Checking and downloading leave your call running.
 

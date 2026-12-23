@@ -88,6 +88,8 @@ Long links wrap while copying preserves the URL. Desktop, iPhone and Android loa
 
 Starting with desktop preview 24, iPhone build 38 and Android build 27, a video pauses when it scrolls out of view. Rble keeps up to two recent offscreen players for up to 90 seconds each. Scroll back to the same message and press play to continue. Rble releases these players when you minimize the desktop window, send it to the tray, enter game mode, move the mobile app to the background or sign out.
 
+Starting with desktop preview 25, video stays visible around an open profile card or account menu. Closing the panel keeps the same player in place without reloading.
+
 On slow connections, you can leave the video loading. To reload it manually, choose **视频加载较慢，重新加载** below the desktop player or **加载较慢，重试** on mobile. Reloading can reset playback progress.
 
 ## Manage local media storage

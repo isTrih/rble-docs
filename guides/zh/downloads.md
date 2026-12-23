@@ -2,6 +2,8 @@
 
 Windows、Mac 和 Android 用户可以点上方按钮直接下载。Windows 和 Mac 也可以选择备用镜像或 GitHub 原始下载。若镜像提示请求过多（HTTP 429），请选择「Rble 直连」。iPhone 通过 TestFlight 邀请安装。首次加入社区还需要服务器地址和账号或邀请码。
 
+桌面预览 25 保留了主窗口原有的白框宽度，用浅蓝灰区分导航、频道列表和聊天区。Windows 11 优先使用系统圆角。Windows 10 在圆角边缘增加了颜色过渡，部分缩放比例下仍可能看见轻微台阶。
+
 默认服务器允许注册、改密和重置时使用 8 到 128 个字符的密码。原密码继续有效。其他社区的服务器可能仍要求至少 12 个字符。
 
 图片和视频的本机磁盘缓存不设固定上限。即使重启应用，重新登录同一服务器和账号后，已有权限的内容仍能复用本地副本。可以随时[查看用量或清理缓存](doc:chat)。
@@ -43,13 +45,13 @@ Mac 版使用 Developer ID 签名并通过 Apple 公证。安装包和应用均�
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-24-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Rble-0.2.0-25-windows-x64-setup.exe | Select-Object -ExpandProperty Hash
 ```
 
 **macOS 终端**
 
 ```sh
-shasum -a 256 Rble-0.2.0-24-macos-arm64.pkg
+shasum -a 256 Rble-0.2.0-25-macos-arm64.pkg
 ```
 
 如果校验值不同，请勿打开文件。删除该副本并重新下载。桌面端可改用 GitHub 原始下载。校验值可用来检查文件是否一致，不能代替操作系统的签名验证。
@@ -58,7 +60,7 @@ shasum -a 256 Rble-0.2.0-24-macos-arm64.pkg
 
 桌面预览版 4 和 Android 构建 5 开始，Rble 会自动检查更新并在后台下载。更新包来自官方对象存储，优先下载较小的增量包。从桌面预览版 19 起，点左上角头像，选「关于与更新 → 检查更新」。预览版 16 至 18 可从左下角齿轮进入，预览版 15 从头像菜单进入。
 
-Windows 从 23 升到 24 时，增量包约 9.3 MiB。Rble 用当前安装的主程序合成新版，无需保留旧安装包。主程序不匹配或补丁校验失败时，会自动下载完整包。无需手动打开补丁。
+Windows 从 24 升到 25 时，增量包约 9.1 MiB。Rble 用当前安装的主程序合成新版，无需保留旧安装包。主程序不匹配或补丁校验失败时，会自动下载完整包。无需手动打开补丁。
 
 从桌面预览版 15 或更新版本发起升级时，选择「立即安装」可以在校验成功后退出语音，安装完自动重开并[返回原频道](doc:desktop-guide)。更新检查和下载不会中断通话。
 
