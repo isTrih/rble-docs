@@ -9,7 +9,7 @@ For a title such as “🌙 Navigator”, enter text and emoji, choose text and 
 Catalog editing and item grants require separate [permissions](doc:roles). On desktop, click the shield and choose **管理中心 → 装扮管理**. On mobile, open the catalog in the administration center.
 
 1. Add an item, choose a type and enter a name. For an image-only title the name identifies the item in the catalog. The type stays fixed after saving.
-2. If the item needs artwork, select **选择图片** and pick a PNG, JPEG or WebP. The client processes the image locally and uploads it directly to object storage. Animated WebP generates a still automatically. Repeating the same upload can reuse an existing object.
+2. If the item needs artwork, select **选择图片** and pick a PNG, JPEG or WebP up to 32 MiB. For Animated WebP, use either `.awebp` or `.webp`. The client extracts a still from the first frame, processes the artwork locally and uploads it directly to object storage. Identical uploads can reuse an existing object.
 3. For frames and corner ornaments, drag a layer in the desktop preview to move it or drag its lower-right handle to scale it proportionally. Double-click the layer to reset its transform. Use the sliders for fine adjustments or expand **高级设置** for [rendering parameters](doc:assets).
 4. Save the item before granting it. Deactivating an item immediately unequips it for everyone.
 
@@ -28,7 +28,7 @@ Upload a bubble with the tail pointing right, as you would see your own message.
 | Type | Main style fields |
 |---|---|
 | Avatar and UI backgrounds | Static base, optional animation and render settings |
-| Profile frame | Full-card overlay, outset, text color and optional fixed regions |
+| Profile frame | Full-card overlay, independent edge outsets, text color and optional fixed regions |
 | Badge | Icon, description and sort order |
 | Title | Standalone image, text with independent colors, or text over a plate |
 | Avatar frame | Up to four extra layers, scale and offset |
@@ -36,7 +36,18 @@ Upload a bubble with the tail pointing right, as you would see your own message.
 
 Bubbles and profile frames have independent toggles for four corners and a section on each edge. For a crown at the top, turn on **上边** and drag both handles to bracket the crown. When the card grows, the pattern on either side stretches and the crown keeps its proportions.
 
-For **资料卡边框**, leave the middle transparent so the avatar, name and controls stay visible. Adjust the outset to let artwork extend beyond the whole card. Choose a readable text color. Members can replace their personal cover without changing the frame.
+The **profile frame** (资料卡边框) sits on top of the entire card. Leave the center transparent so the avatar, nickname and buttons stay visible. Choose a readable text color. Members can change the cover separately. The nine-slice guides control how the pattern stretches. Outsets control how far the frame extends past each edge.
+
+Each outset ranges from 0 to 48 and defaults to 16. To make room for a crown, set the top, right, bottom and left to 24, 16, 12 and 16. Enable only **左右联动** (link left and right). Both links start off. Linking left and right copies the left value to the right. Linking top and bottom (**上下联动**) copies the top value to the bottom. Editing either linked edge then updates both.
+
+| Platform | Adjust the outsets |
+| --- | --- |
+| Windows / macOS | Drag a preview edge and fine-tune its value under **边框向外延伸**. |
+| Android | Drag a preview edge under **边框外扩** and use ± for 1 dp steps. |
+| iPhone | Adjust each slider under **边框外扩** and use ± for 1 pt steps. |
+| Web admin | Enter values under **边框向外延伸** and check the diagram. |
+
+Older clients apply the largest outset to every edge. To check that layout, preview the frame with all four values set to the maximum you chose.
 
 ![Full profile frame with a crown and corner ornaments extending beyond the card](../../site/assets/profile-frame.png)
 

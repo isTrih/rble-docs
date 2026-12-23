@@ -18,6 +18,8 @@
 
 动态键与动态格式必须成对提供，且与静态键不同。支持声明 `rive`、`dotlottie`、`animated_webp`、`animated_avif`、`hevc_alpha` 和 `webm_alpha`。不使用 GIF。渲染参数可指定 1 至 120000 毫秒时长、循环、0 到 1 的透明度和归一化锚点、0.05 至 8 倍缩放和不超过 4096 的绝对偏移。
 
+装扮编辑器按文件内容识别动态 WebP。`.awebp` 和 `.webp` 都用 `image/webp` 上传，描述符的 `animated_format` 填 `animated_webp`。`static_key` 指向从首帧生成的静态图。
+
 ## 气泡示例
 
 ```json
@@ -59,7 +61,33 @@
 
 上例的 `[300,700]` 保留上边两条竖线之间 30% 至 70% 的图案。水平边从左向右量，垂直边从上向下量。位置用千分比表示，要求 `0 < start < end < 1000`，对应边厚度大于零，两根垂直于该边的切线之间至少有 3 个原图像素。文字仍由字框定位。
 
-资料卡的个人封面和边框分别保存。成员直传用途为 `profile_cover` 的静态图（最多 4 MiB，每边至多 2048 像素），确认后用 `PUT /api/v1/me/cover` 提交 `upload_id`，用 `DELETE /api/v1/me/cover` 移除。装扮库的 `profile_background` 是覆盖整张卡的独立边框，`style.frame_outset` 可设置 0 至 48 的外扩距离，默认 16。渲染时把边框画在卡片的圆角裁剪区外，并给外扩部分留空间。
+**资料卡封面与边框** 分别保存。成员直传用途为 `profile_cover` 的静态图（最多 4 MiB，每边至多 2048 像素），确认后用 `PUT /api/v1/me/cover` 提交 `upload_id`，用 `DELETE /api/v1/me/cover` 移除。
+
+装扮库的 `profile_background` 是叠在整张卡片上方的边框。中间留透明区域，渲染时在圆角裁剪区外预留空间，并让点击穿过边框。以下样式给顶部的皇冠多留了空间，左右联动，上下独立。
+
+```json
+{
+  "kind": "profile_background",
+  "name": "Crown",
+  "asset": {
+    "static_key": "frames/crown/base.webp",
+    "static_format": "webp",
+    "width": 400,
+    "height": 480
+  },
+  "style": {
+    "frame_outsets": [24, 16, 12, 16],
+    "frame_links": [true, false],
+    "frame_outset": 24
+  }
+}
+```
+
+仅 `profile_background` 可设置这三个字段。
+
+- `frame_outsets` 按上、右、下、左排列。每边取 0 到 48 的整数，单位为逻辑像素。`insets` 仍用原图像素。
+- `frame_links` 依次控制左右联动、上下联动，默认 `[false, false]`。提交时每对已联动的边必须取相同值。
+- 读取旧模板时，缺少 `frame_outsets` 就把 `frame_outset` 应用于四边，两者都缺省时每边取 16。服务端保存时会把四边最大值写入 `frame_outset`，供旧客户端统一外扩。
 
 ## 加载与缓存
 

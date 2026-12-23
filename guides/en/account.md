@@ -8,9 +8,11 @@ Open **个人资料**, change your nickname or bio, then select **保存资料**
 
 Sign in with the account name shown after `@` on your profile. Leave out the `@` when typing it. Nicknames can change independently.
 
-Under **资料卡封面** choose **更换封面** and pick a landscape picture. Your personal cover stays in place when you remove a cosmetic frame. The frame surrounds the entire card.
+Select **更换头像** (Change avatar), pick a picture and drag to position it. Use the mouse wheel on desktop, pinch on a phone or use the slider to zoom from 1× to 6×. **重置** centers the picture again. Choose **确认上传** on desktop or **使用** on a phone to upload. Canceling the crop leaves the image on your device. If you still see a cosmetic avatar, unequip it under **我的装扮** to reveal your personal picture.
 
-Click a teammate’s avatar to see their profile. The card shows their away status, titles, up to three badges and available client information. For example, `win-0.2.0(20)` means Windows preview 20. Choose **消息** to open a direct conversation.
+Under **资料卡封面** choose **更换封面** and pick a landscape picture. Your personal cover stays in place when you remove a [profile frame](doc:cosmetics). The frame surrounds the entire card.
+
+Click a teammate’s avatar to see their profile. On desktop the card opens beside the avatar and adjusts its position to fit the window. It shows their away status, titles, up to three badges and available client information. For example, `win-0.2.0(20)` means Windows preview 20. Choose **消息** to open a direct conversation.
 
 ![Profile with a personal cover, away marker, direct message button and app version](../../site/assets/member-card.png)
 

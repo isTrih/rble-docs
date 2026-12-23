@@ -22,7 +22,7 @@ Tap the magnifying glass or press `Ctrl + F` on Windows or `⌘ + F` on Mac to s
 
 While you read earlier messages, new arrivals leave your place intact. The down arrow counts new arrivals. Select it to catch up or press `Ctrl + End` in the desktop composer. Sending a new message takes you to the latest messages once the server confirms it. Editing an earlier message keeps your place.
 
-On desktop press `Enter` to send or `Shift + Enter` for a new line. Right-click a message and choose **回复** to quote it. Check the preview above the composer.
+On desktop press `Enter` to send or `Shift + Enter` for a new line. Right-click a message and choose **回复** to quote it. Check the preview above the composer. Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im).
 
 ```text
 # Weekend event
@@ -55,9 +55,11 @@ Copy the invitation from the DEND lobby into a channel, direct message or forum 
 
 A preview never takes a seat. If you include a note, the original text stays above the card. Only the first invitation in a message gets a card. Select **打开原链接** if the table is private, closed or unavailable. The card refreshes periodically. The game page shows the current availability.
 
-To upload, your server needs [media storage](doc:media) and your account needs upload permission. Your device creates thumbnails and video posters. When changing channels, check the destination and quote before sending a draft.
+**Send pictures and videos**
 
-Select text and open `+` on desktop or `Aa` on mobile for bold, italics, strikethrough, quotes and code. Use `@` to [mention a teammate](doc:im). On desktop, choose the picture icon for photos or `+` for videos. On mobile, tap the photo icon. Select multiple pictures at once, up to four attachments in total including videos. Remove individual items above the composer before sending. On desktop, paste a screenshot, a picture copied from a browser or local PNG, JPEG and WebP files with `Ctrl + V` or `⌘ + V`. Wait for thumbnails to appear before sending. Tap sent media to zoom and pan a picture or play a video inside the app. Videos stay muted during calls. Use the forward button and check the destination. Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes.
+Your server needs [media storage](doc:media) and your account needs upload permission. On desktop, choose the picture icon for photos or `+` for videos. Paste a screenshot, a picture copied from a browser or local PNG, JPEG and WebP files with `Ctrl + V` or `⌘ + V`. On mobile, tap the photo icon. Select up to four attachments in total including videos. Wait for thumbnails to appear, remove unwanted items and check the destination and quote before sending.
+
+Rble compresses images to WebP and encodes videos as MP4 on your device. Matching media on your account can be reused. Use [channel files](doc:files) to share the original bytes. Tap a video to play it inside the app. Videos stay muted during calls.
 
 ## Identify devices and preview media
 
@@ -65,7 +67,12 @@ The author and title appear above the bubble. Your messages align to the right w
 
 ![Proportional image previews with names and platform icons outside the bubble](../../site/assets/pictures.png)
 
-Two pictures on their own appear side by side. Three or four form a stack. Swipe sideways or use the arrows to browse, then open the front picture for a larger view. On desktop you can also use the left and right arrow keys in the viewer. Forwarding sends the current picture only. Videos open separately.
+Two pictures on their own appear side by side. Three or four form a stack. Swipe sideways or use the arrows to browse.
+
+**Open any picture to browse across messages.** The viewer follows the order of messages already loaded in this conversation, skipping videos and external links. Forwarding sends only the current picture.
+
+- On Windows and Mac, use the previous and next buttons or press the left and right arrow keys.
+- On iPhone and Android, swipe sideways or use the arrows at the bottom. Dragging a zoomed picture pans it. Zoom back out to swipe between pictures.
 
 Rble reserves space using the image dimensions as soon as a message arrives. On a slow connection, loading the thumbnail keeps the next message in place.
 

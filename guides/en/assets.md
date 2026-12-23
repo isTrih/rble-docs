@@ -18,6 +18,8 @@ Object keys have at most 512 bytes. Separate nonempty segments with slashes. Use
 
 Supply animation key and format together with a key distinct from the fallback. Allowed values are `rive`, `dotlottie`, `animated_webp`, `animated_avif`, `hevc_alpha` and `webm_alpha`. GIF is excluded. Rendering parameters include a 1 to 120000 ms duration, looping, opacity and normalized anchors from 0 to 1, scale from 0.05 to 8 and absolute offsets up to 4096.
 
+The cosmetic editor detects Animated WebP from the file contents. Upload both `.awebp` and `.webp` animations as `image/webp` and set `animated_format` to `animated_webp`. The `static_key` points to the still generated from the first frame.
+
 ## Bubble example
 
 ```json
@@ -59,7 +61,33 @@ Bubbles and profile frames accept optional `style.fixed_regions`. The corner fla
 
 Here `[300,700]` protects the section between 30% and 70% of the top edge between the two vertical guides. Measure horizontal edges from the left and vertical edges from the top in thousandths. Require `0 < start < end < 1000`, positive edge thickness and at least three source pixels between the two perpendicular guides. The text box still sets the text position.
 
-Members upload personal covers separately as a `profile_cover` still, up to 4 MiB and 2048 pixels per side. After confirmation send `upload_id` to `PUT /api/v1/me/cover`. Use `DELETE /api/v1/me/cover` to remove it. The catalog’s `profile_background` overlays the full card as a frame. Set `style.frame_outset` from 0 to 48, default 16. Draw the frame outside the card’s rounded clip and reserve space for its overhang.
+**Profile covers and frames** are stored separately. Members upload a `profile_cover` still, up to 4 MiB and 2048 pixels per side. After confirmation send `upload_id` to `PUT /api/v1/me/cover`. Use `DELETE /api/v1/me/cover` to remove it.
+
+The catalog’s `profile_background` is a frame drawn on top of the whole card. Keep the center transparent, reserve space beyond the rounded clip and pass clicks through to the card. This example leaves extra room for a crown at the top. It links the left and right edges while keeping the top and bottom independent.
+
+```json
+{
+  "kind": "profile_background",
+  "name": "Crown",
+  "asset": {
+    "static_key": "frames/crown/base.webp",
+    "static_format": "webp",
+    "width": 400,
+    "height": 480
+  },
+  "style": {
+    "frame_outsets": [24, 16, 12, 16],
+    "frame_links": [true, false],
+    "frame_outset": 24
+  }
+}
+```
+
+Only `profile_background` accepts these three fields.
+
+- `frame_outsets` lists top, right, bottom and left in that order. Each value is an integer from 0 to 48 in logical pixels. The slice `insets` still use source pixels.
+- The first flag in `frame_links` links left and right. The second links top and bottom. Both default to `false`. Send equal values for each linked pair.
+- If an older template lacks `frame_outsets`, apply `frame_outset` to all edges. If both are absent, use 16 for each edge. On save, the server writes the largest outset to `frame_outset` so older clients can apply it uniformly.
 
 ## Loading and caching
 

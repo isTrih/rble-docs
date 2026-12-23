@@ -10,7 +10,9 @@ Hover over a question mark or underlined term to reveal a short hint pointing to
 
 ## Find a channel or direct message
 
-Select **消息** (Messages) for grouped channels with direct conversations below them. Group labels are dividers. Hover over a channel to preview its announcement. Click the chat title to show or hide the member panel. Collapse a voice roster using the arrow beside the channel. Avatars fill the available space and a count shows how many more people are there. Rble saves both panels’ choices on this computer.
+Select **消息** (Messages) for grouped channels with direct conversations below them. Group labels are dividers. Hover over a channel to preview its announcement. Click the chat title or details button at the top right to toggle the member panel. **A closed panel stays closed when you switch channels.** Choose **查看全部** to see the complete roster.
+
+You can see voice participants’ avatars in channels you can browse before joining a call. Expanded rows leave room for avatar frames. Click an avatar or a roster row to open the [profile card](doc:account) beside it and stay in the current chat. Collapse a roster with the arrow beside the channel. Avatars fill the available space and a count shows how many more people are there. Rble remembers each roster’s state separately from the right panel on this computer.
 
 ![Collapsed rosters show participant avatars and an overflow count next to the channel](../../site/assets/desktop-folded.png)
 

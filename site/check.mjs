@@ -151,14 +151,15 @@ for(const lang of languages){
       usedPaths.add(method.toLowerCase()+' '+route)
     const blocks=[...article.matchAll(/^```json\n([\s\S]+?)\n```$/gm)].map(m=>JSON.parse(m[1]))
     if(blocks.length || id in apiExamples){
-      assert.equal(blocks.length,1,item.file)
+      assert.equal(blocks.length,id==='assets'?2:1,item.file)
       assert(Object.hasOwn(apiExamples,id),item.file)
+      if(id==='assets')assert.deepEqual(blocks.map(b=>b.kind),['chat_bubble','profile_background'])
       if(id==='config-cloud'){
         assert(Array.isArray(blocks[0]) && blocks[0].length===1,item.file)
         blocks[0]=blocks[0][0]
       }
-      if(lang==='zh')examples[apiExamples[id]]=blocks[0]
-      else assert.deepEqual(examples[apiExamples[id]],blocks[0])
+      if(lang==='zh')examples[apiExamples[id]]=blocks
+      else assert.deepEqual(examples[apiExamples[id]],blocks)
     }
   }
 }
@@ -179,9 +180,9 @@ if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
     assert.deepEqual([field.minLength,field.maxLength],[8,128],schema)
   }
   const ajv=new Ajv({strict:false,validateFormats:false})
-  for(const [schema,example] of Object.entries(examples)){
+  for(const [schema,blocks] of Object.entries(examples)){
     const validate=ajv.compile({components:api.components,$ref:'#/components/schemas/'+schema})
-    if(!validate(example))throw Error(schema+' '+ajv.errorsText(validate.errors))
+    for(const example of blocks)if(!validate(example))throw Error(schema+' '+ajv.errorsText(validate.errors))
   }
   // Chat and member cards expose the same public title fields. Private
   // equipment adds ownership details that must not leak into either.
@@ -222,5 +223,5 @@ if(process.env.RBLE_CORE || existsSync(join(sibling,'accounts/openapi.json'))){
     assert(validator.includes('"'+format+'"'),format)
     for(const lang of languages)assert(books[lang].assets.html.includes('<code>'+format+'</code>'),format)
   }
-  console.log(`Checked ${bits.length} permissions, ${formats.length} formats, ${usedPaths.size} operations and ${Object.keys(examples).length} examples against the core`)
+  console.log(`Checked ${bits.length} permissions, ${formats.length} formats, ${usedPaths.size} operations and ${Object.values(examples).flat().length} examples against the core`)
 } else console.log('Standalone guide checks passed. Set RBLE_CORE to also check the API and Rust code.')
