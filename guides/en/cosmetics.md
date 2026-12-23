@@ -13,6 +13,10 @@ Catalog editing and item grants require separate [permissions](doc:roles). On de
 3. For frames and corner ornaments, drag a layer in the desktop preview to move it or drag its lower-right handle to scale it proportionally. Double-click the layer to reset its transform. Use the sliders for fine adjustments or expand **高级设置** for [rendering parameters](doc:assets).
 4. Save the item before granting it. Deactivating an item immediately unequips it for everyone.
 
+**If you saw “无法读取本机预览”** and the item is still unsaved, update the desktop app. Click **选择图片** or **更换图片**, select the original image once more and click **保存装扮**. You can leave your cache intact.
+
+Earlier versions could miss the local preview after successfully uploading or reusing artwork. Desktop preview 23, iOS build 37 and Android build 26 fix this issue. The updated desktop editor keeps confirmed artwork and lets you save the item even when the preview is temporarily unavailable.
+
 Choose **文字** to set separate text and background colors. **纯图片** displays the artwork at its original aspect ratio up to 19 logical pixels high. **图片加文字** places the title over a plate. Check legibility next to the nickname in the preview.
 
 ![Choosing a violet title with an emoji and previewing it on a member card](../../site/assets/studio-title.png)
