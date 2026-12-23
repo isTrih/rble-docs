@@ -86,7 +86,13 @@ A monitor represents Windows. A monitor with an Apple symbol indicates a Mac. Th
 
 Long links wrap while copying preserves the URL. Desktop, iPhone and Android load the official Bilibili player for supported BV video links in the message. Loading contacts Bilibili. Playback starts paused. Apple Watch keeps the original link. See [privacy and data use](doc:privacy).
 
+Starting with desktop preview 24, iPhone build 38 and Android build 27, a video pauses when it scrolls out of view. Rble keeps up to two recent offscreen players for up to 90 seconds each. Scroll back to the same message and press play to continue. Rble releases these players when you minimize the desktop window, send it to the tray, enter game mode, move the mobile app to the background or sign out.
+
+On slow connections, you can leave the video loading. To reload it manually, choose **视频加载较慢，重新加载** below the desktop player or **加载较慢，重试** on mobile. Reloading can reset playback progress.
+
 ## Manage local media storage
+
+Starting with desktop preview 24, Rble on Windows sizes avatars, badges and title images to the display's physical pixels. This in-memory cache grows on demand and evicts the least recently used images when it reaches 100 MiB or 2,048 entries, whichever comes first. Minimizing the app, sending it to the tray or signing out clears this cache. Media files on disk remain available for reuse.
 
 Desktop and phone apps keep avatars, thumbnails and posters separately for each server and account. Rble downloads a received picture or video in full only when you open it. If several views in the app request the same item at once, they share one download. After you send an attachment, Rble keeps its locally compressed copy once the server confirms the upload or reuse. Opening your own attachment can skip that download. When you reopen it, even after restarting Rble, the app checks that you still have access and reuses the copy on your device. It downloads a new copy if the old one is missing, damaged or out of date. Permission checks still need a connection.
 
